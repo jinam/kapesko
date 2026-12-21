@@ -1,5 +1,7 @@
 import type { JamTaskContext } from "@jinam/jam";
-import * as schema from "../../packages/db/src/index.ts";
+import { env } from "../../packages/db/src/env.ts";
+import { withDb, type Database } from "../../packages/db/src/db.ts";
+import { schema } from "../../packages/db/src/schema.ts";
 import { family, grandparents } from "./seed/banks.ts";
 import { invitations } from "./seed/invitations.ts";
 import { members } from "./seed/members.ts";
@@ -7,10 +9,9 @@ import { history } from "./seed/transactions.ts";
 import { alex, jan, josef, petra, sofie } from "./seed/users.ts";
 
 function localDatabase() {
-  const url = new URL(process.env.DATABASE_URL ?? "");
+  const url = new URL(env.DATABASE_URL);
   if (
     !["development", "test"].includes(process.env.NODE_ENV ?? "development") ||
-    !["postgres:", "postgresql:"].includes(url.protocol) ||
     !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) ||
     !/^\/kapesko(?:_test(?:_\d+)?)?$/.test(url.pathname) ||
     url.searchParams.has("host")
@@ -27,43 +28,45 @@ export async function main({ yargs }: JamTaskContext) {
     .parseAsync();
 
   const url = localDatabase();
-  const db = schema.createDb(url.href);
   const previousZone = process.env.TZ;
   try {
     process.env.TZ = family.timezone;
-    const result = await db.transaction(async (tx) => {
-      const [server] = await tx.execute(`
-        SELECT current_database() AS name, inet_server_addr() IN ('127.0.0.1', '::1') AS local
-      `);
-      if (Array.isArray(server) || !server.local || server.name !== url.pathname.slice(1)) {
-        throw new Error("Unexpected seed target.");
-      }
-      await tx.execute("SELECT pg_advisory_xact_lock(hashtext('kapesko.seed'))");
-      if (reset) {
-        await tx.execute(`
-          TRUNCATE sessions, otps, invitations, transactions, rates, schedules, accounts, members, banks, users
-        `);
-      } else if (await tx.query.banks.findFirst({ where: { id: { in: [family.id, grandparents.id] } } })) {
-        return "Seed already present. Existing data left unchanged.";
-      }
-
-      const now = new Date();
-      const data = history(now);
-      const timestamps = { createdAt: data.start, updatedAt: data.start };
-      await tx.insert(schema.users).values([jan, petra, josef, alex, sofie].map(u => ({ ...u, ...timestamps })));
-      await tx.insert(schema.banks).values([family, grandparents].map(b => ({ ...b, ...timestamps })));
-      await tx.insert(schema.members).values(members.map(m => ({ ...m, ...timestamps })));
-      await tx.insert(schema.accounts).values(data.accounts.map(a => ({ ...a, createdAt: data.start })));
-      await tx.insert(schema.schedules).values(data.schedules.map(s => ({ ...s, createdAt: data.start })));
-      await tx.insert(schema.rates).values(data.rates.map(r => ({ ...r, createdAt: data.start })));
-      await tx.insert(schema.transactions).values(data.transactions);
-      await tx.insert(schema.invitations).values(invitations(now, data.start));
-      return `Seeded ${server.name} with ${data.accounts.length} accounts and ${data.transactions.length} transactions.`;
-    });
+    const result = await withDb((db) => seed(db, url, reset));
     console.log(result);
   } finally {
     if (previousZone === undefined) delete process.env.TZ;
     else process.env.TZ = previousZone;
-    await db.$client.end();
   }
+}
+
+function seed(db: Database, url: URL, reset: boolean) {
+  return db.transaction(async (tx) => {
+    const [server] = await tx.execute(`
+      SELECT current_database() AS name, inet_server_addr() IN ('127.0.0.1', '::1') AS local
+    `);
+    if (Array.isArray(server) || !server.local || server.name !== url.pathname.slice(1)) {
+      throw new Error("Unexpected seed target.");
+    }
+    await tx.execute("SELECT pg_advisory_xact_lock(hashtext('kapesko.seed'))");
+    if (reset) {
+      await tx.execute(`
+        TRUNCATE sessions, otps, invitations, transactions, rates, schedules, accounts, members, banks, users
+      `);
+    } else if (await tx.query.banks.findFirst({ where: { id: { in: [family.id, grandparents.id] } } })) {
+      return "Seed already present. Existing data left unchanged.";
+    }
+
+    const now = new Date();
+    const data = history(now);
+    const timestamps = { createdAt: data.start, updatedAt: data.start };
+    await tx.insert(schema.users).values([jan, petra, josef, alex, sofie].map(u => ({ ...u, ...timestamps })));
+    await tx.insert(schema.banks).values([family, grandparents].map(b => ({ ...b, ...timestamps })));
+    await tx.insert(schema.members).values(members.map(m => ({ ...m, ...timestamps })));
+    await tx.insert(schema.accounts).values(data.accounts.map(a => ({ ...a, createdAt: data.start })));
+    await tx.insert(schema.schedules).values(data.schedules.map(s => ({ ...s, createdAt: data.start })));
+    await tx.insert(schema.rates).values(data.rates.map(r => ({ ...r, createdAt: data.start })));
+    await tx.insert(schema.transactions).values(data.transactions);
+    await tx.insert(schema.invitations).values(invitations(now, data.start));
+    return `Seeded ${server.name} with ${data.accounts.length} accounts and ${data.transactions.length} transactions.`;
+  });
 }

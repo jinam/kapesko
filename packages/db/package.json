@@ -4,10 +4,15 @@
   "private": true,
   "description": "PostgreSQL connection, schema and migrations using Drizzle ORM.",
   "type": "module",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./db": "./src/db.ts"
+  },
   "dependencies": {
     "drizzle-orm": "1.0.0-rc.6",
-    "postgres": "^4.3.0"
+    "postgres": "^4.3.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.8"

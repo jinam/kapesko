@@ -1,4 +1,4 @@
-import type { NewTransaction } from "../../../packages/db/src/index.ts";
+import type { NewTransaction } from "../../../packages/db/src/schema.ts";
 import { accounts, alexCzk, alexSavings, matejCzk, sofieCzk, sofieEur } from "./accounts.ts";
 import { id } from "./ids.ts";
 import { rates } from "./rates.ts";

@@ -1,4 +1,4 @@
-import type { NewInvitation } from "../../../packages/db/src/index.ts";
+import type { NewInvitation } from "../../../packages/db/src/schema.ts";
 import { matejCzk } from "./accounts.ts";
 import { family, grandparents } from "./banks.ts";
 import { id } from "./ids.ts";

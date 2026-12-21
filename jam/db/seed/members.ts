@@ -1,4 +1,4 @@
-import type { NewMember } from "../../../packages/db/src/index.ts";
+import type { NewMember } from "../../../packages/db/src/schema.ts";
 import { family, grandparents } from "./banks.ts";
 import { id } from "./ids.ts";
 import { jan, josef, petra } from "./users.ts";
