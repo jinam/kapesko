@@ -1,0 +1,15 @@
+{
+  "name": "@kapesko/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PostgreSQL connection, schema and migrations using Drizzle ORM.",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "drizzle-orm": "1.0.0-rc.6",
+    "postgres": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8"
+  }
+}

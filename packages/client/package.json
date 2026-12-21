@@ -1,0 +1,6 @@
+{
+  "name": "@kapesko/client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared client logic for the web and mobile applications."
+}
