@@ -1,0 +1,89 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a530d37e-39b1-414a-9e94-902c562411d4",
+  "prevIds": [
+    "102b7228-1dfd-49f7-8cfa-f7863daad6bc"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "transactions",
+        "rate"
+      ],
+      "writes": [
+        "s|col|public.transactions.rate",
+        "n|col|public.transactions.rate",
+        "s|col|public.transactions.applied_rate",
+        "n|col|public.transactions.applied_rate"
+      ],
+      "reads": [
+        "n|tbl|public.transactions",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "transactions"
+      ],
+      "writes": [
+        "s|ck|public.transactions.transactions_rate_required"
+      ],
+      "reads": [
+        "n|tbl|public.transactions",
+        "n|sch|public",
+        "n|col|public.transactions.rate_id",
+        "n|col|public.transactions.applied_rate",
+        "e|col|public.transactions.rate_id"
+      ],
+      "sqlHash": "afd2e45255a8d49a"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "transactions"
+      ],
+      "writes": [
+        "s|ck|public.transactions.transactions_rate_positive"
+      ],
+      "reads": [
+        "n|tbl|public.transactions",
+        "n|sch|public",
+        "n|col|public.transactions.applied_rate"
+      ],
+      "sqlHash": "a89b1958dc4b5cfe"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"transactions\",\"rate\"]",
+      "set": {
+        "name": "applied_rate"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"transactions\",\"transactions_rate_required\"]",
+      "set": {
+        "value": "(\"rate_id\" IS NULL) = (\"applied_rate\" IS NULL)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"transactions\",\"transactions_rate_positive\"]",
+      "set": {
+        "value": "\"applied_rate\" > 0"
+      }
+    }
+  ]
+}
