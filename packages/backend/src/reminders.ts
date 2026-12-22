@@ -28,7 +28,7 @@ export async function sendReminders(sql: Sql, origin: string,
         const date = new Intl.DateTimeFormat(locales[lang].intl, {
           dateStyle: "long", timeStyle: "short", timeZone: bank.timezone,
         }).format(bank.valid_until);
-        const url = `${origin}/?lang=${lang}&currency=${bank.billing_currency}&bank=${bank_id}`;
+        const url = `${origin}/bank/${bank_id}?lang=${lang}&currency=${bank.billing_currency}&bank=${bank_id}`;
         await deliver({
           to: bank.email,
           subject: t("reminder.subject"),

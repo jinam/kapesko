@@ -69,3 +69,5 @@ article { background: var(--background); padding: 20px; }
 .bank-access strong { display: block; margin-bottom: 8px; }
 .bank-access p { font-size: 15px; margin: 8px 0 12px; }
 .bank-access a { display: block; margin-top: 12px; text-align: center; color: var(--primary); text-decoration: underline; }
+.auth-switch { display: inline-block; margin-top: 16px; color: var(--primary); }
+.auth-switch:hover, article h2 a:hover { text-decoration: underline; }

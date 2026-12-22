@@ -79,7 +79,7 @@ export function Header({ home, currency }: { home: Home; currency: Currency }) {
 export function Footer() {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
   const contact = import.meta.env.VITE_CONTACT_EMAIL;
-  const privacy = import.meta.env.VITE_PRIVACY_URL;
+  const privacy = import.meta.env.VITE_PRIVACY_URL || "/privacy";
   const terms = import.meta.env.VITE_TERMS_URL;
   return (
     <footer className="wrap">

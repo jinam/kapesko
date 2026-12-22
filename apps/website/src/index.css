@@ -183,3 +183,19 @@ footer .brand { font-size: 26px; }
   .offer, .benefits { padding: 28px 20px; }
   .offer .action { padding-inline: 16px; font-size: 16px; }
 }
+
+.privacy.wrap {
+  max-width: 680px;
+  padding-block: 48px;
+}
+
+.privacy h1 {
+  margin-block: 48px;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.privacy h2 {
+  margin-bottom: 12px;
+  font-size: 1.5rem;
+  text-align: left;
+}

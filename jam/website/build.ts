@@ -11,7 +11,7 @@ export async function main() {
   // Keep the renderer inside the package so Node can resolve React.
   const temp = await mkdtemp(join(root, "node_modules", ".ssg-"));
   try {
-    await viteBuild({ root, build: { outDir: dist, emptyOutDir: true } });
+    await viteBuild({ root, build: { assetsDir: "assets/website", outDir: dist, emptyOutDir: true } });
     await viteBuild({
       root,
       publicDir: false,

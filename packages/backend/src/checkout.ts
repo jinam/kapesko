@@ -40,7 +40,7 @@ export async function startCheckout(sql: Sql, config: Checkout, userId: string, 
       }
       await tx`update bank_checkouts set status = 'expired' where id = ${pending.id}`;
     }
-    const back = `${config.origin}/?lang=${lang}&currency=${currency}&bank=${bankId}`;
+    const back = `${config.origin}/bank/${bankId}?lang=${lang}&currency=${currency}&bank=${bankId}`;
     const session = await sessions.create({
       mode: "payment",
       managed_payments: { enabled: true },

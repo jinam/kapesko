@@ -1,7 +1,7 @@
 import { testCheckout } from "../../packages/backend/src/checkout.test.ts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import { readdirSync } from "node:fs";
 import { createBank, recordAnnualPayment } from "../../packages/backend/src/billing.ts";
 import { paths, type AuthRequests, type Registration, type Session } from "../../packages/auth/src/index.ts";
@@ -18,9 +18,9 @@ export async function main() {
     }
     process.env.DATABASE_URL = "postgresql://localhost:5432/" + database;
     const { withDb } = await import("../../packages/db/src/db.ts");
-    const origin = "http://localhost:3100";
+    const origin = "http://localhost:3000";
     Object.assign(process.env, {
-      NODE_ENV: "development", APP_ORIGIN: origin, API_PORT: "0", TRUST_PROXY: "0",
+      NODE_ENV: "development", APP_ORIGIN: origin, PORT: "0", LOG_LEVEL: "silent", TRUST_PROXY: "0",
       STRIPE_SECRET_KEY: "", STRIPE_PRODUCT_ID: "", STRIPE_WEBHOOK_SECRET: "",
     });
     const { startServer } = await import("../../apps/server/src/server.ts");
@@ -30,15 +30,33 @@ export async function main() {
     assert.equal(schema.getType("Auth"), undefined);
     await withDb(async db => {
       let code = "";
-      const server = await startServer({ db, deliver: async (_, digits) => { code = digits; } });
+      const server = await startServer({ db, frontend: async () => async page => page, deliver: async (_, digits) => { code = digits; } });
       try {
-        const address = server.address();
+        const address = server.server.address();
         assert.ok(address && typeof address !== "string");
         const base = "http://127.0.0.1:" + address.port;
         const sql = db.$client;
         const [current] = await sql`select current_database() as name`;
         assert.equal(current.name, database);
         let cookie = "";
+        const page = async (url: string, token = cookie) => {
+          const result = await server.inject({ url, headers: { cookie: token } });
+          assert.equal(result.headers["cache-control"], "private, no-store");
+          return result;
+        };
+        assert.equal((await page("/")).body, "website");
+        assert.equal((await page("/", "kapesko=session.invalid")).body, "website");
+        assert.equal((await page("/privacy")).body, "privacy");
+        for (const url of ["/login", "/register"]) assert.equal((await page(url)).body, "client");
+        assert.equal((await page("/bank/abc")).headers.location, "/login?bank=abc");
+        for (const url of ["/cz", "/cz/", "/cz/index.html", "/index.html"]) {
+          const result = await page(url + "?ref=test");
+          assert.equal(result.statusCode, 308);
+          assert.equal(result.headers.location, "/?ref=test");
+        }
+        for (const url of ["/_czk/", "/_czk/index.html", "/graphql", "/graphiql"]) {
+          assert.equal((await server.inject({ url })).statusCode, 404);
+        }
         const api = (token = cookie) => {
           async function send(path: string, input?: unknown) {
             const get = path === paths.session;
@@ -128,6 +146,10 @@ export async function main() {
         assert.deepEqual(await api().session(), { stage: "signedIn" });
         await assert.rejects(api().send("/api/graphql", { query: "{ viewer { stage } }" }), { status: 400 });
         const viewer = await api().me();
+        assert.equal((await page("/")).body, "client");
+        assert.equal((await page("/privacy")).body, "privacy");
+        assert.equal((await page("/bank/" + viewer.banks[0].id)).body, "client");
+        for (const url of ["/login", "/register"]) assert.equal((await page(url)).headers.location, "/");
         assert.equal(viewer.email, email);
         assert.equal(viewer.name, input.name);
         assert.equal(viewer.banks.length, 1);
@@ -200,6 +222,7 @@ export async function main() {
 
         const session = cookie;
         await api().logout();
+        assert.equal((await page("/", session)).body, "website");
         await assert.rejects(api(session).me(), { status: 401 });
         assert.equal((await api(session).session()).stage, "guest");
         await age();
@@ -219,7 +242,41 @@ export async function main() {
         await assert.rejects(api().register({ input: { ...input, email: another } }), { code: "expired" });
         await testCheckout(sql);
       } finally {
-        await new Promise<void>(resolve => server.close(() => resolve()));
+        await server.close();
+      }
+
+      Object.assign(process.env, {
+        TRUST_PROXY: "1", STRIPE_SECRET_KEY: "sk_test_fixture",
+        STRIPE_PRODUCT_ID: "prod_fixture", STRIPE_WEBHOOK_SECRET: "whsec_fixture",
+      });
+      const edge = await startServer({
+        db, frontend: async () => async () => '<div id="root"></div>', deliver: async () => {},
+      });
+      try {
+        for (const country of ["CZ", "US", "GB", "XX"]) {
+          const currency = country === "CZ" ? "CZK" : "USD";
+          const headers = { "cf-ipcountry": country };
+          const home = await edge.inject({ url: "/?currency=USD", headers });
+          assert.ok(home.body.includes(`data-currency="${currency}"`));
+          const state = await edge.inject({ url: paths.session, headers });
+          assert.equal(state.json().billingCurrency, currency);
+        }
+        for (let n = 1; n <= 31; n++) {
+          const response = await edge.inject({ method: "POST", url: paths.requestCode, headers: { origin }, payload: {} });
+          assert.equal(response.statusCode, n === 31 ? 429 : 400);
+          if (n === 31) assert.equal(response.json().code, "limited");
+        }
+        // Verify that the parser preserves the exact signed bytes, including whitespace.
+        const payload = '{ "type": "ping", "livemode": false, "data": { "object": {} } }';
+        const now = Math.floor(Date.now() / 1000);
+        const signature = createHmac("sha256", "whsec_fixture").update(now + "." + payload).digest("hex");
+        const headers = { "content-type": "application/json", "stripe-signature": `t=${now},v1=${signature}` };
+        for (const body of [payload, payload.trim() + " "]) {
+          const result = await edge.inject({ method: "POST", url: "/api/stripe/webhook", headers, payload: body });
+          assert.equal(result.statusCode, body === payload ? 200 : 400);
+        }
+      } finally {
+        await edge.close();
       }
     });
   } finally {

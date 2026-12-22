@@ -1,23 +1,22 @@
-# Website on Cloudflare Workers
+# Kapesko website
 
-Run from the repository root with Node 22.20 or newer.
+From the repository root, follow the [server setup](../server/README.md) and
+run `pnpm exec jam` for development at http://localhost:3000.
+
+Fastify serves the public homepage to guests and the client to signed-in users
+at the same URL. The client handles /login, /register and /bank/:id.
+The public /privacy page is available in both states.
+
+Build and check the production HTML with Node 22.20 or newer.
 
 ```sh
-pnpm exec jam website/build
-node --experimental-strip-types --test apps/website/worker.test.mjs
-pnpm dlx wrangler@4.176.2 dev --local --config apps/website/wrangler.jsonc
+pnpm exec jam build
+node --test apps/website/pages.test.mjs
+pnpm exec jam preview
 ```
 
-The build produces USD pages at the public paths and CZK variants under
-`/_czk/`. The Worker selects the variant using `request.cf.country` before
-sending HTML. Both languages use CZK for CZ and USD everywhere else,
-including unknown locations. A plain Vite preview uses USD. Use Wrangler
-to preview country routing. Local country information may be simulated.
-
-Keep the Worker and assets together when releasing. The configuration
-leaves public domains, workers.dev and preview URLs disabled. The public
-site origin in the page metadata is https://kapesko.com. Avoid CDN rules
-that override the private no-store headers on HTML.
-
-The signup URL receives a display currency hint. When implementing checkout,
-determine the actual price server-side and confirm the currency with the customer.
+Preview uses the built assets with local development settings. Use
+`pnpm exec jam start` for production. The website build includes Czech HTML
+for both USD and CZK. Fastify selects the regional price on the server.
+The internal /_czk directory is never a public route. No Worker is required.
+See the server guide for trusted proxy settings and cache rules.

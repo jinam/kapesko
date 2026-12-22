@@ -10,12 +10,17 @@ import { Logo } from "@kapesko/ui";
 import { AccountHistory } from "./AccountHistory";
 import { RegistrationForm } from "./RegistrationForm";
 
-const currency = new URLSearchParams(location.search).get("currency");
 const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
 export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
   const { t } = useTranslation("client");
+  const params = new URLSearchParams(location.search);
+  const currency = params.get("currency");
+  const bankId = location.pathname.match(/^\/bank\/([^/]+)$/)?.[1] ?? params.get("bank");
+  const registering = location.pathname === "/register";
+  const detail = location.pathname.startsWith("/bank/");
   const [state, setState] = useState<Session & { user?: User }>();
+  const banks = state?.user?.banks.filter(bank => !detail || bank.id === bankId) ?? [];
   const fallback = currency === "USD" ? "USD" : "CZK";
   const offer = familyOffer(lang, state?.billingCurrency ?? fallback);
   const [email, setEmail] = useState("");
@@ -27,6 +32,9 @@ export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
   const deadline = useRef(0);
 
   function expired() {
+    const login = new URL("/login" + location.search, location.origin);
+    if (detail && bankId) login.searchParams.set("bank", bankId);
+    window.history.replaceState(null, "", login);
     setState({ stage: "guest" });
     setError("expired");
     setCode("");
@@ -42,9 +50,17 @@ export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
       if (result.stage === "signedIn") {
         if (state?.stage !== "signedIn") setState(undefined);
         const user = await me();
+        if (location.pathname === "/login" || location.pathname === "/register") {
+          const selected = user.banks.find(bank => bank.id === bankId);
+          const path = selected ? "/bank/" + selected.id : "/";
+          window.history.replaceState(null, "", path + (params.has("payment") ? location.search : ""));
+        }
         setState({ ...result, user });
         setEmail(user.email);
       } else {
+        if (result.stage === "guest" && !["/login", "/register"].includes(location.pathname)) {
+          window.history.replaceState(null, "", "/login");
+        }
         setState(result);
         setEmail(result.email || "");
       }
@@ -83,13 +99,13 @@ export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
   const counter = wait > 0 ? ` (${wait} s)` : "";
   return (
     <main>
-      <header><Logo variant="coin" /></header>
+      <header><a href="/"><Logo variant="coin" /></a></header>
       <section className="panel" aria-busy={busy}>
         {!state && (error ? <button onClick={() => run("session", undefined)}>{t("retry")}</button> : <p>{t("loading")}</p>)}
         {state?.stage === "guest" && <>
-          <div className="portrait"><img src="/welcome.webp" alt="" /></div>
-          <h1>{t("welcome")}</h1>
-          <p>{t("intro")}</p>
+          {registering && <div className="portrait"><img src="/welcome.webp" alt="" /></div>}
+          <h1>{t(registering ? "registerTitle" : "loginTitle")}</h1>
+          <p>{t(registering ? "registerIntro" : "loginIntro")}</p>
           <form onSubmit={event => { event.preventDefault(); void send(); }}>
             <label>{t("email")}
               <input name="email" type="email" autoComplete="email" required maxLength={254}
@@ -101,7 +117,10 @@ export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
             </label>
             <button disabled={busy || wait > 0}>{t("send")}{counter}</button>
           </form>
-          <p className="offer">{t("offer", { price: offer.price, days: offer.days })}</p>
+          {registering && <p className="offer">{t("offer", { price: offer.price, days: offer.days })}</p>}
+          <a className="auth-switch" href={(registering ? "/login" : "/register") + location.search}>
+            {t(registering ? "toLogin" : "toRegister")}
+          </a>
         </>}
         {state?.stage === "code" && <>
           <h1>{t("inbox")}</h1>
@@ -126,11 +145,14 @@ export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
           email={email} lang={lang} timezone={timezone} currency={offer.currency} busy={busy}
           cancel={logout} submit={input => run("register", { ...input, billingCurrency: offer.currency })} />}
         {state?.user && <>
-          <h1>{t("home")}</h1>
+          {detail && <a className="auth-switch" href="/">{t("home")}</a>}
+          <h1>{detail ? t("bankDetail") : t("home")}</h1>
           <p>{state.user.name} · {state.user.email}</p>
-          {state.user.banks.map(bank => (
+          {detail && !banks.length &&
+            <p>{t("missingBank")}</p>}
+          {banks.map(bank => (
             <article key={bank.id}>
-              <h2>{bank.name}</h2>
+              <h2>{location.pathname === "/" ? <a href={"/bank/" + bank.id}>{bank.name}</a> : bank.name}</h2>
               <small>{bank.status === "readOnly" || !bank.validUntil
                 ? t("readOnly")
                 : t(bank.status, { date: formatDate(new Date(bank.validUntil), lang, timezone) })}</small>

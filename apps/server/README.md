@@ -1,12 +1,10 @@
-# Parent registration
+# Kapesko server
 
 Run PostgreSQL 18 and a local SMTP catcher such as Mailpit. Configure the repository
 root environment from `.env.example`, then run `pnpm exec jam db/migrate` and
-`pnpm exec jam`. This starts the landing page at http://localhost:3000, the web app
-at http://localhost:3100 and the API at http://127.0.0.1:4000 by default.
+`pnpm exec jam`. Fastify serves the website, client, API and Vite HMR at
+http://localhost:3000. The client/dev and website/dev commands are aliases.
 Read the verification email at http://localhost:8025.
-For a smaller setup, run `pnpm exec jam client/dev` for the web app and API
-or `pnpm exec jam website/dev` for the landing page alone.
 
 `pnpm exec jam server/test` creates a disposable database on localhost port 5432
 using the current PostgreSQL user. It requires createdb, psql and dropdb.
@@ -30,7 +28,8 @@ Authentication failures return an HTTP error with `code` and `retryAfter` in sec
 
 ## GraphQL
 
-`src/schema.ts` assembles the Pothos schema and executes approved operations.
+`src/schema.ts` assembles the Pothos schema and validates approved operations.
+Mercurius executes these documents through POST /api/graphql.
 A valid session is required before execution. Guests, incomplete registrations
 and expired or revoked sessions get HTTP 401. Each resolver receives the current
 user in its context. Each object has its own module in `src/schema/`.
@@ -47,18 +46,20 @@ Run `pnpm exec jam server/test` to exercise the resolvers against PostgreSQL.
 
 ## Deployment
 
-- Build the PWA with `pnpm exec jam client/build`. Serve `dist/client` over HTTPS.
-- Set NODE_ENV=production, APP_ORIGIN to the exact HTTPS origin without a trailing
-  slash, a stable random AUTH_SECRET, DATABASE_URL, SMTP_URL and a verified SMTP_FROM.
-  Run `pnpm exec jam server/start` and proxy `/api/auth/*` and `/api/graphql` on
-  the same origin to 127.0.0.1:4000. Forward Origin, Cookie and Set-Cookie
-  unchanged and disable caching. Deploy client and server together.
+- Run `pnpm exec jam build` from the repository root. Deploy dist/server,
+  dist/client and dist/website together. Start with `pnpm exec jam start`
+  (alias server/start) or `NODE_ENV=production node -e 'require("./dist/server/server.cjs").startServer()'`
+  from the root with environment variables already loaded.
+- Set APP_ORIGIN to the exact HTTPS origin without a trailing slash,
+  a stable random AUTH_SECRET of at least 32 characters, DATABASE_URL,
+  SMTP_URL and a verified SMTP_FROM. Set LOG_LEVEL for Pino if needed.
+- Forward all routes from the TLS proxy to 127.0.0.1 on PORT (default 3000).
+  Preserve Origin, Cookie and Set-Cookie. Respect private, no-store responses.
+  The server selects the HTML using the session on every navigation.
 - The API limits mail by address in PostgreSQL and by IP in process memory.
   Set TRUST_PROXY=1 only behind a proxy that replaces X-Real-IP with the verified
   client IP. Otherwise all traffic behind that proxy shares the same IP limit.
   Apply a shared rate limit at the edge for multiple instances.
-- The production website links to https://app.kapesko.com. Set VITE_SIGNUP_URL
-  at build time to override the registration and sign-in URL.
 
 ## Bank access
 
@@ -91,7 +92,7 @@ A future scheduler should select eligible banks before posting.
 3. Behind Cloudflare, restrict origin access and overwrite both CF-IPCountry and
    X-Real-IP from trusted edge data before enabling TRUST_PROXY=1. New banks use
    CZK in CZ and USD elsewhere. Without a trusted country production defaults to USD.
-   Development accepts the landing page currency. Check migrated banks before launch.
+   Development without a trusted proxy defaults to CZK. Check migrated banks before launch.
    Europe/Prague defaults to CZK and other time zones to USD. All messages use Czech.
 4. Schedule `pnpm exec jam server/reminders` hourly with production environment variables.
    The job sends the owner one reminder in each of the 7-day and 1-day windows

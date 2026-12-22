@@ -131,5 +131,15 @@
       "oneTime": "Jednorázová platba bez automatického prodlužování.",
       "trial": "První banka na {{days}} dní zdarma bez karty."
     }
+  },
+  "privacy": {
+    "title": "Soukromí v Kapesku",
+    "back": "Zpět do Kapeska",
+    "account": "Přihlášení",
+    "accountText": "E-mail rodiče používáme k zasílání ověřovacích kódů a připomínek před koncem přístupu. Přihlášení v prohlížeči udržuje soubor cookie.",
+    "bank": "Rodinná banka",
+    "bankText": "Kapesko ukládá názvy účtů, částky a historii pohybů. Tyto údaje vidí dospělí s přístupem k dané bance. Dětský účet můžete pojmenovat přezdívkou.",
+    "device": "Na tomto zařízení",
+    "deviceText": "Prohlížeč si pamatuje zvolený barevný režim. Na sdíleném zařízení se po použití aplikace odhlaste."
   }
 }

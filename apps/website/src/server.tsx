@@ -2,13 +2,14 @@ import { defaultLocale, locales } from "@kapesko/i18n";
 import { I18nextProvider } from "@kapesko/i18n/react";
 import { createWebsiteI18n } from "@kapesko/i18n/website";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
+import { Privacy } from "./Privacy";
 import { Homepage } from "./Homepage";
 import { homes, homePaths } from "./home";
 
 const origin = "https://kapesko.com";
 
 export function render(template: string) {
-  return homes.flatMap((home) => {
+  const pages = homes.flatMap((home) => {
     const i18n = createWebsiteI18n(home.lang);
     const title = i18n.t("website:homepage.title");
     const description = i18n.t("website:homepage.description");
@@ -52,4 +53,12 @@ export function render(template: string) {
       };
     });
   });
+  const i18n = createWebsiteI18n(defaultLocale);
+  const title = renderToStaticMarkup(<title>{i18n.t("website:privacy.title")}</title>);
+  const privacy = renderToString(<I18nextProvider i18n={i18n}><Privacy /></I18nextProvider>);
+  pages.push({
+    path: "/privacy",
+    html: template.replace("<!-- metadata -->", () => title).replace("<!-- homepage -->", () => privacy),
+  });
+  return pages;
 }
