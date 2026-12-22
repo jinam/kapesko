@@ -1,3 +1,4 @@
+import { paths } from "@kapesko/utils";
 import { randomBytes } from "node:crypto";
 import Fastify, { LogController, type FastifyInstance } from "fastify";
 import cookie from "@fastify/cookie";
@@ -59,7 +60,7 @@ export async function startServer(options: Options = {}) {
       hooks.removeContentTypeParser("application/json");
       hooks.addContentTypeParser("application/json", { parseAs: "buffer", bodyLimit: 1048576 },
         (_req, body, done) => done(null, body));
-      hooks.post<{ Body: Buffer }>("/api/stripe/webhook", { bodyLimit: 1048576 }, async (req, reply) => {
+      hooks.post<{ Body: Buffer }>(paths.stripeWebhook, { bodyLimit: 1048576 }, async (req, reply) => {
         if (!Buffer.isBuffer(req.body) || !await stripeWebhook(db, checkout, req.headers["stripe-signature"], req.body))
           return reply.code(400).send({ code: "invalid" });
         return {};

@@ -25,14 +25,6 @@ export type Session = {
   retryAfter?: number;
 };
 
-export const paths = {
-  session: "/api/auth/session",
-  requestCode: "/api/auth/request-code",
-  verifyCode: "/api/auth/verify-code",
-  register: "/api/auth/register",
-  logout: "/api/auth/logout",
-} as const;
-
 export type AuthRequests = {
   session: undefined;
   requestCode: { email: string; lang: Locale };

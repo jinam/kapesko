@@ -24,6 +24,8 @@ export async function testCheckout(sql: Sql) {
     async create(params: Stripe.Checkout.SessionCreateParams) {
       count++;
       assert.equal(params.mode, "payment");
+      assert.equal(params.success_url, origin + "/app?payment={CHECKOUT_SESSION_ID}");
+      assert.equal(params.cancel_url, origin + "/app?payment=cancelled");
       assert.deepEqual(params.managed_payments, { enabled: true });
       assert.deepEqual(params.line_items, [{ quantity: 1, price_data: {
         product: config.product, currency: "czk", unit_amount: 9900, tax_behavior: "inclusive",
@@ -67,6 +69,7 @@ export async function testCheckout(sql: Sql) {
   const mail: string[] = [];
   const remind = () => sendReminders(sql, origin, async message => {
     assert.match(message.text, /Nic vám automaticky nestrhneme/);
+    assert.equal(message.text.split("\n").at(-1), origin + "/app");
     mail.push(message.to);
   });
   await sql`update bank_trials set ends_at = now() + interval '7 days' where bank_id = ${bankId}`;

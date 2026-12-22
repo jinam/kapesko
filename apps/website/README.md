@@ -3,9 +3,10 @@
 From the repository root, follow the [server setup](../server/README.md) and
 run `pnpm exec jam` for development at http://localhost:3000.
 
-Fastify serves the public homepage to guests and the client to signed-in users
-at the same URL. The client handles /login, /register and /bank/:id.
-The public /privacy page is available in both states.
+Fastify serves prerendered pages at `/`, `/login` and `/register` to guests.
+Signed-in users are redirected from these pages to `/app`. The client handles
+all routes under `/app`, including `/app/bank/:id`. Guests follow a login
+redirect with `returnTo` for deep links. The `/privacy` page is always public.
 
 Build and check the production HTML with Node 22.20 or newer.
 

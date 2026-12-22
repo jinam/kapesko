@@ -1,3 +1,4 @@
+import { paths } from "@kapesko/utils";
 import type { FastifyInstance } from "fastify";
 import mercurius from "mercurius";
 import type { Database } from "@kapesko/db";
@@ -21,7 +22,7 @@ export async function graphqlRoutes(app: FastifyInstance, db: Database, sessions
       } };
     },
   });
-  app.post<{ Body: { query?: string; variables?: Record<string, unknown> } }>("/api/graphql", async (req, reply) => {
+  app.post<{ Body: { query?: string; variables?: Record<string, unknown> } }>(paths.graphql, async (req, reply) => {
     const user = await sessions.user(req);
     if (!user) return reply.code(401).send({ errors: [{ message: "expired", extensions: { code: "expired" } }] });
     const { query, variables } = req.body ?? {};

@@ -1,6 +1,7 @@
+import { paths } from "@kapesko/utils";
 import { operations, type User, type HistoryPage } from "@kapesko/graphql";
 import type { Locale } from "@kapesko/i18n";
-import { AuthFailure } from "../auth";
+import { AuthFailure } from "@kapesko/auth/browser";
 
 export function me(): Promise<User> {
   return request(operations.me, undefined, "me");
@@ -15,7 +16,7 @@ export function startCheckout(bankId: string, lang: Locale): Promise<string> {
 }
 
 async function request<T>(query: string, variables: unknown, field: keyof typeof operations): Promise<T> {
-  const response = await fetch("/api/graphql", {
+  const response = await fetch(paths.graphql, {
     method: "POST",
     credentials: "same-origin",
     headers: { "Content-Type": "application/json" },

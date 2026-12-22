@@ -5,9 +5,11 @@
   "type": "module",
   "description": "Static marketing website for Kapesko.",
   "dependencies": {
+    "@kapesko/auth": "workspace:*",
     "@kapesko/i18n": "workspace:*",
     "@kapesko/theme": "workspace:*",
     "@kapesko/ui": "workspace:*",
+    "@kapesko/utils": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"

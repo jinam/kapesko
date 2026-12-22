@@ -1,7 +1,8 @@
+import { paths } from "@kapesko/utils";
 import { defaultLocale, supportedLocales, type Locale } from "@kapesko/i18n";
 
 export const homePaths = {
-  cs: "/",
+  cs: paths.home,
 } as const satisfies Record<Locale, string>;
 
 function homeFor(lang: Locale) {

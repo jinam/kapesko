@@ -1,3 +1,4 @@
+import { manifest } from "../apps/client/src/manifest.ts";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { viteReactPlugin, viteTailwindPlugin } from "@jinam/jam";
@@ -8,6 +9,7 @@ export async function main() {
   process.env.NODE_ENV = "development";
   await startServer({
     async frontend(app) {
+      app.get("/manifest.webmanifest", (_, reply) => reply.type("application/manifest+json").send(manifest));
       const vite = await createServer({
         configFile: false, root: resolve("apps"), appType: "custom", publicDir: false,
         envDir: resolve("apps/website"), plugins: [viteReactPlugin(), viteTailwindPlugin()],
@@ -28,7 +30,7 @@ export async function main() {
         });
       });
       return async route => {
-        const page = route === "privacy" ? "website" : route;
+        const page = route === "client" ? "client" : "website";
         const html = await readFile(resolve("apps", page, "index.html"), "utf8");
         return vite.transformIndexHtml(`/${page}/index.html`, html.replace('src="/src/', `src="/${page}/src/`));
       };

@@ -4,7 +4,8 @@ import { execFileSync } from "node:child_process";
 import { createHmac, randomUUID } from "node:crypto";
 import { readdirSync } from "node:fs";
 import { createBank, recordAnnualPayment } from "../../packages/backend/src/billing.ts";
-import { paths, type AuthRequests, type Registration, type Session } from "../../packages/auth/src/index.ts";
+import { appDestination, paths } from "../../packages/utils/src/paths.ts";
+import type { AuthRequests, Registration, Session } from "../../packages/auth/src/index.ts";
 import { operations, type User, type HistoryPage } from "../../packages/graphql/src/index.ts";
 
 export async function main() {
@@ -47,19 +48,25 @@ export async function main() {
         assert.equal((await page("/")).body, "website");
         assert.equal((await page("/", "kapesko=session.invalid")).body, "website");
         assert.equal((await page("/privacy")).body, "privacy");
-        for (const url of ["/login", "/register"]) assert.equal((await page(url)).body, "client");
-        assert.equal((await page("/bank/abc")).headers.location, "/login?bank=abc");
-        for (const url of ["/cz", "/cz/", "/cz/index.html", "/index.html"]) {
-          const result = await page(url + "?ref=test");
-          assert.equal(result.statusCode, 308);
-          assert.equal(result.headers.location, "/?ref=test");
+        for (const name of ["login", "register"]) assert.equal((await page("/" + name)).body, name);
+        assert.equal((await page("/app")).headers.location, "/login");
+        for (const target of [null, "/application", "/app/../login", "//example.com/app", "https://example.com/app"]) {
+          assert.equal(appDestination(target, origin), "/app");
         }
-        for (const url of ["/_czk/", "/_czk/index.html", "/graphql", "/graphiql"]) {
+        const deepLink = "/app?payment=example";
+        assert.equal(appDestination(deepLink, origin), origin + deepLink);
+        for (const url of [deepLink, "/app/unknown?ref=123&x=abc"]) {
+          const result = await page(url);
+          assert.equal(result.statusCode, 302);
+          assert.equal(result.headers.location, "/login?returnTo=" + encodeURIComponent(url));
+        }
+        const missingPages = ["/bank/abc", "/cz", "/cz/", "/cz/index.html", "/index.html", "/unknown", "/application"];
+        for (const url of [...missingPages, "/api/unknown", "/assets/unknown", "/_czk/", "/_czk/index.html", "/graphql", "/graphiql"]) {
           assert.equal((await server.inject({ url })).statusCode, 404);
         }
         const api = (token = cookie) => {
           async function send(path: string, input?: unknown) {
-            const get = path === paths.session;
+            const get = path === paths.auth.session;
             const response = await fetch(base + path, {
               method: get ? "GET" : "POST",
               headers: { cookie: token, ...(get ? {} : { origin, "content-type": "application/json" }) },
@@ -79,26 +86,26 @@ export async function main() {
             return result;
           }
           async function graph<T>(key: keyof typeof operations, variables?: Record<string, unknown>): Promise<T> {
-            const result = await send("/api/graphql", { query: operations[key], variables });
+            const result = await send(paths.graphql, { query: operations[key], variables });
             return result.data[key];
           }
           return {
-            session: (): Promise<Session> => send(paths.session),
+            session: (): Promise<Session> => send(paths.auth.session),
             me: () => graph<User>("me"),
-            requestCode: (args: AuthRequests["requestCode"]) => send(paths.requestCode, args),
-            verifyCode: (args: AuthRequests["verifyCode"]) => send(paths.verifyCode, args),
-            register: ({ input }: { input: Registration }) => send(paths.register, input),
+            requestCode: (args: AuthRequests["requestCode"]) => send(paths.auth.requestCode, args),
+            verifyCode: (args: AuthRequests["verifyCode"]) => send(paths.auth.verifyCode, args),
+            register: ({ input }: { input: Registration }) => send(paths.auth.register, input),
             history: (args: { accountId: string; before?: string }) => graph<HistoryPage>("history", args),
             checkout: (bankId: string) => graph<string>("checkout", { bankId, lang: "cs" }),
-            logout: () => send(paths.logout),
+            logout: () => send(paths.auth.logout),
             send,
           };
         };
         assert.equal((await api().session()).stage, "guest");
         for (const query of Object.values(operations)) {
-          await assert.rejects(api().send("/api/graphql", { query }), { status: 401, code: "expired" });
+          await assert.rejects(api().send(paths.graphql, { query }), { status: 401, code: "expired" });
         }
-        const foreign = await fetch(base + paths.requestCode, {
+        const foreign = await fetch(base + paths.auth.requestCode, {
           method: "POST", headers: { origin: "https://other.example", "content-type": "application/json" }, body: "{}",
         });
         assert.equal(foreign.status, 403);
@@ -144,12 +151,20 @@ export async function main() {
         assert.equal(registrations.filter(result => result.status === "fulfilled").length, 1);
         await assert.rejects(api(proof).register({ input }), { code: "expired" });
         assert.deepEqual(await api().session(), { stage: "signedIn" });
-        await assert.rejects(api().send("/api/graphql", { query: "{ viewer { stage } }" }), { status: 400 });
+        await assert.rejects(api().send(paths.graphql, { query: "{ viewer { stage } }" }), { status: 400 });
         const viewer = await api().me();
-        assert.equal((await page("/")).body, "client");
+        for (const url of ["/", "/login", "/register", "/app/"]) {
+          const result = await page(url);
+          assert.equal(result.statusCode, 302);
+          assert.equal(result.headers.location, "/app");
+        }
         assert.equal((await page("/privacy")).body, "privacy");
-        assert.equal((await page("/bank/" + viewer.banks[0].id)).body, "client");
-        for (const url of ["/login", "/register"]) assert.equal((await page(url)).headers.location, "/");
+        for (const url of ["/app", "/app/bank/" + viewer.banks[0].id, "/app/unknown"]) {
+          assert.equal((await page(url)).body, "client");
+        }
+        for (const url of missingPages) {
+          assert.equal((await server.inject({ url, headers: { cookie } })).statusCode, 404);
+        }
         assert.equal(viewer.email, email);
         assert.equal(viewer.name, input.name);
         assert.equal(viewer.banks.length, 1);
@@ -258,11 +273,11 @@ export async function main() {
           const headers = { "cf-ipcountry": country };
           const home = await edge.inject({ url: "/?currency=USD", headers });
           assert.ok(home.body.includes(`data-currency="${currency}"`));
-          const state = await edge.inject({ url: paths.session, headers });
+          const state = await edge.inject({ url: paths.auth.session, headers });
           assert.equal(state.json().billingCurrency, currency);
         }
         for (let n = 1; n <= 31; n++) {
-          const response = await edge.inject({ method: "POST", url: paths.requestCode, headers: { origin }, payload: {} });
+          const response = await edge.inject({ method: "POST", url: paths.auth.requestCode, headers: { origin }, payload: {} });
           assert.equal(response.statusCode, n === 31 ? 429 : 400);
           if (n === 31) assert.equal(response.json().code, "limited");
         }
@@ -272,7 +287,7 @@ export async function main() {
         const signature = createHmac("sha256", "whsec_fixture").update(now + "." + payload).digest("hex");
         const headers = { "content-type": "application/json", "stripe-signature": `t=${now},v1=${signature}` };
         for (const body of [payload, payload.trim() + " "]) {
-          const result = await edge.inject({ method: "POST", url: "/api/stripe/webhook", headers, payload: body });
+          const result = await edge.inject({ method: "POST", url: paths.stripeWebhook, headers, payload: body });
           assert.equal(result.statusCode, body === payload ? 200 : 400);
         }
       } finally {

@@ -5,14 +5,14 @@ Rodinná aplikace pro správu kapesného a virtuálních účtů dětí. Monorep
 ## Kde začít
 
 - `apps/server/src/server.ts` spouští Fastify. Obsluhuje web, klienta i API. Ve vývoji připojuje `jam/main.ts` také Vite s HMR.
-- `apps/server/src/routes/pages.ts` rozhoduje, co zobrazit na `/`. Host vidí veřejný web, přihlášený uživatel klienta. `/privacy` je veřejná v obou stavech.
-- `apps/website/src/` obsahuje veřejný web v Reactu. `server.tsx` slouží k předrenderování HTML, `client.tsx` k hydrataci. Server vybírá regionální variantu ceny.
-- `apps/client/src/` obsahuje React aplikaci včetně `/login`, `/register` a `/bank/:id`. Začni v `App.tsx`.
+- `apps/server/src/routes/pages.ts` přesměruje přihlášené uživatele z `/`, `/login` a `/register` na `/app`. `/privacy` je veřejná v obou stavech.
+- `apps/website/src/` obsahuje veřejný web v Reactu včetně přihlášení a registrace. `server.tsx` slouží k předrenderování HTML, `client.tsx` k hydrataci. Server vybírá regionální variantu ceny.
+- `apps/client/src/` obsahuje React aplikaci pro přihlášené pod `/app`, včetně `/app/bank/:id`. Začni v `App.tsx`.
 - `packages/ui` sdílí komponenty a hooky. Barvy a další tokeny upravuj v `packages/theme/src/{colors,index}.ts`. Po změně spusť `pnpm exec jam theme/generate` a zahrň i vygenerované CSS.
 
 ## API a data
 
-- Přihlášení a registrace používají HTTP pod `/api/auth/`. Cesty a typy sdílí `packages/auth`. Obsluhu najdeš v `apps/server/src/routes/auth.ts`, správu relace v `plugins/session.ts` pod stejným `src/`.
+- Přihlášení a registrace používají HTTP pod `/api/auth/`. Typy sdílí `packages/auth`. Cesty webu, klienta a API jsou v `packages/utils/src/paths.ts`. Obsluhu najdeš v `apps/server/src/routes/auth.ts`, správu relace v `plugins/session.ts` pod stejným `src/`.
 - GraphQL běží na `POST /api/graphql`. Při změně operace zkontroluj serverové schéma v `apps/server/src/schema.ts` i sdílené operace a typy v `packages/graphql/src/index.ts`.
 - Logika bank, registrace, plateb, připomínek a e-mailů patří do `packages/backend/src/`.
 - PostgreSQL používá Drizzle. Schéma je v `packages/db/src/schema/`, migrace v `packages/db/migrations/`. Po změně schématu spusť `pnpm exec jam db/generate` a zkontroluj vzniklé SQL.

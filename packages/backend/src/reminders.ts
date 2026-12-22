@@ -1,3 +1,4 @@
+import { paths } from "@kapesko/utils";
 import { isLocale, defaultLocale, locales } from "@kapesko/i18n";
 import { backendMessages } from "@kapesko/i18n/backend";
 import type { Sql } from "postgres";
@@ -13,7 +14,7 @@ export async function sendReminders(sql: Sql, origin: string,
   for (const { bank_id } of due) {
     try {
       await sql.begin(async tx => {
-        const [bank] = await tx`select b.name, b.billing_language, b.billing_currency, b.timezone, u.email,
+        const [bank] = await tx`select b.name, b.billing_language, b.timezone, u.email,
           a.valid_until, a.valid_until::text as expiry,
           ceil(extract(epoch from a.valid_until - now()) / 86400)::int as days
           from bank_access a join banks b on b.id = a.bank_id
@@ -28,11 +29,10 @@ export async function sendReminders(sql: Sql, origin: string,
         const date = new Intl.DateTimeFormat(locales[lang].intl, {
           dateStyle: "long", timeStyle: "short", timeZone: bank.timezone,
         }).format(bank.valid_until);
-        const url = `${origin}/bank/${bank_id}?lang=${lang}&currency=${bank.billing_currency}&bank=${bank_id}`;
         await deliver({
           to: bank.email,
           subject: t("reminder.subject"),
-          text: t("reminder.body", { bank: bank.name, date }) + "\n\n" + url,
+          text: t("reminder.body", { bank: bank.name, date }) + "\n\n" + origin + paths.app,
         });
       });
     } catch { failed++; }

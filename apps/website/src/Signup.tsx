@@ -1,10 +1,11 @@
+import { paths } from "@kapesko/utils";
 import type { Currency } from "@kapesko/i18n";
 import { useTranslation } from "@kapesko/i18n/react";
 
 export function Signup({ currency, login = false }: { currency: Currency; login?: boolean }) {
   const { t, i18n } = useTranslation("website", { keyPrefix: "homepage.signup" });
   const params = new URLSearchParams({ lang: i18n.language, currency });
-  const href = (login ? "/login?" : "/register?") + params;
+  const href = (login ? paths.login : paths.register) + "?" + params;
 
   if (login) return <a className="text-primary" href={href}>{t("login")}</a>;
 

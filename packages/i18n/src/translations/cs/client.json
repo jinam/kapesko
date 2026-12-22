@@ -12,6 +12,7 @@
   "toLogin": "Už máte účet? Přihlaste se",
   "toRegister": "Jste tu poprvé? Založte si banku",
   "bankDetail": "Detail banky",
+  "notFound": "Stránka nebyla nalezena",
   "missingBank": "Tato banka vám není dostupná.",
   "email": "E-mail rodiče",
   "send": "Poslat kód",

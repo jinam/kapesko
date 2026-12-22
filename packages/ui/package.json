@@ -6,6 +6,7 @@
   "description": "Shared UI components for the Kapesko website and web application.",
   "exports": {
     ".": "./src/index.ts",
+    "./panel.css": "./src/panel.css",
     "./*.svg": "./assets/*.svg"
   },
   "peerDependencies": {

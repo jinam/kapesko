@@ -2,5 +2,7 @@
   "name": "@kapesko/utils",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "exports": { ".": "./src/paths.ts" },
   "description": "Shared utilities for Kapesko."
 }

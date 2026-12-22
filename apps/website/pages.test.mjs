@@ -32,3 +32,15 @@ test("Czech homepage with both regional prices and same-origin links", async () 
     }
   }
 });
+
+test("login and registration are prerendered for both regions", async () => {
+  for (const prefix of ["", "_czk/"]) {
+    for (const page of ["login", "register"]) {
+      const html = await readFile(new URL(`../../dist/website/${prefix}${page}/index.html`, import.meta.url), "utf8");
+      assert.match(html, /<input [^>]*type="email"/);
+      assert.ok(html.includes(`data-currency="${prefix ? "CZK" : "USD"}"`));
+      assert.match(html, page === "login" ? /Vítejte zpět/ : /Založte si rodinnou banku/);
+      if (page === "register") assert.match(html, prefix ? /99.Kč|CZK.99/ : /4[.,]99/);
+    }
+  }
+});

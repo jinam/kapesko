@@ -1,3 +1,4 @@
+import { paths } from "@kapesko/utils";
 import Stripe from "stripe";
 import type { Sql, TransactionSql } from "postgres";
 import { annualPrices, type Currency, type Locale } from "@kapesko/i18n";
@@ -40,7 +41,7 @@ export async function startCheckout(sql: Sql, config: Checkout, userId: string, 
       }
       await tx`update bank_checkouts set status = 'expired' where id = ${pending.id}`;
     }
-    const back = `${config.origin}/bank/${bankId}?lang=${lang}&currency=${currency}&bank=${bankId}`;
+    const back = config.origin + paths.app;
     const session = await sessions.create({
       mode: "payment",
       managed_payments: { enabled: true },
@@ -52,8 +53,8 @@ export async function startCheckout(sql: Sql, config: Checkout, userId: string, 
       line_items: [{ quantity: 1, price_data: {
         product: config.product, currency: currency.toLowerCase(), unit_amount: amount, tax_behavior: "inclusive",
       } }],
-      success_url: back + "&payment={CHECKOUT_SESSION_ID}",
-      cancel_url: back + "&payment=cancelled",
+      success_url: back + "?payment={CHECKOUT_SESSION_ID}",
+      cancel_url: back + "?payment=cancelled",
       expires_at: Math.floor(Date.now() / 1000) + 3600,
     });
     if (!session.url || session.livemode !== config.live || !session.managed_payments?.enabled ||

@@ -230,6 +230,9 @@ importers:
       '@kapesko/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@kapesko/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -272,6 +275,9 @@ importers:
       '@kapesko/graphql':
         specifier: workspace:*
         version: link:../../packages/graphql
+      '@kapesko/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
       '@pothos/core':
         specifier: ^4.18.1
         version: 4.18.1(graphql@16.15.0)
@@ -300,6 +306,9 @@ importers:
 
   apps/website:
     dependencies:
+      '@kapesko/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
       '@kapesko/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
@@ -309,6 +318,9 @@ importers:
       '@kapesko/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@kapesko/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -331,6 +343,9 @@ importers:
       '@kapesko/i18n':
         specifier: workspace:*
         version: link:../i18n
+      '@kapesko/utils':
+        specifier: workspace:*
+        version: link:../utils
 
   packages/backend:
     dependencies:
@@ -343,6 +358,9 @@ importers:
       '@kapesko/i18n':
         specifier: workspace:*
         version: link:../i18n
+      '@kapesko/utils':
+        specifier: workspace:*
+        version: link:../utils
       nodemailer:
         specifier: ^10.6.8
         version: 10.6.8

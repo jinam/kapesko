@@ -1,8 +1,9 @@
+import { paths } from "@kapesko/utils";
 import type { FastifyInstance } from "fastify";
 import rateLimit from "@fastify/rate-limit";
 import { isIP } from "node:net";
 import type { Database } from "@kapesko/db";
-import { paths, type Session } from "@kapesko/auth";
+import type { Session } from "@kapesko/auth";
 import type { sendCode } from "@kapesko/backend/code";
 import type { Sessions } from "../plugins/session.ts";
 import { authContext, AuthErrorResponse, session, type AuthContext } from "../auth/session.ts";
@@ -12,7 +13,7 @@ import { register } from "../auth/register.ts";
 import { logout } from "../auth/logout.ts";
 
 type Handler = (context: AuthContext, input: unknown) => Promise<Session>;
-const handlers: Record<keyof typeof paths, Handler> = { session, requestCode, verifyCode, register, logout };
+const handlers: Record<keyof typeof paths.auth, Handler> = { session, requestCode, verifyCode, register, logout };
 
 export async function authRoutes(app: FastifyInstance, db: Database, sessions: Sessions, sessionsSecret: string, deliver: typeof sendCode) {
   await app.register(rateLimit, {
@@ -23,10 +24,10 @@ export async function authRoutes(app: FastifyInstance, db: Database, sessions: S
     },
     errorResponseBuilder: (_, { ttl }) => new AuthErrorResponse("limited", Math.ceil(ttl / 1000)),
   });
-  for (const key of Object.keys(paths) as (keyof typeof paths)[]) {
+  for (const key of Object.keys(paths.auth) as (keyof typeof paths.auth)[]) {
     app.route({
       method: key === "session" ? "GET" : "POST",
-      url: paths[key],
+      url: paths.auth[key],
       config: { rateLimit: key === "requestCode" ? {} : false },
       async handler(req, reply) {
         let cookie: { value: string; maxAge: number } | undefined;

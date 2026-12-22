@@ -1,4 +1,4 @@
-import { AuthFailure } from "./auth";
+import { AuthFailure } from "@kapesko/auth/browser";
 import { useState } from "react";
 import { history } from "./graphql/client";
 import type { BankSummary, HistoryPage } from "@kapesko/graphql";

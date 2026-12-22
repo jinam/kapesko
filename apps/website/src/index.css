@@ -1,5 +1,6 @@
 @import "tailwindcss" source("./");
 @import "@kapesko/theme/theme.css";
+@import "@kapesko/ui/panel.css";
 
 html.dark { color-scheme: dark; }
 body {

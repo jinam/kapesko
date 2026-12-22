@@ -1,4 +1,5 @@
-import { errors, paths, type AuthRequests, type AuthError, type Session } from "@kapesko/auth";
+import { paths } from "@kapesko/utils";
+import { errors, type AuthRequests, type AuthError, type Session } from "./index.ts";
 
 export class AuthFailure extends Error {
   readonly code: AuthError;
@@ -11,7 +12,7 @@ export class AuthFailure extends Error {
 }
 
 export async function auth<K extends keyof AuthRequests>(key: K, input: AuthRequests[K]): Promise<Session> {
-  const response = await fetch(paths[key], {
+  const response = await fetch(paths.auth[key], {
     credentials: "same-origin",
     signal: AbortSignal.timeout(25000),
     ...(key === "session" ? { method: "GET" } : {

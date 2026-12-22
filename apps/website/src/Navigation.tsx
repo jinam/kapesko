@@ -1,3 +1,4 @@
+import { paths } from "@kapesko/utils";
 import type { Currency } from "@kapesko/i18n";
 import { Signup } from "./Signup";
 import { useRef, useState } from "react";
@@ -79,7 +80,6 @@ export function Header({ home, currency }: { home: Home; currency: Currency }) {
 export function Footer() {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
   const contact = import.meta.env.VITE_CONTACT_EMAIL;
-  const privacy = import.meta.env.VITE_PRIVACY_URL || "/privacy";
   const terms = import.meta.env.VITE_TERMS_URL;
   return (
     <footer className="wrap">
@@ -90,7 +90,7 @@ export function Footer() {
       <div className="footer-row legal">
         <span>© {new Date().getFullYear()} Kapesko</span>
         {contact && <a href={`mailto:${contact}`}>{contact}</a>}
-        {privacy && <a href={privacy}>{t("privacy")}</a>}
+        <a href={paths.privacy}>{t("privacy")}</a>
         {terms && <a href={terms}>{t("terms")}</a>}
       </div>
     </footer>

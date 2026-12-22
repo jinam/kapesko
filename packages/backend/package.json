@@ -15,6 +15,7 @@
     "@kapesko/db": "workspace:*",
     "@kapesko/graphql": "workspace:*",
     "@kapesko/i18n": "workspace:*",
+    "@kapesko/utils": "workspace:*",
     "nodemailer": "^10.6.8",
     "postgres": "^4.3.0",
     "stripe": "^23.4.0",
