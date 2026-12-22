@@ -48,7 +48,7 @@ function mailLimiter() {
   };
 }
 
-export function startApi() {
+export function startServer() {
   const dev = process.env.NODE_ENV === "development";
   const origin = process.env.APP_ORIGIN || (dev ? "http://localhost:3100" : "");
   const secret = process.env.AUTH_SECRET || (dev ? randomBytes(32).toString("hex") : "");

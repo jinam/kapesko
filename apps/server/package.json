@@ -1,8 +1,8 @@
 {
-  "name": "@kapesko/api",
+  "name": "@kapesko/server",
   "version": "0.1.0",
   "private": true,
-  "description": "GraphQL API for Kapesko.",
+  "description": "Kapesko server for GraphQL, authentication and payment webhooks.",
   "type": "module",
   "dependencies": {
     "@kapesko/graphql": "workspace:*",

@@ -1,9 +1,9 @@
 import { viteDev } from "@jinam/jam";
-import { startApi } from "../../apps/api/src/server.ts";
+import { startServer } from "../../apps/server/src/server.ts";
 
 export async function main() {
   process.env.NODE_ENV = "development";
-  const api = startApi();
+  const server = startServer();
   try {
     await viteDev({
       root: "apps/webapp",
@@ -13,7 +13,7 @@ export async function main() {
       },
     });
   } catch (error) {
-    api.close();
+    server.close();
     throw error;
   }
 }

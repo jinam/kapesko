@@ -6,7 +6,7 @@ root environment from `.env.example`, then run `pnpm exec jam db/migrate` and
 email at http://localhost:8025. The dev command also starts the API on loopback.
 Run `pnpm exec jam website/dev` separately for the landing page.
 
-`pnpm exec jam api/test` creates a disposable database on localhost port 5432
+`pnpm exec jam server/test` creates a disposable database on localhost port 5432
 using the current PostgreSQL user. It requires createdb, psql and dropdb.
 It captures codes in memory and never sends mail.
 
@@ -15,7 +15,7 @@ It captures codes in memory and never sends mail.
 - Build the PWA with `pnpm exec jam webapp/build`. Serve `dist/webapp` over HTTPS.
 - Set NODE_ENV=production, APP_ORIGIN to the exact HTTPS origin without a trailing
   slash, a stable random AUTH_SECRET, DATABASE_URL, SMTP_URL and a verified SMTP_FROM.
-  Run `pnpm exec jam api/start` and proxy POST /api/graphql on the same origin
+  Run `pnpm exec jam server/start` and proxy POST /api/graphql on the same origin
   to 127.0.0.1:4000. Forward Origin and cookies unchanged. Disable caching for this route.
 - The API limits mail by address in PostgreSQL and by IP in process memory.
   Set TRUST_PROXY=1 only behind a proxy that replaces X-Real-IP with the verified
@@ -57,7 +57,7 @@ A future scheduler should select eligible banks before posting.
    CZK in CZ and USD elsewhere. Without a trusted country production defaults to USD.
    Development accepts the landing page currency. Check migrated banks before launch.
    Europe/Prague defaults to CZK and other time zones to USD. All messages use Czech.
-4. Schedule `pnpm exec jam api/reminders` hourly with production environment variables.
+4. Schedule `pnpm exec jam server/reminders` hourly with production environment variables.
    The job sends the owner one reminder in each of the 7-day and 1-day windows
    per expiry. Monitor failures and Stripe webhook retries.
 
