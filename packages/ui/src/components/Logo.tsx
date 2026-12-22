@@ -19,38 +19,68 @@ const ear = `M91 233
 const faviconEar = "M98 234C29 183 -11 99 5 15Q8 -4 23 5C94 43 139 126 124 220C105 154 86 110 42 65C43 123 75 169 98 234Z";
 
 type SymbolProps = React.ComponentPropsWithoutRef<"svg"> & {
-  variant?: "symbol" | "favicon";
+  variant?: "symbol" | "favicon" | "coin";
 };
 
+function MonochromeCoin({ inverted }: { inverted: boolean }) {
+  const ears = (
+    <>
+      <path d={faviconEar} />
+      <path d={faviconEar} transform="translate(285 0) scale(-1 1)" />
+    </>
+  );
+  if (inverted) {
+    return (
+      <>
+        <mask id="favicon-cutout">
+          <rect width="400" height="400" fill="white" />
+          <g transform="translate(57.5 94)" fill="black">{ears}</g>
+        </mask>
+        <circle cx="200" cy="200" r="200" mask="url(#favicon-cutout)" />
+      </>
+    );
+  }
+  return (
+    <>
+      <circle cx="200" cy="200" r="186" fill="none" stroke="currentColor" strokeWidth="28" />
+      <g transform="translate(72 105) scale(.9)">{ears}</g>
+    </>
+  );
+}
+
 export function LogoSymbol({ variant = "symbol", ...props }: SymbolProps) {
-  const icon = variant === "favicon";
-  const contour = icon ? faviconEar : ear;
+  const icon = variant !== "symbol";
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox={icon ? "-47 -72 379 379" : "0 0 285 235"}
+      viewBox={icon ? "0 0 400 400" : "0 0 285 235"}
       fill="currentColor"
       shapeRendering="geometricPrecision"
       role="img"
       aria-label="Kapesko"
       {...props}
     >
-      {icon && (
+      {variant === "favicon" && (
+        <style>{`svg:root { color: ${colors.primary}; }
+          @media (prefers-color-scheme: dark) {
+            svg:root { color: ${darkColors.primary}; }
+          }`}</style>
+      )}
+      {icon ? <MonochromeCoin inverted={variant === "favicon"} /> : (
         <>
-          <style>{`svg:root { color: ${colors.primaryForeground}; --tile: ${colors.primary}; }
-            @media (prefers-color-scheme: dark) {
-              svg:root { color: ${darkColors.primaryForeground}; --tile: ${darkColors.primary}; }
-            }`}</style>
-          <rect x="-47" y="-72" width="379" height="379" rx="92" fill="var(--tile)" />
+          <path d={ear} />
+          <path d={ear} transform="translate(285 0) scale(-1 1)" />
         </>
       )}
-      <path d={contour} />
-      <path d={contour} transform="translate(285 0) scale(-1 1)" />
     </svg>
   );
 }
 
-export function Logo({ style, ...props }: React.ComponentPropsWithoutRef<"span">) {
+type LogoProps = React.ComponentPropsWithoutRef<"span"> & {
+  variant?: "symbol" | "coin";
+};
+
+export function Logo({ variant, style, ...props }: LogoProps) {
   return (
     <span
       {...props}
@@ -65,7 +95,7 @@ export function Logo({ style, ...props }: React.ComponentPropsWithoutRef<"span">
         ...style,
       }}
     >
-      <LogoSymbol aria-hidden="true" width="1.25em" />
+      <LogoSymbol variant={variant} aria-hidden="true" width="1.25em" />
       Kapesko
     </span>
   );

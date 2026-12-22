@@ -55,7 +55,10 @@
    <ellipse cy="6" rx="33" ry="26" fill="#007580"/>
    <ellipse rx="33" ry="26" fill="#f2a65a"/>
    <ellipse rx="24" ry="18" fill="none" stroke-width="2"/>
-   <path d="M-7-10V10M8-10-6 0 8 10" fill="none" stroke-width="4"/>
+   <g transform="translate(-16 -10) scale(.112 .1)" fill="#132f2e" stroke="none">
+    <path d="M98 234C29 183 -11 99 5 15Q8 -4 23 5C94 43 139 126 124 220C105 154 86 110 42 65C43 123 75 169 98 234Z"/>
+    <path d="M98 234C29 183 -11 99 5 15Q8 -4 23 5C94 43 139 126 124 220C105 154 86 110 42 65C43 123 75 169 98 234Z" transform="translate(285 0) scale(-1 1)"/>
+   </g>
   </g>
   <path d="M97 137l8 24m7-31 6 19m-55-39-17 8m29-59L60 43m39 4 2-23" fill="none" stroke-width="3"/>
  </g>

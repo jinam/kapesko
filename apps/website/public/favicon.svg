@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-47 -72 379 379" fill="currentColor" shape-rendering="geometricPrecision" role="img" aria-label="Kapesko"><style>svg:root { color: #ffffff; --tile: #007580; }
-            @media (prefers-color-scheme: dark) {
-              svg:root { color: #092e24; --tile: #53dce2; }
-            }</style><rect x="-47" y="-72" width="379" height="379" rx="92" fill="var(--tile)"></rect><path d="M98 234C29 183 -11 99 5 15Q8 -4 23 5C94 43 139 126 124 220C105 154 86 110 42 65C43 123 75 169 98 234Z"></path><path d="M98 234C29 183 -11 99 5 15Q8 -4 23 5C94 43 139 126 124 220C105 154 86 110 42 65C43 123 75 169 98 234Z" transform="translate(285 0) scale(-1 1)"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="currentColor" shape-rendering="geometricPrecision" role="img" aria-label="Kapesko"><style>svg:root { color: #007580; }
+          @media (prefers-color-scheme: dark) {
+            svg:root { color: #53dce2; }
+          }</style><mask id="favicon-cutout"><rect width="400" height="400" fill="white"></rect><g transform="translate(57.5 94)" fill="black"><path d="M98 234C29 183 -11 99 5 15Q8 -4 23 5C94 43 139 126 124 220C105 154 86 110 42 65C43 123 75 169 98 234Z"></path><path d="M98 234C29 183 -11 99 5 15Q8 -4 23 5C94 43 139 126 124 220C105 154 86 110 42 65C43 123 75 169 98 234Z" transform="translate(285 0) scale(-1 1)"></path></g></mask><circle cx="200" cy="200" r="200" mask="url(#favicon-cutout)"></circle></svg>
