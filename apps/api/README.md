@@ -1,0 +1,68 @@
+# Parent registration
+
+Run PostgreSQL 18 and a local SMTP catcher such as Mailpit. Configure the repository
+root environment from `.env.example`, then run `pnpm exec jam db/migrate` and
+`pnpm exec jam webapp/dev`. Open http://localhost:3100 and read the verification
+email at http://localhost:8025. The dev command also starts the API on loopback.
+Run `pnpm exec jam website/dev` separately for the landing page.
+
+`pnpm exec jam api/test` creates a disposable database on localhost port 5432
+using the current PostgreSQL user. It requires createdb, psql and dropdb.
+It captures codes in memory and never sends mail.
+
+## Deployment
+
+- Build the PWA with `pnpm exec jam webapp/build`. Serve `dist/webapp` over HTTPS.
+- Set NODE_ENV=production, APP_ORIGIN to the exact HTTPS origin without a trailing
+  slash, a stable random AUTH_SECRET, DATABASE_URL, SMTP_URL and a verified SMTP_FROM.
+  Run `pnpm exec jam api/start` and proxy POST /api/graphql on the same origin
+  to 127.0.0.1:4000. Forward Origin and cookies unchanged. Disable caching for this route.
+- The API limits mail by address in PostgreSQL and by IP in process memory.
+  Set TRUST_PROXY=1 only behind a proxy that replaces X-Real-IP with the verified
+  client IP. Otherwise all traffic behind that proxy shares the same IP limit.
+  Apply a shared rate limit at the edge for multiple instances.
+- The production website links to https://app.kapesko.com. Set VITE_SIGNUP_URL
+  at build time to override the registration and sign-in URL.
+
+## Bank access
+
+Run `pnpm exec jam db/migrate` before updating the API. For existing accounts
+the migration uses the oldest currently owned bank and its original creation
+time because there is no historical record of founders.
+
+Use `createBank` in a transaction when creating a bank. A unique claim in
+`bank_trials` gives each founder 90 days on their first bank. Ownership
+transfers and membership changes leave this claim and bank payments alone.
+Additional banks start in read-only mode.
+
+`bank_access` derives the status of each bank from its trial and annual payments.
+Database triggers block changes to accounts, transactions, rates and schedules
+without active access. Members retain access to balances and paginated history.
+A future scheduler should select eligible banks before posting.
+
+## One-time payments
+
+1. Confirm eligibility and enable [Stripe Managed Payments](https://docs.stripe.com/payments/managed-payments/set-up).
+   Start in the sandbox. Configure a product for 12 months of access to one bank
+   with the applicable supported tax code. Set STRIPE_PRODUCT_ID and STRIPE_SECRET_KEY
+   on the server. Keep all three Stripe variables empty to disable checkout.
+2. Forward POST /api/stripe/webhook with the original body and Stripe-Signature
+   to the API. Register it in Stripe, set STRIPE_WEBHOOK_SECRET for that endpoint
+   and subscribe to checkout.session.completed, checkout.session.async_payment_succeeded,
+   checkout.session.async_payment_failed, checkout.session.expired and charge.refunded.
+   Match the endpoint API version to the installed Stripe SDK. Verify test purchases,
+   asynchronous payments, refunds and replay before switching products and secrets to live mode.
+3. Behind Cloudflare, restrict origin access and overwrite both CF-IPCountry and
+   X-Real-IP from trusted edge data before enabling TRUST_PROXY=1. New banks use
+   CZK in CZ and USD elsewhere. Without a trusted country production defaults to USD.
+   Development accepts the landing page currency. Check migrated banks before launch.
+   Europe/Prague defaults to CZK and other time zones to USD. All messages use Czech.
+4. Schedule `pnpm exec jam api/reminders` hourly with production environment variables.
+   The job sends the owner one reminder in each of the 7-day and 1-day windows
+   per expiry. Monitor failures and Stripe webhook retries.
+
+The bank owner can buy one year. Prices in packages/i18n/src/currencies.ts are
+inclusive minor units. No subscriptions are created. A verified paid checkout
+adds one year to the later of current expiry and now. A full refund removes the
+corresponding year. Partial refunds leave access unchanged. A browser redirect
+alone never grants access. Test fixtures use synthetic signed events and local mail capture.

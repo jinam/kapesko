@@ -210,12 +210,38 @@ importers:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
 
-  apps/api: {}
+  apps/api:
+    dependencies:
+      '@kapesko/backend':
+        specifier: workspace:*
+        version: link:../../packages/backend
+      '@kapesko/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@kapesko/graphql':
+        specifier: workspace:*
+        version: link:../../packages/graphql
+      cookie:
+        specifier: ^1.0.2
+        version: 1.1.1
+      graphql:
+        specifier: ^16.15.0
+        version: 16.15.0
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.8
+        version: 22.20.8
 
   apps/cron: {}
 
   apps/webapp:
     dependencies:
+      '@kapesko/client':
+        specifier: workspace:*
+        version: link:../../packages/client
+      '@kapesko/graphql':
+        specifier: workspace:*
+        version: link:../../packages/graphql
       '@kapesko/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
@@ -272,9 +298,24 @@ importers:
 
   packages/backend:
     dependencies:
+      '@kapesko/db':
+        specifier: workspace:*
+        version: link:../db
+      '@kapesko/graphql':
+        specifier: workspace:*
+        version: link:../graphql
+      '@kapesko/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       nodemailer:
         specifier: ^10.6.8
         version: 10.6.8
+      postgres:
+        specifier: ^4.3.0
+        version: 4.3.0
+      stripe:
+        specifier: ^23.4.0
+        version: 23.4.0(@types/node@22.20.8)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -286,7 +327,11 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2
 
-  packages/client: {}
+  packages/client:
+    dependencies:
+      '@kapesko/graphql':
+        specifier: workspace:*
+        version: link:../graphql
 
   packages/db:
     dependencies:
@@ -304,7 +349,11 @@ importers:
         specifier: ^22.20.8
         version: 22.20.8
 
-  packages/graphql: {}
+  packages/graphql:
+    dependencies:
+      '@kapesko/i18n':
+        specifier: workspace:*
+        version: link:../i18n
 
   packages/i18n:
     dependencies:
@@ -1773,6 +1822,10 @@ packages:
     resolution: {integrity: sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==}
     engines: {node: '>= 0.6'}
 
+  cookie@1.1.1:
+    resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
+    engines: {node: '>=18'}
+
   cors@2.8.6:
     resolution: {integrity: sha512-tJtZBBHA6vjIAaF6EnIaq6laBBP9aq/Y3ouVJjEfoHbRBcHBAHYcMh/w8LDrk2PvIMMq8gmopa5D4V8RmbrxGw==}
     engines: {node: '>= 0.10'}
@@ -2900,6 +2953,15 @@ packages:
   strip-ansi@7.2.0:
     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
     engines: {node: '>=12'}
+
+  stripe@23.4.0:
+    resolution: {integrity: sha512-9TCSxe0M1pQheiq1CwF0at7AOLZn3FWQma5KOk3k239jNZRMbknTsMeNPQO2xCxXEzDAoYn9LNznScfroZq91A==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@types/node': '>=20'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
 
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
@@ -4626,6 +4688,8 @@ snapshots:
 
   cookie@0.7.2: {}
 
+  cookie@1.1.1: {}
+
   cors@2.8.6:
     dependencies:
       object-assign: 4.1.1
@@ -5534,6 +5598,10 @@ snapshots:
   strip-ansi@7.2.0:
     dependencies:
       ansi-regex: 6.6.0
+
+  stripe@23.4.0(@types/node@22.20.8):
+    optionalDependencies:
+      '@types/node': 22.20.8
 
   supports-color@7.2.0:
     dependencies:
