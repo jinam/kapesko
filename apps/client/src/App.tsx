@@ -1,7 +1,9 @@
 import { BankAccess } from "./BankAccess";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { auth, AuthFailure } from "./graphql/client";
-import type { AuthError, AuthState, Variables } from "@kapesko/graphql";
+import { auth, AuthFailure } from "./auth";
+import { me } from "./graphql/client";
+import type { AuthError, AuthRequests, Session } from "@kapesko/auth";
+import type { User } from "@kapesko/graphql";
 import { familyOffer, formatDate, type Locale } from "@kapesko/i18n";
 import { useTranslation } from "@kapesko/i18n/react";
 import { Logo } from "@kapesko/ui";
@@ -13,7 +15,7 @@ const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
 export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
   const { t } = useTranslation("client");
-  const [state, setState] = useState<AuthState>();
+  const [state, setState] = useState<Session & { user?: User }>();
   const fallback = currency === "USD" ? "USD" : "CZK";
   const offer = familyOffer(lang, state?.billingCurrency ?? fallback);
   const [email, setEmail] = useState("");
@@ -24,21 +26,36 @@ export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
   const codeInput = useRef<HTMLInputElement>(null);
   const deadline = useRef(0);
 
-  async function run<K extends keyof Variables>(key: K, args: Variables[K]) {
+  function expired() {
+    setState({ stage: "guest" });
+    setError("expired");
+    setCode("");
+    countdown(0);
+  }
+
+  async function run<K extends keyof AuthRequests>(key: K, args: AuthRequests[K]) {
     if (busy) return;
     setBusy(true);
     setError(undefined);
     try {
       const result = await auth(key, args);
-      setState(result);
-      setEmail(result.email || "");
+      if (result.stage === "signedIn") {
+        if (state?.stage !== "signedIn") setState(undefined);
+        const user = await me();
+        setState({ ...result, user });
+        setEmail(user.email);
+      } else {
+        setState(result);
+        setEmail(result.email || "");
+      }
       setCode("");
       countdown(result.retryAfter || 0);
     } catch (e) {
       const issue = e instanceof AuthFailure ? e : new AuthFailure("unavailable");
       setError(issue.code);
       if (issue.retryAfter) countdown(issue.retryAfter);
-      if (issue.code === "expired" || issue.code === "locked") setState({ stage: "guest" });
+      if (issue.code === "expired") expired();
+      if (issue.code === "locked") setState({ stage: "guest" });
       if (key === "verifyCode") setCode("");
     } finally {
       setBusy(false);
@@ -50,7 +67,7 @@ export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
     setWait(seconds);
   }
 
-  useEffect(() => { void run("viewer", undefined); }, []);
+  useEffect(() => { void run("session", undefined); }, []);
   useEffect(() => {
     if (wait <= 0) return;
     const timer = setTimeout(() => setWait(Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000))), 1000);
@@ -68,7 +85,7 @@ export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
     <main>
       <header><Logo variant="coin" /></header>
       <section className="panel" aria-busy={busy}>
-        {!state && (error ? <button onClick={() => run("viewer", undefined)}>{t("retry")}</button> : <p>{t("loading")}</p>)}
+        {!state && (error ? <button onClick={() => run("session", undefined)}>{t("retry")}</button> : <p>{t("loading")}</p>)}
         {state?.stage === "guest" && <>
           <div className="portrait"><img src="/welcome.webp" alt="" /></div>
           <h1>{t("welcome")}</h1>
@@ -107,21 +124,21 @@ export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
         </>}
         {state?.stage === "registration" && <RegistrationForm
           email={email} lang={lang} timezone={timezone} currency={offer.currency} busy={busy}
-          cancel={logout} submit={input => run("register", { input: { ...input, billingCurrency: offer.currency } })} />}
-        {state?.stage === "signedIn" && <>
+          cancel={logout} submit={input => run("register", { ...input, billingCurrency: offer.currency })} />}
+        {state?.user && <>
           <h1>{t("home")}</h1>
-          <p>{state.name} · {state.email}</p>
-          {state.banks?.map(bank => (
+          <p>{state.user.name} · {state.user.email}</p>
+          {state.user.banks.map(bank => (
             <article key={bank.id}>
               <h2>{bank.name}</h2>
               <small>{bank.status === "readOnly" || !bank.validUntil
                 ? t("readOnly")
                 : t(bank.status, { date: formatDate(new Date(bank.validUntil), lang, timezone) })}</small>
               {bank.accounts.map(account => (
-                <AccountHistory key={account.id} account={account} lang={lang} timezone={timezone} />
+                <AccountHistory onExpired={expired} key={account.id} account={account} lang={lang} timezone={timezone} />
               ))}
               {!bank.accounts.length && <p>{t("empty")}</p>}
-              {bank.isOwner && <BankAccess bank={bank} lang={lang} busy={busy} refresh={() => run("viewer", undefined)} />}
+              {bank.isOwner && <BankAccess onExpired={expired} bank={bank} lang={lang} busy={busy} refresh={() => run("session", undefined)} />}
             </article>
           ))}
           {children}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ChildInput, Registration } from "@kapesko/graphql";
+import type { ChildInput, Registration } from "@kapesko/auth";
 import { useTranslation } from "@kapesko/i18n/react";
 
 type Props = Pick<Registration, "email" | "lang" | "timezone" | "currency"> & {

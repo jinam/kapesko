@@ -6,8 +6,5 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
-  },
-  "dependencies": {
-    "@kapesko/i18n": "workspace:*"
   }
 }

@@ -12,12 +12,34 @@ or `pnpm exec jam website/dev` for the landing page alone.
 using the current PostgreSQL user. It requires createdb, psql and dropdb.
 It captures codes in memory and never sends mail.
 
+## HTTP authentication
+
+The shared routes and payload types live in `packages/auth`. Send JSON directly
+as the request body. The server maintains the current stage in an HttpOnly cookie.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | /api/auth/session | Restore guest, code, registration or signedIn state |
+| POST | /api/auth/request-code | Send a code for the supplied email and language |
+| POST | /api/auth/verify-code | Verify the email and six-digit code |
+| POST | /api/auth/register | Create the family from the registration form |
+| POST | /api/auth/logout | Revoke the session or discard unfinished authentication |
+
+On `signedIn`, request `me` through GraphQL to load the profile and banks.
+Authentication failures return an HTTP error with `code` and `retryAfter` in seconds.
+
 ## GraphQL
 
-`src/schema.ts` defines the public schema with Pothos. The Drizzle plugin loads
-banks and active accounts using the relations exported by `@kapesko/db`.
-Membership and payment details are scoped to the current request. The backend
-handles authentication, writes and cursor-based transaction history.
+`src/schema.ts` assembles the Pothos schema and executes approved operations.
+A valid session is required before execution. Guests, incomplete registrations
+and expired or revoked sessions get HTTP 401. Each resolver receives the current
+user in its context. Each object has its own module in `src/schema/`.
+Import the shared builder from `builder.ts` and reference the types you need
+in `query.ts` or `mutation.ts`.
+
+The Drizzle plugin loads banks and active accounts using the relations exported by `@kapesko/db`.
+Membership and payment details are scoped to the current request. The server handles
+authentication. The backend handles writes and cursor-based transaction history.
 
 Add client operations in `packages/graphql/src/index.ts`. The server validates
 them against the schema at startup and only executes those exact documents.
@@ -28,8 +50,9 @@ Run `pnpm exec jam server/test` to exercise the resolvers against PostgreSQL.
 - Build the PWA with `pnpm exec jam client/build`. Serve `dist/client` over HTTPS.
 - Set NODE_ENV=production, APP_ORIGIN to the exact HTTPS origin without a trailing
   slash, a stable random AUTH_SECRET, DATABASE_URL, SMTP_URL and a verified SMTP_FROM.
-  Run `pnpm exec jam server/start` and proxy POST /api/graphql on the same origin
-  to 127.0.0.1:4000. Forward Origin and cookies unchanged. Disable caching for this route.
+  Run `pnpm exec jam server/start` and proxy `/api/auth/*` and `/api/graphql` on
+  the same origin to 127.0.0.1:4000. Forward Origin, Cookie and Set-Cookie
+  unchanged and disable caching. Deploy client and server together.
 - The API limits mail by address in PostgreSQL and by IP in process memory.
   Set TRUST_PROXY=1 only behind a proxy that replaces X-Real-IP with the verified
   client IP. Otherwise all traffic behind that proxy shares the same IP limit.

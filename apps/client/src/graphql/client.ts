@@ -1,28 +1,20 @@
-import { errors, operations, type Registration, type AuthState, type HistoryPage, type Variables, type AuthError } from "@kapesko/graphql";
+import { operations, type User, type HistoryPage } from "@kapesko/graphql";
+import type { Locale } from "@kapesko/i18n";
+import { AuthFailure } from "../auth";
 
-export class AuthFailure extends Error {
-  readonly code: AuthError;
-  readonly retryAfter: number;
-  constructor(code: AuthError, retryAfter = 0) {
-    super(code);
-    this.code = code;
-    this.retryAfter = retryAfter;
-  }
-}
-
-export function auth<K extends keyof Variables>(operation: K, variables: Variables[K]): Promise<AuthState> {
-  return request(operations[operation], variables, "auth");
+export function me(): Promise<User> {
+  return request(operations.me, undefined, "me");
 }
 
 export function history(accountId: string, before?: string): Promise<HistoryPage> {
   return request(operations.history, { accountId, before }, "history");
 }
 
-export function startCheckout(bankId: string, lang: Registration["lang"]): Promise<string> {
+export function startCheckout(bankId: string, lang: Locale): Promise<string> {
   return request(operations.checkout, { bankId, lang }, "checkout");
 }
 
-async function request<T>(query: string, variables: unknown, field: "auth" | "history" | "checkout"): Promise<T> {
+async function request<T>(query: string, variables: unknown, field: keyof typeof operations): Promise<T> {
   const response = await fetch("/api/graphql", {
     method: "POST",
     credentials: "same-origin",
@@ -31,9 +23,7 @@ async function request<T>(query: string, variables: unknown, field: "auth" | "hi
     signal: AbortSignal.timeout(25000),
   });
   const result = await response.json();
-  const issue = result.errors?.[0]?.extensions;
-  if (!response.ok || !result.data?.[field]) {
-    throw new AuthFailure(errors.includes(issue?.code) ? issue.code : "unavailable", issue?.retryAfter);
-  }
+  if (response.status === 401) throw new AuthFailure("expired");
+  if (!response.ok || !result.data?.[field]) throw new AuthFailure("unavailable");
   return result.data[field];
 }

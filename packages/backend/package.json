@@ -7,7 +7,9 @@
   "exports": {
     "./mail": "./src/mail/transport.ts",
     "./checkout": "./src/checkout.ts",
-    "./auth": "./src/auth.ts"
+    "./banks": "./src/banks.ts",
+    "./registration": "./src/registration.ts",
+    "./code": "./src/mail/code.ts"
   },
   "dependencies": {
     "@kapesko/db": "workspace:*",

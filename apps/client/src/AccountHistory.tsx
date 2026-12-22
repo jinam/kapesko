@@ -1,12 +1,13 @@
+import { AuthFailure } from "./auth";
 import { useState } from "react";
 import { history } from "./graphql/client";
 import type { BankSummary, HistoryPage } from "@kapesko/graphql";
 import { formatDate, formatMoney, type Locale } from "@kapesko/i18n";
 import { useTranslation } from "@kapesko/i18n/react";
 
-type Props = { account: BankSummary["accounts"][number]; lang: Locale; timezone: string };
+type Props = { account: BankSummary["accounts"][number]; lang: Locale; timezone: string; onExpired: () => void };
 
-export function AccountHistory({ account, lang, timezone }: Props) {
+export function AccountHistory({ account, lang, timezone, onExpired }: Props) {
   const { t } = useTranslation("client");
   const [page, setPage] = useState<HistoryPage>();
   const [loading, setLoading] = useState(false);
@@ -20,7 +21,8 @@ export function AccountHistory({ account, lang, timezone }: Props) {
     try {
       const result = await history(account.id, page?.next ?? undefined);
       setPage({ entries: [...(page?.entries ?? []), ...result.entries], next: result.next });
-    } catch {
+    } catch (error) {
+      if (error instanceof AuthFailure && error.code === "expired") return onExpired();
       setFailed(true);
     } finally {
       setLoading(false);

@@ -4,10 +4,26 @@ import { randomBytes } from "node:crypto";
 import { isIP } from "node:net";
 import { parseCookie, stringifySetCookie } from "cookie";
 import { executeOperation } from "./schema.ts";
-import { createDb } from "@kapesko/db";
-import { operations } from "@kapesko/graphql";
-import { configureCheckout, handleStripeEvent } from "@kapesko/backend/checkout";
-import { authResolvers, AuthErrorResponse } from "@kapesko/backend/auth";
+import { createDb, type Database } from "@kapesko/db";
+import { paths, type Session } from "@kapesko/auth";
+import { bankService, InvalidBankRequest } from "@kapesko/backend/banks";
+import { sendCode } from "@kapesko/backend/code";
+import { configureCheckout } from "@kapesko/backend/checkout";
+import { authContext, AuthErrorResponse, currentUser, session, type AuthContext } from "./auth/session.ts";
+import { requestCode } from "./auth/request-code.ts";
+import { verifyCode } from "./auth/verify-code.ts";
+import { register } from "./auth/register.ts";
+import { logout } from "./auth/logout.ts";
+import { stripeWebhook } from "./webhooks/stripe.ts";
+
+type Handler = (context: AuthContext, input: unknown) => Promise<Session>;
+const routes = new Map<string, Handler>([
+  [paths.session, session],
+  [paths.requestCode, requestCode],
+  [paths.verifyCode, verifyCode],
+  [paths.register, register],
+  [paths.logout, logout],
+]);
 
 function mailLimiter() {
   const limits = new Map<string, { count: number; until: number }>();
@@ -26,7 +42,7 @@ function mailLimiter() {
   };
 }
 
-export async function startServer() {
+export async function startServer(options: { db?: Database; deliver?: typeof sendCode } = {}) {
   const dev = process.env.NODE_ENV === "development";
   const origin = process.env.APP_ORIGIN || (dev ? "http://localhost:3100" : "");
   const secret = process.env.AUTH_SECRET || (dev ? randomBytes(32).toString("hex") : "");
@@ -36,19 +52,28 @@ export async function startServer() {
   const checkout = configureCheckout(origin);
   const secure = origin.startsWith("https://");
   const name = secure ? "__Host-kapesko" : "kapesko";
-  const db = createDb();
+  const db = options.db ?? createDb();
   const sql = db.$client;
   const throttle = mailLimiter();
   const server = createServer(async (req, res) => {
     res.setHeader("Cache-Control", "private, no-store");
     res.setHeader("Content-Type", "application/json");
-    function fail(status: number, code = "invalid", retryAfter = 0) {
-      res.writeHead(status).end(JSON.stringify({ errors: [{ message: code, extensions: { code, retryAfter } }] }));
-    }
+    const route = routes.get(req.url ?? "");
+    const graphql = req.url === "/api/graphql";
     const webhook = req.url === "/api/stripe/webhook" && checkout;
-    if (!webhook && req.url !== "/api/graphql") return fail(404);
-    if (req.method !== "POST" || (!webhook && req.headers.origin !== origin) ||
-        req.headers["content-type"]?.split(";")[0] !== "application/json") return fail(403);
+    function fail(status: number, code = "invalid", retryAfter = 0) {
+      const error = { code, retryAfter };
+      if (retryAfter) res.setHeader("Retry-After", retryAfter);
+      res.writeHead(status).end(JSON.stringify(graphql
+        ? { errors: [{ message: code, extensions: error }] } : error));
+    }
+    if (!webhook && !graphql && !route) return fail(404);
+    const readSession = req.url === paths.session;
+    if (req.method !== (readSession ? "GET" : "POST")) return fail(405);
+    // Same-origin GET requests can omit Origin. All browser writes require it.
+    const checkOrigin = !webhook && (!readSession || req.headers.origin !== undefined);
+    if (checkOrigin && req.headers.origin !== origin) return fail(403);
+    if (!readSession && req.headers["content-type"]?.split(";")[0] !== "application/json") return fail(415);
     try {
       const chunks: Buffer[] = [];
       let size = 0;
@@ -58,54 +83,61 @@ export async function startServer() {
         chunks.push(chunk);
       }
       if (webhook) {
-        const signature = req.headers["stripe-signature"];
-        if (typeof signature !== "string") return fail(400);
-        let event;
-        try {
-          event = webhook.stripe.webhooks.constructEvent(Buffer.concat(chunks), signature, webhook.secret);
-        } catch { return fail(400); }
-        await handleStripeEvent(sql, webhook, event);
+        if (!await stripeWebhook(db, webhook, req.headers["stripe-signature"], Buffer.concat(chunks))) return fail(400);
         res.end("{}");
         return;
       }
+      const cookie = parseCookie(req.headers.cookie || "")[name] || "";
       let body;
-      try { body = JSON.parse(Buffer.concat(chunks).toString()); } catch { return fail(400); }
-      if (typeof body?.query !== "string") return fail(400);
-      if (body.query === operations.requestCode) {
-        const ip = req.headers["x-real-ip"];
-        const wait = throttle(process.env.TRUST_PROXY === "1" && typeof ip === "string" && isIP(ip)
-          ? ip : req.socket.remoteAddress || "unknown");
-        if (wait) return fail(429, "limited", wait);
+      if (size) {
+        try { body = JSON.parse(Buffer.concat(chunks).toString()); } catch { return fail(400); }
       }
-      let cookie: string | undefined;
-      const auth = authResolvers(sql, secret, parseCookie(req.headers.cookie || "")[name] || "", (value, maxAge) => {
-        cookie = stringifySetCookie(name, value, { httpOnly: true, secure, sameSite: "lax", path: "/", maxAge });
-      }, undefined, checkout, process.env.TRUST_PROXY === "1"
-        ? (req.headers["cf-ipcountry"] === "CZ" ? "CZK" : "USD")
-        : dev ? undefined : "USD");
-      const result = await executeOperation(db, auth, body.query, body.variables);
+      if (route) {
+        if (req.url === paths.requestCode) {
+          const ip = req.headers["x-real-ip"];
+          const wait = throttle(process.env.TRUST_PROXY === "1" && typeof ip === "string" && isIP(ip)
+            ? ip : req.socket.remoteAddress || "unknown");
+          if (wait) return fail(429, "limited", wait);
+        }
+        let nextCookie: string | undefined;
+        const ctx = authContext(sql, secret, cookie, (value, maxAge) => {
+          nextCookie = stringifySetCookie(name, value, { httpOnly: true, secure, sameSite: "lax", path: "/", maxAge });
+        }, options.deliver ?? sendCode, process.env.TRUST_PROXY === "1"
+          ? (req.headers["cf-ipcountry"] === "CZ" ? "CZK" : "USD")
+          : dev ? undefined : "USD");
+        const state = await route(ctx, body);
+        if (nextCookie) res.setHeader("Set-Cookie", nextCookie);
+        res.end(JSON.stringify(state));
+        return;
+      }
+      const user = await currentUser(sql, cookie);
+      if (!user) return fail(401, "expired");
+      if (typeof body?.query !== "string") return fail(400);
+      const result = await executeOperation({ db, user, banks: bankService(sql, user.id, checkout) }, body.query, body.variables);
       if (!result) return fail(400);
       if (result.errors) {
         const error = result.errors[0].originalError;
-        if (error instanceof AuthErrorResponse) return fail(200, error.code, error.retryAfter);
-        if (!result.errors[0].path) return fail(400);
+        if (error instanceof InvalidBankRequest || !result.errors[0].path) return fail(400);
         throw error;
       }
-      if (cookie) res.setHeader("Set-Cookie", cookie);
       res.end(JSON.stringify(result));
     } catch (error) {
+      if (error instanceof AuthErrorResponse) {
+        const status = error.code === "limited" ? 429 : error.code === "delivery" ? 503 : 400;
+        return fail(status, error.code, error.retryAfter);
+      }
       console.error("API request failed", error instanceof Error ? error.name : "Unknown");
       fail(500, "unavailable");
     }
   });
-  server.on("close", () => void sql.end());
+  if (!options.db) server.on("close", () => void sql.end());
   const port = Number(process.env.API_PORT || 4000);
   try {
     server.listen(port, "127.0.0.1");
     await once(server, "listening");
     return server;
   } catch (error) {
-    await sql.end();
+    if (!options.db) await sql.end();
     if ((error as NodeJS.ErrnoException).code === "EADDRINUSE") {
       throw new Error(`Port ${port} je obsazený. Zkontrolujte, zda už běží Kapesko, nebo změňte API_PORT.`);
     }

@@ -1,23 +1,3 @@
-import type { Locale } from "@kapesko/i18n";
-
-export type ChildInput = {
-  name: string;
-  opening: string;
-  allowance: string;
-  frequency: "weekly" | "monthly";
-  interest: string;
-};
-export type Registration = {
-  email: string;
-  name: string;
-  bank: string;
-  currency: string;
-  timezone: string;
-  lang: Locale;
-  billingCurrency?: "CZK" | "USD";
-  child?: ChildInput;
-};
-
 export type BankSummary = {
   id: string;
   name: string;
@@ -35,37 +15,25 @@ export type HistoryPage = {
   next: string | null;
 };
 
-export type AuthState = {
-  stage: "guest" | "code" | "registration" | "signedIn";
-  billingCurrency?: "CZK" | "USD" | null;
-  email?: string | null;
-  name?: string | null;
-  retryAfter?: number | null;
-  banks?: BankSummary[] | null;
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  banks: BankSummary[];
 };
-export const errors = ["invalid", "expired", "incorrect", "locked", "limited", "delivery", "unavailable"] as const;
-export type AuthError = typeof errors[number];
 
-const fields = `stage email name billingCurrency retryAfter banks { id name status validUntil billingCurrency isOwner checkoutEnabled lastCheckoutId paymentStatus accounts { id name balance currency } }`;
 export const operations = {
+  me: `query Me {
+    me {
+      id name email
+      banks {
+        id name status validUntil billingCurrency isOwner checkoutEnabled lastCheckoutId paymentStatus
+        accounts { id name balance currency }
+      }
+    }
+  }`,
   checkout: `mutation Checkout($bankId: ID!, $lang: String!) { checkout(bankId: $bankId, lang: $lang) }`,
   history: `query History($accountId: ID!, $before: ID) {
     history(accountId: $accountId, before: $before) { entries { id name amount occurredAt } next }
   }`,
-  viewer: `query Viewer { auth: viewer { ${fields} } }`,
-  requestCode: `mutation RequestCode($email: String!, $lang: String!) {
-    auth: requestCode(email: $email, lang: $lang) { ${fields} }
-  }`,
-  verifyCode: `mutation VerifyCode($email: String!, $code: String!) {
-    auth: verifyCode(email: $email, code: $code) { ${fields} }
-  }`,
-  register: `mutation Register($input: Registration!) { auth: register(input: $input) { ${fields} } }`,
-  logout: `mutation Logout { auth: logout { ${fields} } }`,
 } as const;
-export type Variables = {
-  viewer: undefined;
-  requestCode: { email: string; lang: Registration["lang"] };
-  verifyCode: { email: string; code: string };
-  register: { input: Registration };
-  logout: undefined;
-};

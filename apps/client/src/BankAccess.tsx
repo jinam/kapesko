@@ -1,3 +1,4 @@
+import { AuthFailure } from "./auth";
 import { useEffect, useRef, useState } from "react";
 import { startCheckout } from "./graphql/client";
 import type { BankSummary } from "@kapesko/graphql";
@@ -6,8 +7,8 @@ import { useTranslation } from "@kapesko/i18n/react";
 
 const query = new URLSearchParams(location.search);
 
-export function BankAccess({ bank, lang, busy, refresh }: {
-  bank: BankSummary; lang: Locale; busy: boolean; refresh: () => void;
+export function BankAccess({ bank, lang, busy, refresh, onExpired }: {
+  bank: BankSummary; lang: Locale; busy: boolean; refresh: () => void; onExpired: () => void;
 }) {
   const { t } = useTranslation("client");
   const [opening, setOpening] = useState(false);
@@ -39,7 +40,8 @@ export function BankAccess({ bank, lang, busy, refresh }: {
     setError(false);
     try {
       location.assign(await startCheckout(bank.id, lang));
-    } catch {
+    } catch (error) {
+      if (error instanceof AuthFailure && error.code === "expired") return onExpired();
       setError(true);
       setOpening(false);
     }

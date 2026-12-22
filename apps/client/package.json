@@ -5,6 +5,7 @@
   "description": "Kapesko progressive web app for parents and children.",
   "type": "module",
   "dependencies": {
+    "@kapesko/auth": "workspace:*",
     "@kapesko/graphql": "workspace:*",
     "@kapesko/i18n": "workspace:*",
     "@kapesko/theme": "workspace:*",
