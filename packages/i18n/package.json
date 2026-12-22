@@ -1,0 +1,28 @@
+{
+  "name": "@kapesko/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared locales, translations and formatting for Kapesko.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.ts",
+    "./website": "./src/website.ts"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "i18next": "^27.2.16",
+    "react-i18next": "^18.0.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "react": ">=19"
+  }
+}

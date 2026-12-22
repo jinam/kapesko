@@ -1,0 +1,37 @@
+{
+  "homepage": {
+    "title": "Kapesko — Kapesné pro celou rodinu",
+    "description": "Mějte společně přehled o kapesném. Na vlastním virtuálním účtu děti uvidí, za co utrácejí a kolik už si našetřily.",
+    "how": "Jak to funguje",
+    "faq": "Časté dotazy",
+    "heading": "Kapesné",
+    "highlight": "bez starostí.",
+    "intro": "Dopřejte dětem vlastní účet, kde uvidí, kolik mají kapesného, za co utrácejí a kolik už si našetřily.",
+    "action": "Jak to funguje",
+    "questions": "Časté dotazy",
+    "steps": {
+      "bank": {
+        "title": "Založte rodinnou banku",
+        "detail": "Každému dítěti vytvořte virtuální účet a zadejte, kolik má do začátku."
+      },
+      "allowance": {
+        "title": "Nastavte kapesné",
+        "detail": "Zvolte částku a jak často ji děti dostanou. Kdykoliv jim můžete přidat něco navíc."
+      },
+      "savings": {
+        "title": "Sledujte, jak úspory rostou",
+        "detail": "Zapisujte společně nákupy. Děti hned uvidí, kolik jim zbývá."
+      }
+    },
+    "answers": {
+      "money": {
+        "question": "Ukládají se do Kapeska skutečné peníze?",
+        "answer": "Ne. Peníze zůstávají u vás. V Kapesku si vedete přehled o tom, kolik jste dětem dali a kolik utratily."
+      },
+      "accounts": {
+        "question": "Může mít každé dítě vlastní účet?",
+        "answer": "Ano. Každé dítě může mít vlastní zůstatek i přehled kapesného a nákupů."
+      }
+    }
+  }
+}

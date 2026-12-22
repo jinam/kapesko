@@ -1,0 +1,37 @@
+{
+  "homepage": {
+    "title": "Kapesko — Pocket money for families",
+    "description": "Track pocket money together. Give kids their own virtual account where they can follow their spending and watch their savings grow.",
+    "how": "How it works",
+    "faq": "FAQ",
+    "heading": "Pocket money,",
+    "highlight": "made simple.",
+    "intro": "Give your kids a place to track their pocket money, see what they spend and save up for things they love.",
+    "action": "See how it works",
+    "questions": "Common questions",
+    "steps": {
+      "bank": {
+        "title": "Set up a family bank",
+        "detail": "Create a virtual account for each child and enter their starting balance."
+      },
+      "allowance": {
+        "title": "Add pocket money",
+        "detail": "Choose an amount and a schedule, or add a little extra whenever you like."
+      },
+      "savings": {
+        "title": "Watch savings grow",
+        "detail": "Record purchases together so your kids can see how much they have left."
+      }
+    },
+    "answers": {
+      "money": {
+        "question": "Does Kapesko hold real money?",
+        "answer": "No. You keep the money. Kapesko keeps a record of what you give your kids and what they spend."
+      },
+      "accounts": {
+        "question": "Can each child have their own account?",
+        "answer": "Yes. Each child can have a separate balance and their own history of pocket money and purchases."
+      }
+    }
+  }
+}
