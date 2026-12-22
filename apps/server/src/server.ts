@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { once } from "node:events";
 import { randomBytes } from "node:crypto";
 import { isIP } from "node:net";
 import { parseCookie, stringifySetCookie } from "cookie";
@@ -48,7 +49,7 @@ function mailLimiter() {
   };
 }
 
-export function startServer() {
+export async function startServer() {
   const dev = process.env.NODE_ENV === "development";
   const origin = process.env.APP_ORIGIN || (dev ? "http://localhost:3100" : "");
   const secret = process.env.AUTH_SECRET || (dev ? randomBytes(32).toString("hex") : "");
@@ -119,5 +120,16 @@ export function startServer() {
     }
   });
   server.on("close", () => void sql.end());
-  return server.listen(Number(process.env.API_PORT || 4000), "127.0.0.1");
+  const port = Number(process.env.API_PORT || 4000);
+  try {
+    server.listen(port, "127.0.0.1");
+    await once(server, "listening");
+    return server;
+  } catch (error) {
+    await sql.end();
+    if ((error as NodeJS.ErrnoException).code === "EADDRINUSE") {
+      throw new Error(`Port ${port} je obsazený. Zkontrolujte, zda už běží Kapesko, nebo změňte API_PORT.`);
+    }
+    throw error;
+  }
 }

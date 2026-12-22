@@ -3,7 +3,7 @@ import { startServer } from "../../apps/server/src/server.ts";
 
 export async function main() {
   process.env.NODE_ENV = "development";
-  const server = startServer();
+  const server = await startServer();
   try {
     await viteDev({
       root: "apps/webapp",

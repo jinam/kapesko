@@ -2,9 +2,11 @@
 
 Run PostgreSQL 18 and a local SMTP catcher such as Mailpit. Configure the repository
 root environment from `.env.example`, then run `pnpm exec jam db/migrate` and
-`pnpm exec jam webapp/dev`. Open http://localhost:3100 and read the verification
-email at http://localhost:8025. The dev command also starts the API on loopback.
-Run `pnpm exec jam website/dev` separately for the landing page.
+`pnpm exec jam`. This starts the landing page at http://localhost:3000, the web app
+at http://localhost:3100 and the API at http://127.0.0.1:4000 by default.
+Read the verification email at http://localhost:8025.
+For a smaller setup, run `pnpm exec jam webapp/dev` for the web app and API
+or `pnpm exec jam website/dev` for the landing page alone.
 
 `pnpm exec jam server/test` creates a disposable database on localhost port 5432
 using the current PostgreSQL user. It requires createdb, psql and dropdb.
