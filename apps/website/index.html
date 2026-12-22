@@ -3,6 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Apply the theme before the first paint, including on prerendered pages.
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("kapesko-theme"); } catch {}
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const root = document.documentElement;
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        function applyTheme() {
+          root.classList.toggle("dark", root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
+        }
+        applyTheme();
+        system.addEventListener("change", applyTheme);
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- metadata -->
   </head>
