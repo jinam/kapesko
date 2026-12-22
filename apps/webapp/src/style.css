@@ -1,0 +1,25 @@
+@import "tailwindcss" source("./");
+@import "@kapesko/theme/theme.css";
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+#root { display: grid; min-height: 100svh; place-items: center; }
+main { width: min(440px, 86%); text-align: center; padding-block: 48px; }
+main > span { font-size: 30px; }
+img {
+  display: block;
+  margin: 48px auto 28px;
+  border-radius: 24px;
+  box-shadow: 0 0 0 12px var(--primary-subtle);
+}
+h1 { margin: 0; font-weight: var(--font-weight-heading); font-size: clamp(32px, 7vw, 40px); line-height: 1.1; text-wrap: balance; }
+p { margin-block: 18px; font-size: 18px; line-height: 1.5; color: var(--muted-foreground); }
+summary, button { font: inherit; font-weight: var(--font-weight-button); cursor: pointer; }
+button { margin-top: 12px; background: var(--primary); color: var(--primary-foreground); padding: 16px 24px; border: 0; border-radius: 40px; }
+details { margin-top: 28px; text-align: left; background: var(--primary-subtle); padding: 0 20px; border-radius: 16px; }
+summary { padding: 18px 0; color: var(--foreground); }
+details p { font-size: 16px; margin: 0; padding-bottom: 20px; color: var(--foreground); }

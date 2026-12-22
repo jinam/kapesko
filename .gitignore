@@ -21,3 +21,6 @@ coverage/
 
 # Other
 examo
+
+# Local Cloudflare Worker state
+.wrangler/

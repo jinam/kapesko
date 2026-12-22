@@ -8,12 +8,27 @@ import { homes, homePaths } from "./home";
 const origin = "https://kapesko.com";
 
 export function render(template: string) {
-  return homes.map((home) => {
+  return homes.flatMap((home) => {
     const i18n = createWebsiteI18n(home.lang);
+    const title = i18n.t("website:homepage.title");
+    const description = i18n.t("website:homepage.description");
+    const image = `${origin}/share-${home.lang}.jpg`;
     const metadata = renderToStaticMarkup(
       <>
-        <title>{i18n.t("website:homepage.title")}</title>
-        <meta name="description" content={i18n.t("website:homepage.description")} />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Kapesko" />
+        <meta property="og:locale" content={home.lang === "cs" ? "cs_CZ" : "en_US"} />
+        <meta property="og:url" content={origin + home.path} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={image} />
         <link rel="canonical" href={origin + home.path} />
         {homes.map(({ lang, path }) => (
           <link key={lang} rel="alternate" hrefLang={lang} href={origin + path} />
@@ -21,17 +36,20 @@ export function render(template: string) {
         <link rel="alternate" hrefLang="x-default" href={origin + homePaths[defaultLocale]} />
       </>,
     );
-    const content = renderToString(
-      <I18nextProvider i18n={i18n}>
-        <Homepage home={home} />
-      </I18nextProvider>,
-    );
-    return {
-      path: home.path,
-      html: template
-        .replace('lang="en"', `lang="${home.lang}"`)
-        .replace("<!-- metadata -->", () => metadata)
-        .replace("<!-- homepage -->", () => content),
-    };
+    return (["USD", "CZK"] as const).map(currency => {
+      const content = renderToString(
+        <I18nextProvider i18n={i18n}>
+          <Homepage home={home} currency={currency} />
+        </I18nextProvider>,
+      );
+      return {
+        path: currency === "CZK" ? `/_czk${home.path}` : home.path,
+        html: template
+          .replace('lang="en"', `lang="${home.lang}"`)
+          .replace('id="root"', `id="root" data-currency="${currency}"`)
+          .replace("<!-- metadata -->", () => metadata)
+          .replace("<!-- homepage -->", () => content),
+      };
+    });
   });
 }

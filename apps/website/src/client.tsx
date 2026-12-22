@@ -8,7 +8,8 @@ import "./index.css";
 const root = document.getElementById("root")!;
 const home = resolveHome(location.pathname);
 const i18n = createWebsiteI18n(home.lang);
-const app = <I18nextProvider i18n={i18n}><Homepage home={home} /></I18nextProvider>;
+const currency = root.dataset.currency === "CZK" ? "CZK" : "USD";
+const app = <I18nextProvider i18n={i18n}><Homepage home={home} currency={currency} /></I18nextProvider>;
 
 if (import.meta.env.DEV) {
   document.documentElement.lang = home.lang;

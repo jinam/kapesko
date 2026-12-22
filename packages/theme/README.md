@@ -16,11 +16,16 @@ Import the theme after Tailwind CSS v4 in the global stylesheet. Add the
 @custom-variant dark (&:where(.dark, .dark *));
 ```
 
+The theme loads Outfit locally through Fontsource. Use `var(--font-sans)` for
+the family and `var(--font-weight-heading)` or `var(--font-weight-button)` for
+headings and buttons. For balances, use `var(--font-weight-amount)` with
+`font-variant-numeric: tabular-nums`.
+
 Use shadcn utilities such as `bg-primary text-primary-foreground` and
 `bg-card text-card-foreground`. Use `text-income`, `text-expense` and
 `text-savings` for amounts, with a sign or label to convey meaning.
 
-## React Native and email
+## React and email
 
 ```ts
 import { colors, darkColors, fontSize, radius, spacing } from "@kapesko/theme";
@@ -35,6 +40,6 @@ const cardStyle = {
 };
 ```
 
-Use numeric dimensions directly in React Native and React inline styles.
+Use numeric dimensions directly in React inline styles.
 On the web, spacing and font sizes use rem units based on a 16px root.
 The TypeScript key `xxl` maps to the Tailwind suffix `2xl`.

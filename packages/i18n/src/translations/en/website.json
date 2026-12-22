@@ -6,21 +6,20 @@
     "faq": "FAQ",
     "heading": "Pocket money,",
     "highlight": "made simple.",
-    "intro": "Give your kids a place to track their pocket money, see what they spend and save up for things they love.",
-    "action": "See how it works",
+    "intro": "Teach your kids to manage money. With their own virtual account, they can track their pocket money, spending and savings.",
     "questions": "Common questions",
     "steps": {
       "bank": {
         "title": "Set up a family bank",
-        "detail": "Create a virtual account for each child and enter their starting balance."
+        "detail": "Give each child a virtual account. Set their starting balance and the interest rate on their savings."
       },
       "allowance": {
         "title": "Add pocket money",
-        "detail": "Choose an amount and a schedule, or add a little extra whenever you like."
+        "detail": "Choose how much to give and how often. You can add a reward for helping out at home."
       },
       "savings": {
         "title": "Watch savings grow",
-        "detail": "Record purchases together so your kids can see how much they have left."
+        "detail": "Kids choose what to save for, like a new bike. They can see at a glance how much more they need."
       }
     },
     "answers": {
@@ -31,6 +30,124 @@
       "accounts": {
         "question": "Can each child have their own account?",
         "answer": "Yes. Each child can have a separate balance and their own history of pocket money and purchases."
+      },
+      "start": {
+        "question": "How can we try Kapesko?",
+        "answer": "Pick Ema or Adam in the demo. Add a reward as a parent, then switch to Child to see the updated balance and recent activity."
+      },
+      "phone": {
+        "question": "Does my child need a phone?",
+        "answer": "You can try the demo together on a single phone or computer. Switch between the parent and child views right on this page."
+      },
+      "interest": {
+        "question": "How does interest work?",
+        "answer": "You can set a monthly rate for each account. At 1%, a balance of $100 held for a month would earn $1. The demo lets you adjust the rate without simulating the passage of time."
+      },
+      "rewards": {
+        "question": "How are rewards different from pocket money?",
+        "answer": "Pocket money follows a regular schedule. A reward is a one-off extra, perhaps for helping in the garden. It doesn’t change the regular amount."
+      },
+      "goals": {
+        "question": "How can my child set a savings goal?",
+        "answer": "Choose a goal in the child view. The demo offers headphones or a bike. The progress bar shows how much your child has saved and how much they still need."
+      },
+      "data": {
+        "question": "What happens to the data in the demo?",
+        "answer": "The demo uses fictional accounts. Changes stay on this page and aren’t sent to a server. Select “Reset demo” or reload the page to restore the original values."
+      },
+      "price": {
+        "question": "How much does Kapesko cost?",
+        "answer": "Your whole family can try every feature free for {{days}} days without a payment card. After that, one subscription costs {{price}} a year, no matter how many children you have."
+      }
+    },
+    "demo": {
+      "title": "Kapesko in action",
+      "label": "Demo",
+      "parent": "Parent",
+      "child": "Child",
+      "accounts": "Kids’ accounts",
+      "balance": "Balance",
+      "weekly": "Weekly allowance",
+      "interest": "Monthly interest",
+      "reward": "Reward",
+      "expense": "Expense",
+      "goal": "Savings goal",
+      "headphones": "Headphones",
+      "bike": "Bike",
+      "history": "Recent activity",
+      "allowance": "Pocket money",
+      "book": "Book",
+      "reset": "Reset demo",
+      "undo": "Undo",
+      "reached": "Goal reached!",
+      "remaining": "{{amount}} to go",
+      "parentIntro": "Try running your family bank",
+      "parentTips": {
+        "first": "Choose a child to see their account.",
+        "second": "Set their weekly allowance and interest rate.",
+        "third": "Add a reward or record a purchase. Then switch to the child’s view."
+      },
+      "childIntro": "How close are you to your goal?",
+      "childTips": {
+        "first": "Check how much money you have.",
+        "second": "Pick a savings goal and see how much more you need.",
+        "third": "Look back at your rewards and purchases."
+      }
+    },
+    "learning": {
+      "title": "Small steps towards independence",
+      "intro": "Financial literacy starts with the first bit of pocket money. With Kapesko, kids learn to manage money through everyday choices.",
+      "value": {
+        "title": "The value of money",
+        "detail": "Ice cream today or a little more towards a bike? Kids see how each purchase affects their savings."
+      },
+      "interest": {
+        "title": "Patience pays off",
+        "detail": "As kids earn interest, they see how their savings grow when they leave money in their account."
+      },
+      "goal": {
+        "title": "Goals of their own",
+        "detail": "Kids choose what to save for and work out how much to set aside each week."
+      },
+      "mistakes": {
+        "title": "Room to make mistakes",
+        "detail": "If the money runs out early, you can review purchases together and decide what to try next time."
+      }
+    },
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "footer": "Footer navigation",
+    "learn": "Financial literacy",
+    "data": "Demo data",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "invite": {
+      "title": "Big things start with a little pocket money.",
+      "detail": "Try all features free for {{days}} days. Then pay {{price}} a year for your whole family."
+    },
+    "signup": {
+      "start": "Start for free",
+      "demo": "Try the demo",
+      "title": "Sign-up is coming soon",
+      "detail": "In the meantime, explore the parent and child views in the demo. No account needed.",
+      "close": "Close"
+    },
+    "pricing": {
+      "nav": "Pricing",
+      "title": "One family. One subscription.",
+      "trial": "First {{days}} days free",
+      "perYear": "a year",
+      "family": "for the whole family",
+      "included": "All features included",
+      "noCard": "No card needed to start.",
+      "summary": "{{days}} days free, then {{price}} a year for the whole family.",
+      "features": {
+        "accounts": "Accounts for all your children",
+        "allowance": "Regular pocket money and rewards",
+        "history": "Income and spending history",
+        "interest": "Custom interest rates for each account",
+        "goals": "Multiple savings goals at once",
+        "reports": "Monthly spending and savings reports"
       }
     }
   }

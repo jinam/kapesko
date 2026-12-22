@@ -7,7 +7,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./react": "./src/react.ts",
-    "./website": "./src/website.ts"
+    "./website": "./src/website.ts",
+    "./webapp": "./src/webapp.ts"
   },
   "peerDependencies": {
     "react": ">=19"

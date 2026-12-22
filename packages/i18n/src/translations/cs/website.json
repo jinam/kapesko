@@ -6,21 +6,20 @@
     "faq": "Časté dotazy",
     "heading": "Kapesné",
     "highlight": "bez starostí.",
-    "intro": "Dopřejte dětem vlastní účet, kde uvidí, kolik mají kapesného, za co utrácejí a kolik už si našetřily.",
-    "action": "Jak to funguje",
+    "intro": "Naučte děti hospodařit s penězi. S vlastním virtuálním účtem získají přehled o kapesném, výdajích i úsporách.",
     "questions": "Časté dotazy",
     "steps": {
       "bank": {
         "title": "Založte rodinnou banku",
-        "detail": "Každému dítěti vytvořte virtuální účet a zadejte, kolik má do začátku."
+        "detail": "Každému dítěti založte virtuální účet. Nastavte počáteční částku i úrok z úspor."
       },
       "allowance": {
         "title": "Nastavte kapesné",
-        "detail": "Zvolte částku a jak často ji děti dostanou. Kdykoliv jim můžete přidat něco navíc."
+        "detail": "Zvolte, kolik a jak často děti dostanou. Za pomoc doma jim můžete přidat odměnu."
       },
       "savings": {
         "title": "Sledujte, jak úspory rostou",
-        "detail": "Zapisujte společně nákupy. Děti hned uvidí, kolik jim zbývá."
+        "detail": "Děti si samy zvolí, na co spoří, třeba na nové kolo. Hned vidí, kolik jim ještě chybí."
       }
     },
     "answers": {
@@ -31,6 +30,124 @@
       "accounts": {
         "question": "Může mít každé dítě vlastní účet?",
         "answer": "Ano. Každé dítě může mít vlastní zůstatek i přehled kapesného a nákupů."
+      },
+      "start": {
+        "question": "Jak si Kapesko vyzkoušíme?",
+        "answer": "V ukázce vyberte Emu nebo Adama. Jako rodič přidejte odměnu a přepněte na Dítě. Změnu uvidíte v zůstatku i v historii."
+      },
+      "phone": {
+        "question": "Potřebuje dítě vlastní telefon?",
+        "answer": "Na vyzkoušení vám stačí jeden telefon nebo počítač. Pohled rodiče a dítěte přepínáte přímo na stránce."
+      },
+      "interest": {
+        "question": "Jak fungují úroky?",
+        "answer": "U každého účtu můžete nastavit měsíční úrok. Například při 1 % by k nezměněnému zůstatku 500 Kč za měsíc přibylo 5 Kč. V ukázce si sazbu nastavíte, čas v ní ale neplyne."
+      },
+      "rewards": {
+        "question": "Jak se liší odměna od kapesného?",
+        "answer": "Kapesné se opakuje pravidelně. Odměnu přidáte jednorázově, třeba za pomoc na zahradě. Výše kapesného se tím nezmění."
+      },
+      "goals": {
+        "question": "Jak si dítě nastaví vlastní cíl?",
+        "answer": "V pohledu dítěte vyberte spořicí cíl. V ukázce jsou na výběr sluchátka a kolo. Ukazatel hned zobrazí, kolik už je našetřeno a kolik ještě chybí."
+      },
+      "data": {
+        "question": "Co se stane s údaji v ukázce?",
+        "answer": "Ukázka pracuje se smyšlenými účty. Změny zůstávají jen v otevřené stránce a neodesílají se na server. Tlačítkem „Obnovit ukázku“ nebo načtením stránky znovu se vrátíte k původním hodnotám."
+      },
+      "price": {
+        "question": "Kolik stojí Kapesko?",
+        "answer": "Prvních {{days}} dní si celá rodina může vyzkoušet všechny funkce zdarma bez platební karty. Potom stojí předplatné {{price}} ročně bez ohledu na počet dětí."
+      }
+    },
+    "demo": {
+      "title": "Kapesko v akci",
+      "label": "Ukázka",
+      "parent": "Rodič",
+      "child": "Dítě",
+      "accounts": "Dětské účty",
+      "balance": "Zůstatek",
+      "weekly": "Kapesné týdně",
+      "interest": "Měsíční úrok",
+      "reward": "Odměna",
+      "expense": "Výdaj",
+      "goal": "Spořicí cíl",
+      "headphones": "Sluchátka",
+      "bike": "Kolo",
+      "history": "Poslední pohyby",
+      "allowance": "Kapesné",
+      "book": "Knížka",
+      "reset": "Obnovit ukázku",
+      "undo": "Vrátit",
+      "reached": "Cíl splněn!",
+      "remaining": "Chybí {{amount}}",
+      "parentIntro": "Vyzkoušejte si rodinnou banku",
+      "parentTips": {
+        "first": "Vyberte dítě a podívejte se na jeho účet.",
+        "second": "Nastavte týdenní kapesné a úrok z úspor.",
+        "third": "Přidejte odměnu nebo zapište výdaj. Pak se přepněte do pohledu dítěte."
+      },
+      "childIntro": "Kolik ještě zbývá našetřit?",
+      "childTips": {
+        "first": "Podívejte se, kolik peněz máte na účtu.",
+        "second": "Vyberte si vlastní cíl a zjistěte, jak blízko k němu máte.",
+        "third": "V historii uvidíte každou odměnu i útratu."
+      }
+    },
+    "learning": {
+      "title": "Malé kroky k velké samostatnosti",
+      "intro": "Finanční gramotnost začíná u prvního kapesného. S Kapeskem se děti učí hospodařit při každodenním rozhodování.",
+      "value": {
+        "title": "Hodnota peněz",
+        "detail": "Zmrzlina dnes, nebo o něco víc na kolo? Děti vidí, jak každý nákup ovlivní jejich úspory."
+      },
+      "interest": {
+        "title": "Trpělivost se vyplácí",
+        "detail": "Díky úrokům děti vidí, jak jim úspory rostou, když část kapesného nechají na účtu."
+      },
+      "goal": {
+        "title": "Vlastní cíle",
+        "detail": "Děti si vyberou, na co chtějí spořit, a naplánují si, kolik si každý týden odloží."
+      },
+      "mistakes": {
+        "title": "Bezpečný prostor pro chyby",
+        "detail": "Když kapesné dojde dřív, společně projdete útraty a vymyslíte, co příště udělat jinak."
+      }
+    },
+    "skip": "Přejít na obsah",
+    "menu": "Menu",
+    "footer": "Navigace v patičce",
+    "learn": "Finanční gramotnost",
+    "data": "Data v ukázce",
+    "privacy": "Ochrana soukromí",
+    "terms": "Podmínky používání",
+    "invite": {
+      "title": "Velké věci začínají malým kapesným.",
+      "detail": "Vyzkoušejte všechny funkce na {{days}} dní zdarma. Potom zaplatíte {{price}} ročně za celou rodinu."
+    },
+    "signup": {
+      "start": "Začít zdarma",
+      "demo": "Vyzkoušet ukázku",
+      "title": "Registraci připravujeme",
+      "detail": "Zatím si můžete bez účtu vyzkoušet, jak Kapesko funguje z pohledu rodiče i dítěte.",
+      "close": "Zavřít"
+    },
+    "pricing": {
+      "nav": "Ceník",
+      "title": "Jedna rodina. Jedno předplatné.",
+      "trial": "Prvních {{days}} dní zdarma",
+      "perYear": "ročně",
+      "family": "za celou rodinu",
+      "included": "Všechny funkce v ceně",
+      "noCard": "Začnete bez platební karty.",
+      "summary": "{{days}} dní zdarma, potom {{price}} ročně za celou rodinu.",
+      "features": {
+        "accounts": "Účty pro všechny děti",
+        "allowance": "Pravidelné kapesné a odměny",
+        "history": "Historie příjmů a výdajů",
+        "interest": "Vlastní úrok pro každý účet",
+        "goals": "Více spořicích cílů najednou",
+        "reports": "Měsíční přehledy útrat a úspor"
       }
     }
   }

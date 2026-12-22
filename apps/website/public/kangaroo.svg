@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 480">
+ <defs>
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <circle cx="3" cy="3" r="1.45" fill="#007580"/>
+  </pattern>
+ </defs>
+ <!-- Screen tone and motion lines -->
+ <circle cx="304" cy="246" r="190" fill="#d6eae6"/>
+ <path fill="url(#dots)" opacity=".55" d="M297 437A191 191 0 0 0 468 148L64 369l101-30-76 44 131-39-85 46Z"/>
+ <path fill="#f6faf8" d="M65 327 521 122 73 310M46 303 327 177 46 297M190 427 557 275 176 414"/>
+ <g fill="#132f2e">
+  <path d="M48 442 505 433 442 441 485 444 162 449 199 445Z"/>
+  <path d="M414 123 539 61 428 122M438 129l70-31-59 31M37 366l134-56-99 47"/>
+ </g>
+ <g fill="#faf7ed" stroke="#132f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Swept tail, rear foot -->
+  <path d="M339 317Q452 392 552 254Q532 392 341 421Z"/>
+  <path fill="#739b98" stroke="none" d="M384 360Q486 353 543 272Q507 376 372 409Z"/>
+  <path fill="#132f2e" stroke="none" d="M448 347Q498 324 552 254Q543 317 486 358L507 330 479 346 497 325Z"/>
+  <path fill="#739b98" d="M253 298Q201 296 205 335L242 390 208 416Q137 404 120 436L235 435 300 371Z"/>
+  <!-- Ears and face -->
+  <path d="M231 112C204 80 202 12 216 12Q239 11 258 86Z"/>
+  <path d="M233 92Q213 57 218 29Q237 46 246 82Z" stroke="none" fill="#f2a65a"/>
+  <path d="M263 82C289 39 378 1 381 21Q379 59 304 103"/>
+  <path fill="#f2a65a" stroke="none" d="M282 79Q315 43 365 30Q349 58 304 81L313 68Z"/>
+  <path d="M206 101C225 66 263 64 284 76L301 62 298 78 316 73 308 87Q322 98 321 118L336 122 320 132 330 138 310 144 319 175 249 186 235 161C190 160 167 142 165 118Q164 108 179 110Q201 112 206 101Z"/>
+  <path fill="#739b98" stroke="none" d="M213 155Q258 156 285 132L278 144 314 123 310 134 319 132 307 143 315 171 251 181 237 159Z"/>
+  <path fill="#132f2e" stroke="none" d="M158 110C161 103 184 105 187 112Q189 120 173 127Q159 124 158 110Z"/>
+  <path d="M187 136Q204 150 220 130M222 91Q231 82 241 87" fill="none" stroke-width="4"/>
+  <ellipse cx="235" cy="111" rx="10" ry="13" fill="#132f2e" stroke="none"/>
+  <circle cx="232" cy="106" r="3.7" fill="white" stroke="none"/>
+  <circle cx="239" cy="117" r="1.8" fill="white" stroke="none"/>
+  <path d="M256 121l-4 6m12-6-4 6m12-6-4 6" stroke="#739b98" stroke-width="3"/>
+  <!-- Hoodie, folded hood and sleeves -->
+  <g fill="#007580">
+   <path d="M247 178 199 235 156 203 129 235Q182 311 215 281L252 261"/>
+   <path d="M239 170Q264 162 320 164L377 275 364 331Q260 361 217 315L224 295 216 284 232 230 225 215Z"/>
+   <path d="M225 168 243 154Q283 172 303 151Q349 122 390 153L368 168 385 171Q362 207 311 204L286 193 249 202Z"/>
+  </g>
+  <path fill="#132f2e" stroke="none" d="M244 158 265 181 304 162 284 189 346 163 328 184 374 173 347 199 309 202 329 264 355 321 287 338 227 315 281 311 253 301 297 301 282 219 287 201 247 205Z"/>
+  <path d="M241 193 229 239m41-44-11 60" fill="none" stroke="#faf7ed" stroke-width="3"/>
+  <path d="M221 296 238 268 285 275 310 310" fill="none" stroke-width="3"/>
+  <path d="M142 220Q107 206 93 183L115 191 103 175 139 194Q146 173 155 181L150 207Z"/>
+  <path fill="#132f2e" d="M125 231 151 199 166 211 140 244Z"/>
+  <path fill="#007580" d="M309 207Q342 180 363 222L381 260 374 258 380 280 319 314 291 275 338 255 325 234"/>
+  <path fill="#132f2e" stroke="none" d="M338 255 354 251 341 246 329 221 326 236 303 242 322 244 312 258 289 269 308 286 321 312 378 279 367 267 364 278 317 293 309 272Z"/>
+  <path d="M295 272 268 284 302 304 312 294Z"/>
+  <!-- Haunch and long foot -->
+  <path d="M345 367Q281 325 326 293Q368 265 405 326Q428 366 343 440H201Q215 410 308 416Z"/>
+  <path fill="#739b98" stroke="none" d="M302 433 358 361 338 363 357 345 326 354 355 329 339 330Q366 303 395 317Q419 346 387 388L341 437 228 437Z"/>
+  <path fill="#132f2e" stroke="none" d="M359 374 306 417 324 392 336 373 345 365 329 353 365 364 345 350 377 357Z"/>
+  <path d="M225 438q3-8 15-12m7 12q4-7 12-10M140 434l11-9" fill="none" stroke-width="3"/>
+  <!-- Coin toss -->
+  <g transform="translate(104 92) rotate(-29)">
+   <ellipse cy="6" rx="33" ry="26" fill="#007580"/>
+   <ellipse rx="33" ry="26" fill="#f2a65a"/>
+   <ellipse rx="24" ry="18" fill="none" stroke-width="2"/>
+   <path d="M-7-10V10M8-10-6 0 8 10" fill="none" stroke-width="4"/>
+  </g>
+  <path d="M97 137l8 24m7-31 6 19m-55-39-17 8m29-59L60 43m39 4 2-23" fill="none" stroke-width="3"/>
+ </g>
+</svg>
