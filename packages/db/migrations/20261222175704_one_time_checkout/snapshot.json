@@ -1,0 +1,568 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "507c401d-c14a-44ca-b76b-d8b99fab842e",
+  "prevIds": [
+    "050bf207-dea1-4903-b258-ec95292217e4"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "bank_checkouts"
+      ],
+      "writes": [
+        "s|tbl|public.bank_checkouts",
+        "n|tbl|public.bank_checkouts",
+        "e|tbl|public.bank_checkouts",
+        "n|rel|public.bank_checkouts",
+        "n|type|public.bank_checkouts",
+        "n|rel|public.bank_checkouts_pkey",
+        "n|rel|public.bank_checkouts_payment_intent_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "bank_reminders"
+      ],
+      "writes": [
+        "s|tbl|public.bank_reminders",
+        "n|tbl|public.bank_reminders",
+        "e|tbl|public.bank_reminders",
+        "n|rel|public.bank_reminders",
+        "n|type|public.bank_reminders",
+        "n|rel|public.bank_reminders_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "banks",
+        "billing_currency"
+      ],
+      "writes": [
+        "s|col|public.banks.billing_currency",
+        "n|col|public.banks.billing_currency",
+        "e|col|public.banks.billing_currency"
+      ],
+      "reads": [
+        "n|tbl|public.banks",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "banks",
+        "billing_language"
+      ],
+      "writes": [
+        "s|col|public.banks.billing_language",
+        "n|col|public.banks.billing_language",
+        "e|col|public.banks.billing_language"
+      ],
+      "reads": [
+        "n|tbl|public.banks",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "bank_checkouts",
+        "bank_checkout_lookup"
+      ],
+      "writes": [
+        "s|idx|public.bank_checkout_lookup",
+        "n|idx|public.bank_checkout_lookup",
+        "e|idx|public.bank_checkout_lookup",
+        "n|rel|public.bank_checkout_lookup"
+      ],
+      "reads": [
+        "n|tbl|public.bank_checkouts",
+        "n|sch|public",
+        "n|col|public.bank_checkouts.bank_id",
+        "n|col|public.bank_checkouts.created_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "bank_checkouts"
+      ],
+      "writes": [
+        "s|fk|public.bank_checkouts.bank_checkouts_bank_id_banks_id_fkey",
+        "n|fk|public.bank_checkouts.bank_checkouts_bank_id_banks_id_fkey",
+        "e|fk|public.bank_checkouts.bank_checkouts_bank_id_banks_id_fkey",
+        "n|con|public.bank_checkouts.bank_checkouts_bank_id_banks_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.bank_checkouts",
+        "n|sch|public",
+        "n|tbl|public.banks",
+        "n|sch|public",
+        "n|col|public.bank_checkouts.bank_id",
+        "n|col|public.banks.id",
+        "e|uniqueness|public.banks.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "bank_checkouts"
+      ],
+      "writes": [
+        "s|fk|public.bank_checkouts.bank_checkouts_buyer_id_users_id_fkey",
+        "n|fk|public.bank_checkouts.bank_checkouts_buyer_id_users_id_fkey",
+        "e|fk|public.bank_checkouts.bank_checkouts_buyer_id_users_id_fkey",
+        "n|con|public.bank_checkouts.bank_checkouts_buyer_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.bank_checkouts",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.bank_checkouts.buyer_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "bank_reminders"
+      ],
+      "writes": [
+        "s|fk|public.bank_reminders.bank_reminders_bank_id_banks_id_fkey",
+        "n|fk|public.bank_reminders.bank_reminders_bank_id_banks_id_fkey",
+        "e|fk|public.bank_reminders.bank_reminders_bank_id_banks_id_fkey",
+        "n|con|public.bank_reminders.bank_reminders_bank_id_banks_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.bank_reminders",
+        "n|sch|public",
+        "n|tbl|public.banks",
+        "n|sch|public",
+        "n|col|public.bank_reminders.bank_id",
+        "n|col|public.banks.id",
+        "e|uniqueness|public.banks.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "bank_checkouts",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "bank_reminders",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "banks",
+        "name": "billing_currency",
+        "type": "varchar(3)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'USD'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "banks",
+        "name": "billing_language",
+        "type": "varchar(2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'en'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "id",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "bank_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "buyer_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "amount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "currency",
+        "type": "varchar(3)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "payment_intent",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "status",
+        "type": "varchar(16)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'open'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_reminders",
+        "name": "bank_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_reminders",
+        "name": "valid_until",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_reminders",
+        "name": "days",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_reminders",
+        "name": "sent_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "bank_checkout_lookup",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "bank_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "bank_checkouts_bank_id_banks_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "bank_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "banks",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "bank_checkouts_buyer_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "buyer_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_reminders",
+        "name": "bank_reminders_bank_id_banks_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "bank_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "banks",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_reminders",
+        "name": "bank_reminders_pkey",
+        "columns": [
+          "bank_id",
+          "valid_until",
+          "days"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "bank_checkouts_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bank_checkouts",
+        "name": "bank_checkouts_payment_intent_key",
+        "nameExplicit": false,
+        "columns": [
+          "payment_intent"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

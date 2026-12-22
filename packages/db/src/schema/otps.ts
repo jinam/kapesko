@@ -6,7 +6,7 @@ export const otps = pgTable(
   {
     id: uuid("id").primaryKey().default(sql`uuidv7()`),
     email: varchar("email", { length: 254 }).notNull(),
-    // Hex-encoded HMAC-SHA256 of the challenge ID and code.
+    // Hex-encoded HMAC-SHA256 of the challenge ID and code, replaced by a single-use setup proof after verification.
     codeHash: varchar("code_hash", { length: 64 }).notNull(),
     attempts: integer("attempts").notNull().default(0),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
