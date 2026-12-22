@@ -1,12 +1,11 @@
-import { defaultLocale, locales, supportedLocales, type Locale } from "@kapesko/i18n";
+import { defaultLocale, supportedLocales, type Locale } from "@kapesko/i18n";
 
 export const homePaths = {
-  en: "/",
-  cs: "/cz/",
+  cs: "/",
 } as const satisfies Record<Locale, string>;
 
 function homeFor(lang: Locale) {
-  return { lang, path: homePaths[lang], label: locales[lang].name };
+  return { lang, path: homePaths[lang] };
 }
 
 export const homes = supportedLocales.map(homeFor);

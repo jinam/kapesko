@@ -1,4 +1,4 @@
-import { defaultLocale } from "@kapesko/i18n";
+import { defaultLocale, locales } from "@kapesko/i18n";
 import { I18nextProvider } from "@kapesko/i18n/react";
 import { createWebsiteI18n } from "@kapesko/i18n/website";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
@@ -19,7 +19,7 @@ export function render(template: string) {
         <meta name="description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Kapesko" />
-        <meta property="og:locale" content={home.lang === "cs" ? "cs_CZ" : "en_US"} />
+        <meta property="og:locale" content={locales[home.lang].intl.replace("-", "_")} />
         <meta property="og:url" content={origin + home.path} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -45,7 +45,7 @@ export function render(template: string) {
       return {
         path: currency === "CZK" ? `/_czk${home.path}` : home.path,
         html: template
-          .replace('lang="en"', `lang="${home.lang}"`)
+          .replace('lang="cs"', `lang="${home.lang}"`)
           .replace('id="root"', `id="root" data-currency="${currency}"`)
           .replace("<!-- metadata -->", () => metadata)
           .replace("<!-- homepage -->", () => content),

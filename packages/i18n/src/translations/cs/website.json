@@ -33,15 +33,15 @@
       },
       "start": {
         "question": "Jak si Kapesko vyzkoušíme?",
-        "answer": "V ukázce vyberte Emu nebo Adama. Jako rodič přidejte odměnu a přepněte na Dítě. Změnu uvidíte v zůstatku i v historii."
+        "answer": "Klikněte na „Začít zdarma“ a zadejte e-mail rodiče. Pošleme vám ověřovací kód. Po jeho zadání si pojmenujete rodinnou banku a můžete založit první dětský účet."
       },
       "phone": {
         "question": "Potřebuje dítě vlastní telefon?",
-        "answer": "Na vyzkoušení vám stačí jeden telefon nebo počítač. Pohled rodiče a dítěte přepínáte přímo na stránce."
+        "answer": "Ne. Kapesko můžete s dítětem používat společně na vašem telefonu, tabletu nebo počítači."
       },
       "interest": {
         "question": "Jak fungují úroky?",
-        "answer": "U každého účtu můžete nastavit měsíční úrok. Například při 1 % by k nezměněnému zůstatku 500 Kč za měsíc přibylo 5 Kč. V ukázce si sazbu nastavíte, čas v ní ale neplyne."
+        "answer": "U každého účtu můžete nastavit měsíční úrok. Například při 1 % by k nezměněnému zůstatku 500 Kč za měsíc přibylo 5 Kč."
       },
       "rewards": {
         "question": "Jak se liší odměna od kapesného?",
@@ -49,49 +49,31 @@
       },
       "goals": {
         "question": "Jak si dítě nastaví vlastní cíl?",
-        "answer": "V pohledu dítěte vyberte spořicí cíl. V ukázce jsou na výběr sluchátka a kolo. Ukazatel hned zobrazí, kolik už je našetřeno a kolik ještě chybí."
-      },
-      "data": {
-        "question": "Co se stane s údaji v ukázce?",
-        "answer": "Ukázka pracuje se smyšlenými účty. Změny zůstávají jen v otevřené stránce a neodesílají se na server. Tlačítkem „Obnovit ukázku“ nebo načtením stránky znovu se vrátíte k původním hodnotám."
+        "answer": "Dítě si vybere, na co chce spořit, a zadá cílovou částku. Hned uvidí, kolik už má našetřeno a kolik mu ještě chybí."
       },
       "price": {
         "question": "Kolik stojí Kapesko?",
-        "answer": "Prvních {{days}} dní si celá rodina může vyzkoušet všechny funkce zdarma bez platební karty. Potom stojí předplatné {{price}} ročně bez ohledu na počet dětí."
-      }
-    },
-    "demo": {
-      "title": "Kapesko v akci",
-      "label": "Ukázka",
-      "parent": "Rodič",
-      "child": "Dítě",
-      "accounts": "Dětské účty",
-      "balance": "Zůstatek",
-      "weekly": "Kapesné týdně",
-      "interest": "Měsíční úrok",
-      "reward": "Odměna",
-      "expense": "Výdaj",
-      "goal": "Spořicí cíl",
-      "headphones": "Sluchátka",
-      "bike": "Kolo",
-      "history": "Poslední pohyby",
-      "allowance": "Kapesné",
-      "book": "Knížka",
-      "reset": "Obnovit ukázku",
-      "undo": "Vrátit",
-      "reached": "Cíl splněn!",
-      "remaining": "Chybí {{amount}}",
-      "parentIntro": "Vyzkoušejte si rodinnou banku",
-      "parentTips": {
-        "first": "Vyberte dítě a podívejte se na jeho účet.",
-        "second": "Nastavte týdenní kapesné a úrok z úspor.",
-        "third": "Přidejte odměnu nebo zapište výdaj. Pak se přepněte do pohledu dítěte."
+        "answer": "První rodinnou banku si můžete na {{days}} dní vyzkoušet zdarma bez platební karty. Zaváděcí cena za dalších 12 měsíců je {{price}} za jednu banku bez ohledu na počet dětí a dospělých."
       },
-      "childIntro": "Kolik ještě zbývá našetřit?",
-      "childTips": {
-        "first": "Podívejte se, kolik peněz máte na účtu.",
-        "second": "Vyberte si vlastní cíl a zjistěte, jak blízko k němu máte.",
-        "third": "V historii uvidíte každou odměnu i útratu."
+      "banks": {
+        "question": "Můžu mít víc rodinných bank?",
+        "answer": "Ano. Každá banka má vlastní dobu platnosti, která se při změně vlastníka nemění. Zkušební dobu získáte pouze u první banky, kterou založíte."
+      },
+      "expiry": {
+        "question": "Co se stane, když přístup neprodloužím?",
+        "answer": "Nic vám nestrhneme. Zůstatky a historii si dál můžete prohlížet. Změny na účtech budou opět dostupné po jednorázové platbě za dalších 12 měsíců."
+      },
+      "renewal": {
+        "question": "Zůstane mi zaváděcí cena i v dalších letech?",
+        "answer": "Zaváděcí cena platí pro aktuální nákup. Před každým prodloužením uvidíte aktuální cenu a sami se rozhodnete, zda zaplatíte. Přístup se automaticky neprodlužuje."
+      },
+      "early": {
+        "question": "Můžu přístup prodloužit předem?",
+        "answer": "Ano. K dosavadní platnosti přičteme 12 měsíců. Nepřijdete ani o zbývající dny zdarma. Pokud už přístup vypršel, nový rok začíná dnem platby."
+      },
+      "refund": {
+        "question": "Jak požádám o vrácení peněz?",
+        "answer": "Otevřete potvrzení o platbě od Link a přejděte na podporu objednávky. O vrácení peněz můžete požádat také přes odkaz v přehledu zaplacené banky."
       }
     },
     "learning": {
@@ -117,38 +99,35 @@
     "skip": "Přejít na obsah",
     "menu": "Menu",
     "footer": "Navigace v patičce",
-    "learn": "Finanční gramotnost",
-    "data": "Data v ukázce",
+    "learn": "Co se děti naučí",
     "privacy": "Ochrana soukromí",
     "terms": "Podmínky používání",
     "invite": {
       "title": "Velké věci začínají malým kapesným.",
-      "detail": "Vyzkoušejte všechny funkce na {{days}} dní zdarma. Potom zaplatíte {{price}} ročně za celou rodinu."
+      "detail": "První banka na {{days}} dní zdarma. Pak se sami rozhodnete, jestli chcete pokračovat. Zaváděcí cena je {{price}} za 12 měsíců pro jednu banku."
     },
     "signup": {
-      "start": "Začít zdarma",
-      "demo": "Vyzkoušet ukázku",
-      "title": "Registraci připravujeme",
-      "detail": "Zatím si můžete bez účtu vyzkoušet, jak Kapesko funguje z pohledu rodiče i dítěte.",
-      "close": "Zavřít"
+      "login": "Přihlásit se",
+      "start": "Začít zdarma"
     },
     "pricing": {
       "nav": "Ceník",
-      "title": "Jedna rodina. Jedno předplatné.",
-      "trial": "Prvních {{days}} dní zdarma",
-      "perYear": "ročně",
-      "family": "za celou rodinu",
+      "title": "Jedna banka pro celou rodinu.",
       "included": "Všechny funkce v ceně",
-      "noCard": "Začnete bez platební karty.",
-      "summary": "{{days}} dní zdarma, potom {{price}} ročně za celou rodinu.",
+      "summary": "{{days}} dní zdarma · Bez platební karty · Bez automatických plateb",
       "features": {
-        "accounts": "Účty pro všechny děti",
+        "accounts": "Neomezený počet dětí i dospělých",
         "allowance": "Pravidelné kapesné a odměny",
         "history": "Historie příjmů a výdajů",
         "interest": "Vlastní úrok pro každý účet",
         "goals": "Více spořicích cílů najednou",
         "reports": "Měsíční přehledy útrat a úspor"
-      }
+      },
+      "bank": "za jednu rodinnou banku",
+      "introductory": "Zaváděcí cena",
+      "period": "na 12 měsíců",
+      "oneTime": "Jednorázová platba bez automatického prodlužování.",
+      "trial": "První banka na {{days}} dní zdarma bez karty."
     }
   }
 }

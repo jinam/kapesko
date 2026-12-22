@@ -1,5 +1,5 @@
 // Offline fallback only. Never cache account pages, API responses or credentials.
-const cacheName = "kapesko-offline-v1";
+const cacheName = "kapesko-offline-v2";
 const fallback = "/offline.html";
 
 self.addEventListener("install", event => {
@@ -7,7 +7,7 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(Promise.all([caches.delete("kapesko-offline-v1"), self.clients.claim()]));
 });
 
 self.addEventListener("fetch", event => {

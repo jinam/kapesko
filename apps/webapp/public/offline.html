@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="cs">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,16 +7,13 @@
     <style>
       body { background: #f6faf8; color: #142f2b; font: 18px system-ui; text-align: center; padding: 18vh 24px; }
       button { font: inherit; background: #007580; color: white; border: 0; border-radius: 40px; padding: 14px 28px; cursor: pointer; }
-      html[lang="en"] [lang="cs"], html[lang="cs"] [lang="en"] { display: none; }
     </style>
   </head>
   <body>
     <h1>Kapesko</h1>
-    <p lang="cs">Jste offline. Zkontrolujte připojení k internetu.</p>
-    <p lang="en">You’re offline. Check your internet connection.</p>
-    <button><span lang="cs">Zkusit znovu</span><span lang="en">Try again</span></button>
+    <p>Jste offline. Zkontrolujte připojení k internetu.</p>
+    <button>Zkusit znovu</button>
     <script>
-      if (navigator.language.startsWith("cs")) document.documentElement.lang = "cs";
       document.querySelector("button").onclick = () => location.reload();
     </script>
   </body>

@@ -1,6 +1,6 @@
 import { useTranslation } from "@kapesko/i18n/react";
 import { Signup } from "./Signup";
-import type { familyOffer } from "./currencies";
+import type { familyOffer } from "@kapesko/i18n";
 
 type PricingProps = {
   offer: ReturnType<typeof familyOffer>;
@@ -14,11 +14,12 @@ export function Pricing({ offer }: PricingProps) {
       <h2 id="pricing-title">{t("title")}</h2>
       <div className="family-plan">
         <div className="offer">
-          <span className="trial">{t("trial", offer)}</span>
-          <p><strong>{offer.price}</strong> {t("perYear")}</p>
-          <p>{t("family")}</p>
+          <span className="introductory">{t("introductory")}</span>
+          <p><strong>{offer.price}</strong> {t("period")}</p>
+          <p>{t("bank")}</p>
+          <p className="one-time">{t("oneTime")}</p>
           <Signup currency={offer.currency} />
-          <small>{t("noCard")}</small>
+          <small>{t("trial", offer)}</small>
         </div>
         <div className="benefits">
           <h3>{t("included")}</h3>

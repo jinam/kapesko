@@ -1,9 +1,8 @@
 import { useTranslation } from "@kapesko/i18n/react";
 import { Footer, Header } from "./Navigation";
-import { Signup, SignupPreview } from "./Signup";
+import { Signup } from "./Signup";
 import { Pricing } from "./Pricing";
-import { familyOffer, type Currency } from "./currencies";
-import { AppDemo } from "./AppDemo";
+import { familyOffer, type Currency } from "@kapesko/i18n";
 import type { Home } from "./home";
 
 const lessons = [
@@ -13,6 +12,32 @@ const lessons = [
   { key: "mistakes", icon: <path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8.5 12l2.5 2.5 5-5" /> },
 ] as const;
 
+function MascotHalo({ learning = false }: { learning?: boolean }) {
+  const id = learning ? "reading-halo" : "coin-halo";
+  const accent = learning ? "var(--primary)" : "var(--secondary)";
+  return (
+    <svg className="absolute inset-0 size-full" viewBox="0 0 480 480" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor={learning ? "var(--secondary)" : "var(--primary-subtle)"} stopOpacity={learning ? .12 : 1} />
+          <stop offset="1" stopColor={learning ? "var(--secondary)" : "var(--primary)"} stopOpacity=".32" />
+        </linearGradient>
+      </defs>
+      <circle cx="240" cy="248" r="177" fill={`url(#${id})`} />
+      <g fill="none" strokeLinecap="round">
+        <circle cx="240" cy="248" r="164" stroke={learning ? "var(--secondary-subtle)" : "var(--background)"} strokeWidth="3" />
+        <path stroke={learning ? "var(--secondary)" : "var(--primary)"} opacity=".42" strokeWidth="3"
+          d="M45 228A196 196 0 0 0 308 432M426 187A196 196 0 0 1 434 276M365 97A196 196 0 0 0 124 90" />
+        <g stroke={accent} strokeWidth="7">
+          <path d="M56 172l-25-10m42-10-17-24m42 10-5-21" />
+          <path d="M424 315a196 196 0 0 1-58 83" />
+        </g>
+        <circle cx="410" cy="151" r="10" stroke={accent} strokeWidth="5" />
+      </g>
+    </svg>
+  );
+}
+
 export function Homepage({ home, currency }: { home: Home; currency: Currency }) {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
 
@@ -20,7 +45,7 @@ export function Homepage({ home, currency }: { home: Home; currency: Currency })
 
   return (
     <>
-      <Header home={home} />
+      <Header home={home} currency={currency} />
       <main id="main">
         <section className="wrap hero grid items-center">
           <div>
@@ -35,32 +60,11 @@ export function Homepage({ home, currency }: { home: Home; currency: Currency })
               </span>
             </h1>
             <p>{t("intro")}</p>
-            <div className="hero-actions">
-              <Signup currency={currency} />
-              <a href="#demo">{t("signup.demo")} <span aria-hidden="true">↓</span></a>
-            </div>
+            <Signup currency={currency} />
             <small className="trial-note">{t("pricing.summary", offer)}</small>
           </div>
           <div className="hero-mascot">
-            <svg className="absolute inset-0 size-full" viewBox="0 0 480 480" aria-hidden="true">
-              <defs>
-                <linearGradient id="coin-halo" x1="0" y1="0" x2="0" y2="1">
-                  <stop stopColor="var(--primary-subtle)" />
-                  <stop offset="1" stopColor="var(--primary)" stopOpacity=".32" />
-                </linearGradient>
-              </defs>
-              <circle cx="240" cy="248" r="177" fill="url(#coin-halo)" />
-              <g fill="none" strokeLinecap="round">
-                <circle cx="240" cy="248" r="164" stroke="var(--background)" strokeWidth="3" />
-                <path stroke="var(--primary)" opacity=".42" strokeWidth="3"
-                  d="M45 228A196 196 0 0 0 308 432M426 187A196 196 0 0 1 434 276M365 97A196 196 0 0 0 124 90" />
-                <g stroke="var(--secondary)" strokeWidth="7">
-                  <path d="M56 172l-25-10m42-10-17-24m42 10-5-21" />
-                  <path d="M424 315a196 196 0 0 1-58 83" />
-                </g>
-                <circle cx="410" cy="151" r="10" stroke="var(--secondary)" strokeWidth="5" />
-              </g>
-            </svg>
+            <MascotHalo />
             <img className="relative" width="480" height="480" src="/kangaroo.webp" alt="" />
           </div>
         </section>
@@ -83,14 +87,17 @@ export function Homepage({ home, currency }: { home: Home; currency: Currency })
             </ol>
           </div>
         </section>
-        <AppDemo lang={home.lang} />
+        <Pricing offer={offer} />
         <section id="learning" className="learning" aria-labelledby="learning-title">
           <div className="wrap">
             <div>
               <h2 id="learning-title">{t("learning.title")}</h2>
               <p>{t("learning.intro")}</p>
             </div>
-            <img src="/kangaroo-reading.webp" width="480" height="480" loading="lazy" alt="" />
+            <div className="reading-mascot">
+              <MascotHalo learning />
+              <img className="relative" src="/kangaroo-reading.webp" width="480" height="480" loading="lazy" alt="" />
+            </div>
             <ul>
               {lessons.map(({ key, icon }) => (
                 <li key={key}>
@@ -107,13 +114,12 @@ export function Homepage({ home, currency }: { home: Home; currency: Currency })
             </ul>
           </div>
         </section>
-        <Pricing offer={offer} />
         <section className="wrap" id="faq">
           <h2>{t("questions")}</h2>
-          {(["price", "money", "start", "accounts", "phone", "interest", "rewards", "goals", "data"] as const).map((item) => (
+          {(["price", "start", "banks", "renewal", "early", "expiry", "refund", "money", "accounts", "phone", "interest", "rewards", "goals"] as const).map((item) => (
             <details key={item}>
               <summary>{t(`answers.${item}.question`)}</summary>
-              <p id={item === "data" ? "demo-data" : undefined}>{t(`answers.${item}.answer`, offer)}</p>
+              <p>{t(`answers.${item}.answer`, offer)}</p>
             </details>
           ))}
         </section>
@@ -123,11 +129,24 @@ export function Homepage({ home, currency }: { home: Home; currency: Currency })
             <p>{t("invite.detail", offer)}</p>
             <Signup currency={currency} />
           </div>
-          <img width="400" height="400" src="/kangaroo-invite.webp" alt="" loading="lazy" />
+          <figure aria-hidden="true">
+            <svg className="absolute inset-0 size-full overflow-visible" viewBox="0 0 400 400">
+              <circle cx="200" cy="228" r="177" fill="currentColor" opacity=".12" />
+              <g fill="none" stroke="currentColor" strokeWidth="2" opacity=".32">
+                <circle cx="200" cy="228" r="164" />
+                <path d="M12 276a194 194 0 0 1 98-220m183 2a194 194 0 0 1 101 170" />
+              </g>
+              <g fill="none" stroke="var(--secondary)" strokeLinecap="round" strokeWidth="6">
+                <path d="M26 121l-22-9m35-6-15-20m33 9-5-21" />
+                <path d="M394 228a194 194 0 0 1-20 86" />
+                <circle cx="390" cy="157" r="8" strokeWidth="4" />
+              </g>
+            </svg>
+            <img className="relative" width="400" height="400" src="/kangaroo-coins.webp" alt="" loading="lazy" />
+          </figure>
         </section>
       </main>
-      <Footer home={home} />
-      <SignupPreview />
+      <Footer />
     </>
   );
 }

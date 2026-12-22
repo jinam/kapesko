@@ -1,8 +1,9 @@
 import { createInstance, type Resource } from "i18next";
 import { defaultLocale, supportedLocales, type Locale } from "./locales.ts";
-import type common from "./translations/en/common.json";
-import type webapp from "./translations/en/webapp.json";
-import type website from "./translations/en/website.json";
+import type backend from "./translations/cs/backend.json";
+import type common from "./translations/cs/common.json";
+import type webapp from "./translations/cs/webapp.json";
+import type website from "./translations/cs/website.json";
 
 export * from "./locales.ts";
 export * from "./format.ts";
@@ -10,7 +11,7 @@ export * from "./format.ts";
 declare module "i18next" {
   interface CustomTypeOptions {
     defaultNS: "common";
-    resources: { common: typeof common; website: typeof website; webapp: typeof webapp };
+    resources: { backend: typeof backend; common: typeof common; website: typeof website; webapp: typeof webapp };
   }
 }
 
@@ -29,3 +30,4 @@ export function createI18n(locale: Locale, resources: Resource) {
   });
   return instance;
 }
+export * from "./currencies.ts";

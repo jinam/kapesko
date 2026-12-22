@@ -6,6 +6,7 @@
   "description": "Shared locales, translations and formatting for Kapesko.",
   "exports": {
     ".": "./src/index.ts",
+    "./backend": "./src/backend.ts",
     "./react": "./src/react.ts",
     "./website": "./src/website.ts",
     "./webapp": "./src/webapp.ts"
