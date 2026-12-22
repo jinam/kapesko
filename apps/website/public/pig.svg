@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 480">
+ <defs>
+  <g id="spark" fill="#ffbf3e"><path d="M0-24Q3-3 19 0Q3 3 0 24Q-3 3-19 0Q-3-3 0-24"/></g>
+  <g id="coin" stroke="#573724" stroke-width="4">
+   <circle r="41" fill="#ec9428"/><circle cy="-5" r="40" fill="#ffdc61"/>
+   <circle cy="-5" r="29" fill="#ffc247" stroke="#e99a2e" stroke-width="3"/>
+   <path d="M-23-21Q-17-31-5-32" stroke="#fff4b1" fill="none" stroke-linecap="round"/>
+   <path d="M0-21 5-11 17-9 8 0 10 11 0 6-10 11-8 0-17-9-5-11Z" fill="#fff3a4" stroke="none"/>
+  </g>
+ </defs>
+ <path fill="#d4f3e5" d="M92 398C-17 300 80 136 208 126S407 31 492 133C592 254 501 433 364 441S150 451 92 398"/>
+ <ellipse cx="288" cy="432" rx="174" ry="15" fill="#9ad7be"/>
+ <use href="#spark" transform="translate(82 187)"/>
+ <use href="#spark" transform="translate(456 79) scale(.8)"/>
+ <use href="#spark" transform="translate(523 331) scale(1.15)"/>
+ <use href="#spark" transform="translate(150 93) scale(.52)"/>
+ <g stroke="#163c33" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M424 256c69 9 61-64 35-40-21 20 24 48 47 5"/>
+  <g transform="rotate(-8 290 280)">
+   <path fill="#ee8277" d="M180 321l-15 58q19 15 43 12l18-39m136-2 22 42q22 0 42-19l-26-63"/>
+   <path fill="#ffaba0" d="M146 220Q107 226 102 253T120 310Q125 331 159 343L149 378Q162 394 192 394L213 367Q274 389 340 369L361 406Q390 410 409 392L399 339C492 268 421 159 312 153Q215 143 146 220Z"/>
+   <path d="M209 365Q270 387 341 367L362 403Q388 407 406 391L396 338Q446 302 432 248Q410 354 209 365" fill="#fa948a" stroke="none"/>
+   <path d="M178 180Q126 134 124 163L137 225" fill="#ffaba0"/>
+   <path d="M140 183l5 23 14-14" fill="#e97976" stroke="none"/>
+   <path d="M251 169q31-3 66 8" stroke-width="9"/>
+   <path d="M262 193q28-1 48 6" stroke="#ffd6c4" stroke-width="7"/>
+   <ellipse cx="120" cy="275" rx="40" ry="37" fill="#ff9089"/>
+   <path d="M105 268v12m24-12v12" stroke-width="7"/>
+   <path d="M170 241q9-17 21 0m-21 53q12 18 29 2"/>
+   <ellipse cx="207" cy="269" rx="19" ry="11" fill="#f57b76" stroke="none"/>
+   <path d="M231 250l-6 10m18-8-6 10" stroke="#fff0db" stroke-width="3"/>
+  </g>
+  <path d="M206 104l9 15m-38 10 16 10m153-31 13-21m4 42 21-10" stroke="#08765a"/>
+ </g>
+ <use href="#coin" transform="translate(267 68) rotate(16)"/>
+ <use href="#coin" transform="translate(477 401) rotate(23) scale(.83)"/>
+ <use href="#coin" transform="translate(85 396) rotate(-23) scale(.63)"/>
+</svg>

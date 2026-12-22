@@ -1,5 +1,5 @@
 {
-  "name": "@kapesko/web",
+  "name": "@kapesko/webapp",
   "version": "0.1.0",
   "private": true,
   "description": "Kapesko web application for parents and children."
