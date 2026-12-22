@@ -1,7 +1,7 @@
 import type { JamTaskContext } from "@jinam/jam";
 import { env } from "../../packages/db/src/env.ts";
 import { withDb, type Database } from "../../packages/db/src/db.ts";
-import { schema } from "../../packages/db/src/schema.ts";
+import * as schema from "../../packages/db/src/schema.ts";
 import { family, grandparents } from "./seed/banks.ts";
 import { invitations } from "./seed/invitations.ts";
 import { members } from "./seed/members.ts";

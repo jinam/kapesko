@@ -2,7 +2,7 @@ import { env } from "./src/env.ts";
 
 export default {
   dialect: "postgresql",
-  schema: "packages/db/src/schema/index.ts",
+  schema: "packages/db/src/schema.ts",
   out: "packages/db/migrations",
   dbCredentials: { url: env.DATABASE_URL },
 };
