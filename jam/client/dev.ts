@@ -6,7 +6,7 @@ export async function main() {
   const server = await startServer();
   try {
     await viteDev({
-      root: "apps/webapp",
+      root: "apps/client",
       server: {
         port: Number(new URL(process.env.APP_ORIGIN || "http://localhost:3100").port || 3100), strictPort: true,
         proxy: { "/api": "http://127.0.0.1:" + (process.env.API_PORT || 4000) },

@@ -1,18 +1,17 @@
 {
-  "name": "@kapesko/webapp",
+  "name": "@kapesko/client",
   "version": "0.1.0",
   "private": true,
   "description": "Kapesko progressive web app for parents and children.",
   "type": "module",
   "dependencies": {
+    "@kapesko/graphql": "workspace:*",
     "@kapesko/i18n": "workspace:*",
     "@kapesko/theme": "workspace:*",
     "@kapesko/ui": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5",
-    "@kapesko/client": "workspace:*",
-    "@kapesko/graphql": "workspace:*"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

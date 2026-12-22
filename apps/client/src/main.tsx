@@ -1,5 +1,5 @@
 import { defaultLocale, isLocale } from "@kapesko/i18n";
-import { createWebappI18n } from "@kapesko/i18n/webapp";
+import { createClientI18n } from "@kapesko/i18n/client";
 import { I18nextProvider, useTranslation } from "@kapesko/i18n/react";
 import { App } from "./App";
 import { useEffect, useState } from "react";
@@ -11,7 +11,7 @@ type InstallPrompt = Event & {
 };
 
 function Install() {
-  const { t } = useTranslation("webapp");
+  const { t } = useTranslation("client");
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
   const [installed, setInstalled] = useState(() => matchMedia("(display-mode: standalone)").matches);
 
@@ -54,7 +54,7 @@ const requested = new URLSearchParams(location.search).get("lang") ?? navigator.
 const lang = isLocale(requested) ? requested : defaultLocale;
 document.documentElement.lang = lang;
 createRoot(document.getElementById("root")!).render(
-  <I18nextProvider i18n={createWebappI18n(lang)}><App lang={lang}><Install /></App></I18nextProvider>,
+  <I18nextProvider i18n={createClientI18n(lang)}><App lang={lang}><Install /></App></I18nextProvider>,
 );
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {

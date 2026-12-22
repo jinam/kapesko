@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { startCheckout } from "@kapesko/client";
+import { startCheckout } from "./graphql/client";
 import type { BankSummary } from "@kapesko/graphql";
 import { familyOffer, type Locale } from "@kapesko/i18n";
 import { useTranslation } from "@kapesko/i18n/react";
@@ -9,7 +9,7 @@ const query = new URLSearchParams(location.search);
 export function BankAccess({ bank, lang, busy, refresh }: {
   bank: BankSummary; lang: Locale; busy: boolean; refresh: () => void;
 }) {
-  const { t } = useTranslation("webapp");
+  const { t } = useTranslation("client");
   const [opening, setOpening] = useState(false);
   const [error, setError] = useState(false);
   const attempts = useRef(0);

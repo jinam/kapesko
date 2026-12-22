@@ -3,10 +3,10 @@ import { preview } from "vite";
 
 export async function main() {
   const server = await preview({
-    root: "apps/webapp",
+    root: "apps/client",
     appType: "spa",
     configFile: false,
-    build: { outDir: resolveDist("webapp") },
+    build: { outDir: resolveDist("client") },
   });
   server.printUrls();
 }

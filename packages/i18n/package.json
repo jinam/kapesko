@@ -9,7 +9,7 @@
     "./backend": "./src/backend.ts",
     "./react": "./src/react.ts",
     "./website": "./src/website.ts",
-    "./webapp": "./src/webapp.ts"
+    "./client": "./src/client.ts"
   },
   "peerDependencies": {
     "react": ">=19"

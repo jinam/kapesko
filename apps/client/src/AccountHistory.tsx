@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { history } from "@kapesko/client";
+import { history } from "./graphql/client";
 import type { BankSummary, HistoryPage } from "@kapesko/graphql";
 import { formatDate, formatMoney, type Locale } from "@kapesko/i18n";
 import { useTranslation } from "@kapesko/i18n/react";
@@ -7,7 +7,7 @@ import { useTranslation } from "@kapesko/i18n/react";
 type Props = { account: BankSummary["accounts"][number]; lang: Locale; timezone: string };
 
 export function AccountHistory({ account, lang, timezone }: Props) {
-  const { t } = useTranslation("webapp");
+  const { t } = useTranslation("client");
   const [page, setPage] = useState<HistoryPage>();
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);

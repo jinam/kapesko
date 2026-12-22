@@ -11,7 +11,7 @@ const amount = { inputMode: "decimal", pattern: "[0-9]{1,9}([.,][0-9]{1,2})?", p
 const person = { required: true, maxLength: 100, pattern: ".*\\S.*" };
 
 export function RegistrationForm({ busy, cancel, submit, ...initial }: Props) {
-  const { t } = useTranslation("webapp");
+  const { t } = useTranslation("client");
   const [profile, setProfile] = useState({ ...initial, name: "", bank: "" });
   const [second, setSecond] = useState(false);
   const [child, setChild] = useState<ChildInput>({

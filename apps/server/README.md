@@ -5,7 +5,7 @@ root environment from `.env.example`, then run `pnpm exec jam db/migrate` and
 `pnpm exec jam`. This starts the landing page at http://localhost:3000, the web app
 at http://localhost:3100 and the API at http://127.0.0.1:4000 by default.
 Read the verification email at http://localhost:8025.
-For a smaller setup, run `pnpm exec jam webapp/dev` for the web app and API
+For a smaller setup, run `pnpm exec jam client/dev` for the web app and API
 or `pnpm exec jam website/dev` for the landing page alone.
 
 `pnpm exec jam server/test` creates a disposable database on localhost port 5432
@@ -25,7 +25,7 @@ Run `pnpm exec jam server/test` to exercise the resolvers against PostgreSQL.
 
 ## Deployment
 
-- Build the PWA with `pnpm exec jam webapp/build`. Serve `dist/webapp` over HTTPS.
+- Build the PWA with `pnpm exec jam client/build`. Serve `dist/client` over HTTPS.
 - Set NODE_ENV=production, APP_ORIGIN to the exact HTTPS origin without a trailing
   slash, a stable random AUTH_SECRET, DATABASE_URL, SMTP_URL and a verified SMTP_FROM.
   Run `pnpm exec jam server/start` and proxy POST /api/graphql on the same origin

@@ -1,6 +1,6 @@
 import { BankAccess } from "./BankAccess";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { auth, AuthFailure } from "@kapesko/client";
+import { auth, AuthFailure } from "./graphql/client";
 import type { AuthError, AuthState, Variables } from "@kapesko/graphql";
 import { familyOffer, formatDate, type Locale } from "@kapesko/i18n";
 import { useTranslation } from "@kapesko/i18n/react";
@@ -12,7 +12,7 @@ const currency = new URLSearchParams(location.search).get("currency");
 const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
 export function App({ lang, children }: { lang: Locale; children: ReactNode }) {
-  const { t } = useTranslation("webapp");
+  const { t } = useTranslation("client");
   const [state, setState] = useState<AuthState>();
   const fallback = currency === "USD" ? "USD" : "CZK";
   const offer = familyOffer(lang, state?.billingCurrency ?? fallback);
