@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { readdirSync } from "node:fs";
 import { createBank, recordAnnualPayment } from "../../packages/backend/src/billing.ts";
 import { authResolvers } from "../../packages/backend/src/auth.ts";
-import type { Registration } from "../../packages/graphql/src/index.ts";
+import { operations, type AuthState, type HistoryPage, type Registration, type Variables } from "../../packages/graphql/src/index.ts";
 
 export async function main() {
   const database = "kapesko_test_" + randomUUID().replaceAll("-", "");
@@ -18,6 +18,7 @@ export async function main() {
     }
     process.env.DATABASE_URL = "postgresql://localhost:5432/" + database;
     const { withDb } = await import("../../packages/db/src/db.ts");
+    const { executeOperation } = await import("../../apps/server/src/schema.ts");
     await withDb(async db => {
       const sql = db.$client;
       const [current] = await sql`select current_database() as name`;
@@ -25,8 +26,31 @@ export async function main() {
       let cookie = "";
       let code = "";
       const secret = randomUUID();
-      const api = (token = cookie) => authResolvers(sql, secret, token,
-        value => { cookie = value; }, async (_, digits) => { code = digits; });
+      const guest = authResolvers(sql, secret, "", () => {});
+      assert.equal(await executeOperation(db, guest, "{ viewer { stage } }"), null);
+      const anonymous = await executeOperation(db, guest, operations.viewer);
+      assert.equal(anonymous?.errors, undefined);
+      assert.equal((anonymous?.data?.auth as AuthState).banks, null);
+      const api = (token = cookie) => {
+        async function run<T = AuthState>(key: keyof typeof operations, variables?: Record<string, unknown>, field = "auth") {
+          const auth = authResolvers(sql, secret, token,
+            value => { cookie = value; }, async (_, digits) => { code = digits; });
+          const result = await executeOperation(db, auth, operations[key], variables);
+          assert.ok(result);
+          const error = result.errors?.[0];
+          if (error) throw error.originalError ?? error;
+          return result.data![field] as T;
+        }
+        return {
+          viewer: () => run("viewer"),
+          requestCode: (args: Variables["requestCode"]) => run("requestCode", args),
+          verifyCode: (args: Variables["verifyCode"]) => run("verifyCode", args),
+          register: (args: Variables["register"]) => run("register", args),
+          history: (args: { accountId: string; before?: string }) => run<HistoryPage>("history", args, "history"),
+          checkout: (bankId: string) => run<string>("checkout", { bankId, lang: "cs" }, "checkout"),
+          logout: () => run("logout"),
+        };
+      };
       const email = "test@example.com";
       const request = () => api().requestCode({ email, lang: "cs" });
       const verify = () => api().verifyCode({ email, code });
@@ -77,6 +101,13 @@ export async function main() {
       const accountId = bank.accounts[0].id;
       const [owner] = await sql`select id from users where email = ${email}`;
       assert.equal(bank.status, "trial");
+      assert.equal(bank.isOwner, true);
+      assert.equal(bank.checkoutEnabled, false);
+      await assert.rejects(api().checkout(bank.id), { code: "invalid" });
+      await sql`insert into accounts (bank_id, name, currency, balance, archived_at)
+        values (${bank.id}, 'Archived', 'CZK', 0, now()), (${bank.id}, 'Large', 'CZK', 9007199254740993, null)`;
+      const accounts = (await api().viewer()).banks![0].accounts;
+      assert.deepEqual(accounts.map(a => a.balance), ["150", "9007199254740993"]);
       const [duration] = await sql`select (ends_at - created_at) = interval '2160 hours' as correct
         from bank_trials t join banks b on t.bank_id = b.id where b.id = ${bank.id}`;
       assert.equal(duration.correct, true);
@@ -117,8 +148,11 @@ export async function main() {
       const trials = await sql`select bank_id from bank_trials where founder_id = ${other.id}`;
       assert.equal(trials.length, 1);
       assert.ok(ids.includes(trials[0].bank_id));
-      assert.equal((await api().viewer()).banks?.length, 2);
+      const visible = (await api().viewer()).banks!;
+      assert.deepEqual(visible.map(b => b.id), [bank.id, second]);
+      assert.equal(visible[0].isOwner, false);
       await sql`delete from members where user_id = ${owner.id} and bank_id = ${bank.id}`;
+      assert.deepEqual((await api().viewer()).banks?.map(b => b.id), [second]);
       assert.equal((await api().history({ accountId })).entries.length, 0);
       await sql`update bank_payments set paid_until = now() where bank_id = ${bank.id}`;
       await assert.rejects(sql`delete from accounts where id = ${accountId}`, /read-only/);

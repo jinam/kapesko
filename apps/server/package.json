@@ -5,11 +5,14 @@
   "description": "Kapesko server for GraphQL, authentication and payment webhooks.",
   "type": "module",
   "dependencies": {
-    "@kapesko/graphql": "workspace:*",
     "@kapesko/backend": "workspace:*",
     "@kapesko/db": "workspace:*",
-    "graphql": "^16.15.0",
-    "cookie": "^1.0.2"
+    "@kapesko/graphql": "workspace:*",
+    "@pothos/core": "^4.18.1",
+    "@pothos/plugin-drizzle": "^0.20.6",
+    "cookie": "^1.0.2",
+    "drizzle-orm": "1.0.0-rc.6",
+    "graphql": "^16.15.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.8"

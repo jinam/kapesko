@@ -3,34 +3,11 @@ import { once } from "node:events";
 import { randomBytes } from "node:crypto";
 import { isIP } from "node:net";
 import { parseCookie, stringifySetCookie } from "cookie";
-import { buildSchema, graphql } from "graphql";
+import { executeOperation } from "./schema.ts";
 import { createDb } from "@kapesko/db";
 import { operations } from "@kapesko/graphql";
 import { configureCheckout, handleStripeEvent } from "@kapesko/backend/checkout";
 import { authResolvers, AuthErrorResponse } from "@kapesko/backend/auth";
-
-const schema = buildSchema(`
-  type Account { id: ID!, name: String!, balance: String!, currency: String! }
-  type Entry { id: ID!, name: String!, amount: String!, occurredAt: String! }
-  type History { entries: [Entry!]!, next: ID }
-  enum BankStatus { trial paid readOnly }
-  type Bank { id: ID!, name: String!, status: BankStatus!, validUntil: String,
-    billingCurrency: String!, isOwner: Boolean!, checkoutEnabled: Boolean!, lastCheckoutId: String,
-    paymentStatus: String, accounts: [Account!]! }
-  type Auth { billingCurrency: String, stage: String!, email: String, name: String, retryAfter: Int, banks: [Bank!] }
-  input Child { name: String!, opening: String!, allowance: String!, frequency: String!, interest: String! }
-  input Registration {
-    email: String!, name: String!, bank: String!, currency: String!, timezone: String!, lang: String!, billingCurrency: String, child: Child
-  }
-  type Query { viewer: Auth!, history(accountId: ID!, before: ID): History! }
-  type Mutation {
-    requestCode(email: String!, lang: String!): Auth!
-    verifyCode(email: String!, code: String!): Auth!
-    register(input: Registration!): Auth!
-    checkout(bankId: ID!, lang: String!): String!
-    logout: Auth!
-  }
-`);
 
 function mailLimiter() {
   const limits = new Map<string, { count: number; until: number }>();
@@ -59,7 +36,8 @@ export async function startServer() {
   const checkout = configureCheckout(origin);
   const secure = origin.startsWith("https://");
   const name = secure ? "__Host-kapesko" : "kapesko";
-  const sql = createDb().$client;
+  const db = createDb();
+  const sql = db.$client;
   const throttle = mailLimiter();
   const server = createServer(async (req, res) => {
     res.setHeader("Cache-Control", "private, no-store");
@@ -92,7 +70,7 @@ export async function startServer() {
       }
       let body;
       try { body = JSON.parse(Buffer.concat(chunks).toString()); } catch { return fail(400); }
-      if (!Object.values(operations).includes(body?.query)) return fail(400);
+      if (typeof body?.query !== "string") return fail(400);
       if (body.query === operations.requestCode) {
         const ip = req.headers["x-real-ip"];
         const wait = throttle(process.env.TRUST_PROXY === "1" && typeof ip === "string" && isIP(ip)
@@ -100,12 +78,13 @@ export async function startServer() {
         if (wait) return fail(429, "limited", wait);
       }
       let cookie: string | undefined;
-      const rootValue = authResolvers(sql, secret, parseCookie(req.headers.cookie || "")[name] || "", (value, maxAge) => {
+      const auth = authResolvers(sql, secret, parseCookie(req.headers.cookie || "")[name] || "", (value, maxAge) => {
         cookie = stringifySetCookie(name, value, { httpOnly: true, secure, sameSite: "lax", path: "/", maxAge });
       }, undefined, checkout, process.env.TRUST_PROXY === "1"
         ? (req.headers["cf-ipcountry"] === "CZ" ? "CZK" : "USD")
         : dev ? undefined : "USD");
-      const result = await graphql({ schema, source: body.query, variableValues: body.variables, rootValue });
+      const result = await executeOperation(db, auth, body.query, body.variables);
+      if (!result) return fail(400);
       if (result.errors) {
         const error = result.errors[0].originalError;
         if (error instanceof AuthErrorResponse) return fail(200, error.code, error.retryAfter);

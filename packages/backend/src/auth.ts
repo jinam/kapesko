@@ -14,21 +14,12 @@ const randomToken = () => randomBytes(32).toString("hex");
 const digest = (token: string) => createHash("sha256").update(token).digest("hex");
 const guest: AuthState = { stage: "guest" };
 
-async function signedIn(tx: Sql | TransactionSql, userId: string, enabled: boolean): Promise<AuthState> {
+type BankAccess = Omit<BankSummary, "name" | "billingCurrency" | "accounts">;
+export type SessionState = Omit<AuthState, "banks"> & { userId?: string };
+
+async function signedIn(tx: Sql | TransactionSql, userId: string): Promise<SessionState> {
   const [user] = await tx`select name, email from users where id = ${userId}`;
-  const banks = await tx<BankSummary[]>`select b.id, b.name, access.status, access.valid_until as "validUntil",
-    b.billing_currency as "billingCurrency", m.role = 'owner' as "isOwner",
-    last_order.id as "lastCheckoutId", last_order.status as "paymentStatus",
-    coalesce(json_agg(json_build_object('id', a.id, 'name', a.name, 'balance', a.balance::text,
-      'currency', a.currency) order by a.created_at) filter(where a.id is not null), '[]') as accounts
-    from members m join banks b on m.bank_id = b.id
-    join bank_access access on access.bank_id = b.id
-    left join lateral (select id, status from bank_checkouts c where c.bank_id = b.id
-      and c.buyer_id = m.user_id order by c.created_at desc limit 1) last_order on true
-    left join accounts a on a.bank_id = b.id and a.archived_at is null
-    where m.user_id = ${userId} group by b.id, m.role, last_order.id, last_order.status, access.status, access.valid_until order by b.created_at, b.id`;
-  return { stage: "signedIn", name: user.name, email: user.email,
-    banks: banks.map(bank => ({ ...bank, checkoutEnabled: enabled && bank.isOwner, validUntil: bank.validUntil && new Date(bank.validUntil).toISOString() })) };
+  return { stage: "signedIn", userId, name: user.name, email: user.email };
 }
 
 export function authResolvers(
@@ -48,9 +39,21 @@ export function authResolvers(
     await tx`insert into sessions (user_id, token_hash, expires_at)
       values (${userId}, ${digest(token)}, now() + interval '30 days')`;
     setCookie("session." + token, 30 * 86400);
-    return signedIn(tx, userId, !!config);
+    return signedIn(tx, userId);
   }
   return {
+    async bankAccess(userId: string) {
+      const rows = await sql<(Omit<BankAccess, "checkoutEnabled" | "validUntil"> & { validUntil: Date | null })[]>`
+        select m.bank_id as id, access.status, access.valid_until as "validUntil", m.role = 'owner' as "isOwner",
+          last_order.id as "lastCheckoutId", last_order.status as "paymentStatus"
+        from members m join bank_access access on access.bank_id = m.bank_id
+        left join lateral (select id, status from bank_checkouts c where c.bank_id = m.bank_id
+          and c.buyer_id = m.user_id order by c.created_at desc limit 1) last_order on true
+        where m.user_id = ${userId}`;
+      return new Map<string, BankAccess>(rows.map(row => [row.id, {
+        ...row, checkoutEnabled: !!config && row.isOwner, validUntil: row.validUntil?.toISOString() ?? null,
+      }]));
+    },
     async history({ accountId, before }: { accountId: string; before?: string | null }): Promise<HistoryPage> {
       if (stage !== "session") throw new AuthErrorResponse("expired");
       if (!z.uuid().safeParse(accountId).success || !z.uuid().nullish().safeParse(before).success) {
@@ -80,11 +83,11 @@ export function authResolvers(
       if (!session) throw new AuthErrorResponse("expired");
       return startCheckout(sql, config, session.user_id, args.bankId, lang.parse(args.lang));
     },
-    async viewer(): Promise<AuthState> {
+    async viewer(): Promise<SessionState> {
       if (stage === "session") {
         const [session] = await sql`update sessions set last_seen_at = now() where token_hash = ${digest(value)}
           and revoked_at is null and expires_at > now() returning user_id`;
-        if (session) return signedIn(sql, session.user_id, !!config);
+        if (session) return signedIn(sql, session.user_id);
       } else if (stage === "setup") {
         const [setup] = await sql`select email from otps where ${validSetup}`;
         if (setup) return { stage: "registration", billingCurrency, email: setup.email };
@@ -96,7 +99,7 @@ export function authResolvers(
       return { ...guest, billingCurrency };
     },
 
-    async requestCode(args: Variables["requestCode"]): Promise<AuthState> {
+    async requestCode(args: { email: string; lang: string }): Promise<SessionState> {
       const parsed = z.object({ email, lang }).safeParse(args);
       if (!parsed.success) throw new AuthErrorResponse("invalid");
       const address = parsed.data.email;
@@ -123,7 +126,7 @@ export function authResolvers(
       return { stage: "code", email: address, retryAfter: 60 };
     },
 
-    async verifyCode(args: Variables["verifyCode"]): Promise<AuthState> {
+    async verifyCode(args: Variables["verifyCode"]): Promise<SessionState> {
       if (stage !== "otp" || !id) throw new AuthErrorResponse("expired");
       if (!/^\d{6}$/.test(args.code)) throw new AuthErrorResponse("invalid");
       const result = await sql.begin(async tx => {
@@ -148,7 +151,7 @@ export function authResolvers(
       return result;
     },
 
-    async register({ input }: Variables["register"]) {
+    async register({ input }: { input: unknown }) {
       if (stage !== "setup") throw new AuthErrorResponse("expired");
       const parsed = registration.safeParse(input);
       if (!parsed.success) throw new AuthErrorResponse("invalid");

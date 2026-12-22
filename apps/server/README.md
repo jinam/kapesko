@@ -12,6 +12,17 @@ or `pnpm exec jam website/dev` for the landing page alone.
 using the current PostgreSQL user. It requires createdb, psql and dropdb.
 It captures codes in memory and never sends mail.
 
+## GraphQL
+
+`src/schema.ts` defines the public schema with Pothos. The Drizzle plugin loads
+banks and active accounts using the relations exported by `@kapesko/db`.
+Membership and payment details are scoped to the current request. The backend
+handles authentication, writes and cursor-based transaction history.
+
+Add client operations in `packages/graphql/src/index.ts`. The server validates
+them against the schema at startup and only executes those exact documents.
+Run `pnpm exec jam server/test` to exercise the resolvers against PostgreSQL.
+
 ## Deployment
 
 - Build the PWA with `pnpm exec jam webapp/build`. Serve `dist/webapp` over HTTPS.

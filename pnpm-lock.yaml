@@ -223,9 +223,18 @@ importers:
       '@kapesko/graphql':
         specifier: workspace:*
         version: link:../../packages/graphql
+      '@pothos/core':
+        specifier: ^4.18.1
+        version: 4.18.1(graphql@16.15.0)
+      '@pothos/plugin-drizzle':
+        specifier: ^0.20.6
+        version: 0.20.6(@pothos/core@4.18.1(graphql@16.15.0))(drizzle-orm@1.0.0-rc.6(postgres@4.3.0)(zod@4.6.7))(graphql@16.15.0)
       cookie:
         specifier: ^1.0.2
         version: 1.1.1
+      drizzle-orm:
+        specifier: 1.0.0-rc.6
+        version: 1.0.0-rc.6(postgres@4.3.0)(zod@4.6.7)
       graphql:
         specifier: ^16.15.0
         version: 16.15.0
@@ -1162,6 +1171,24 @@ packages:
   '@parcel/watcher@2.6.0':
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
+
+  '@pothos/core@4.18.1':
+    resolution: {integrity: sha512-BkrVQ9e50jL+hRiR7bF5LVhJ62uzgpMATM4wANsiLQXPCpBCOSw5OTT3cEJYob1j8YaZYJe/gm+2K9O0tPHOEw==}
+    peerDependencies:
+      graphql: ^16.10.0 || ^17.0.0
+
+  '@pothos/plugin-drizzle@0.20.6':
+    resolution: {integrity: sha512-I9HUGW9HsF8l+FjRxd8FyDzcQsAMVG403u4BxTDEBYwcbPmN3a7uFEhAnIpyTZB3Zv+4ASydjQBnfjwKibfcFQ==}
+    peerDependencies:
+      '@pothos/core': '*'
+      drizzle-orm: '>=1.0.0-rc.2'
+      graphql: ^16.10.0 || ^17.0.0
+
+  '@pothos/selection-mapper@0.3.1':
+    resolution: {integrity: sha512-M0bfitqeZSRNXLxDF51Nog24YQMQ0ERVfGH8ABWrVP8h+7rDBfaDX2Nf/kl6ajW3g6bxhLLfeoiEr091UObcsQ==}
+    peerDependencies:
+      '@pothos/core': '*'
+      graphql: ^16.10.0 || ^17.0.0
 
   '@repeaterjs/repeater@3.1.0':
     resolution: {integrity: sha512-TaoVksZRSx2KWYYpyLQtMQXXeS98VsgZImzW65xmiVgbYhXLk+aEsmzPLirqVuE4/XuUapH2iMtxUzaBNDzdSQ==}
@@ -4132,6 +4159,22 @@ snapshots:
       '@parcel/watcher-linux-x64-musl': 2.6.0
       '@parcel/watcher-win32-arm64': 2.6.0
       '@parcel/watcher-win32-x64': 2.6.0
+
+  '@pothos/core@4.18.1(graphql@16.15.0)':
+    dependencies:
+      graphql: 16.15.0
+
+  '@pothos/plugin-drizzle@0.20.6(@pothos/core@4.18.1(graphql@16.15.0))(drizzle-orm@1.0.0-rc.6(postgres@4.3.0)(zod@4.6.7))(graphql@16.15.0)':
+    dependencies:
+      '@pothos/core': 4.18.1(graphql@16.15.0)
+      '@pothos/selection-mapper': 0.3.1(@pothos/core@4.18.1(graphql@16.15.0))(graphql@16.15.0)
+      drizzle-orm: 1.0.0-rc.6(postgres@4.3.0)(zod@4.6.7)
+      graphql: 16.15.0
+
+  '@pothos/selection-mapper@0.3.1(@pothos/core@4.18.1(graphql@16.15.0))(graphql@16.15.0)':
+    dependencies:
+      '@pothos/core': 4.18.1(graphql@16.15.0)
+      graphql: 16.15.0
 
   '@repeaterjs/repeater@3.1.0': {}
 
