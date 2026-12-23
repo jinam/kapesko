@@ -5,7 +5,7 @@ import { Button, Link, Separator } from "@kapesko/ui";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { BrandLink } from "./BrandLink";
 
-function ThemeToggle() {
+function ThemeToggle({ className }: { className: string }) {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
   function toggle() {
     const root = document.documentElement;
@@ -15,7 +15,7 @@ function ThemeToggle() {
   }
   return (
     <Button type="button" variant="ghost" size="icon" onClick={toggle}
-      className="bg-muted text-foreground not-disabled:hover:text-primary dark:text-secondary dark:not-disabled:hover:text-secondary nav-wide:order-1">
+      className={`bg-muted text-foreground not-disabled:hover:text-primary dark:text-secondary dark:not-disabled:hover:text-secondary ${className}`}>
       <span className="dark:hidden" title={t("darkMode")}>
         <span className="sr-only">{t("darkMode")}</span>
         <Moon className="size-[22px]" strokeWidth={1.8} aria-hidden="true" />
@@ -59,7 +59,7 @@ export function Header() {
     >
       <a className="absolute -top-25 bg-card p-3 focus:top-2 focus:z-1" href="#main">{t("skip")}</a>
       <BrandLink placement="header" className="nav-compact:mr-auto" />
-      <ThemeToggle />
+      <ThemeToggle className="nav-wide:hidden" />
       <Button ref={toggle} type="button" variant="ghost" size="icon" className="w-10 not-disabled:hover:bg-transparent not-disabled:hover:text-inherit nav-wide:hidden"
         aria-label={t("menu")} aria-expanded={open}
         aria-controls="sections" onClick={() => setOpen(!open)}>
@@ -78,6 +78,7 @@ export function Header() {
           {t("signup.login")}
         </Button>
       </nav>
+      <ThemeToggle className="nav-compact:hidden" />
     </header>
   );
 }
