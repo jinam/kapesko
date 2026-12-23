@@ -1,8 +1,9 @@
 import { paths } from "@kapesko/utils";
 import { useRef, useState } from "react";
 import { useTranslation } from "@kapesko/i18n/react";
-import { Button, Logo, Separator } from "@kapesko/ui";
+import { Button, Separator } from "@kapesko/ui";
 import { Menu, Moon, Sun, X } from "lucide-react";
+import { BrandLink } from "./BrandLink";
 
 function ThemeToggle() {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
@@ -53,7 +54,7 @@ export function Header() {
       }
     }}>
       <a className="skip" href="#main">{t("skip")}</a>
-      <a className="brand" href={paths.home}><Logo variant="coin" /></a>
+      <BrandLink />
       <ThemeToggle />
       <Button ref={toggle} type="button" variant="ghost" size="icon" className="menu-toggle w-10 hover:bg-transparent hover:text-inherit"
         aria-label={t("menu")} aria-expanded={open}
@@ -77,7 +78,7 @@ export function Footer() {
   return (
     <footer className="page-container">
       <div className="footer-row">
-        <a className="brand" href="#top"><Logo variant="coin" /></a>
+        <BrandLink href="#top" />
         <nav className="font-semibold" aria-label={t("footer")}><Links /></nav>
       </div>
       <Separator className="mt-8 mb-6" />

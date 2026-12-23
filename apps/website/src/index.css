@@ -27,8 +27,7 @@ header { padding-block: 28px; }
 .skip:focus { top: 8px; z-index: 1; }
 :focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
 
-.brand { display: flex; font-size: 32px; color: #000; }
-.dark .brand { color: #fff; }
+.brand { font-size: 32px; }
 nav { gap: clamp(18px, 2.5vw, 36px); }
 header nav { gap: clamp(14px, 1.65vw, 24px); }
 nav a:hover, .legal a:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
