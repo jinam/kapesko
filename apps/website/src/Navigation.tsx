@@ -15,12 +15,12 @@ function ThemeToggle() {
   }
   return (
     <Button type="button" variant="ghost" size="icon" onClick={toggle}
-      className="theme-toggle bg-muted text-foreground hover:text-primary dark:text-secondary dark:hover:text-secondary">
-      <span className="to-dark" title={t("darkMode")}>
+      className="bg-muted text-foreground hover:text-primary dark:text-secondary dark:hover:text-secondary nav-wide:order-1">
+      <span className="dark:hidden" title={t("darkMode")}>
         <span className="sr-only">{t("darkMode")}</span>
         <Moon className="size-[22px]" strokeWidth={1.8} aria-hidden="true" />
       </span>
-      <span className="to-light" title={t("lightMode")}>
+      <span className="hidden dark:block" title={t("lightMode")}>
         <span className="sr-only">{t("lightMode")}</span>
         <Sun className="size-[22px]" strokeWidth={1.8} aria-hidden="true" />
       </span>
@@ -47,23 +47,34 @@ export function Header() {
   const MenuIcon = open ? X : Menu;
   const toggle = useRef<HTMLButtonElement>(null);
   return (
-    <header id="top" className="page-container" onKeyDown={event => {
-      if (event.key === "Escape" && open) {
-        setOpen(false);
-        toggle.current?.focus();
-      }
-    }}>
-      <a className="skip" href="#main">{t("skip")}</a>
-      <BrandLink />
+    <header
+      id="top"
+      className="page-container flex items-center justify-between gap-5 py-5 md:py-7 nav-compact:flex-wrap nav-compact:gap-2"
+      onKeyDown={event => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+    >
+      <a className="absolute -top-25 bg-card p-3 focus:top-2 focus:z-1" href="#main">{t("skip")}</a>
+      <BrandLink placement="header" className="nav-compact:mr-auto" />
       <ThemeToggle />
-      <Button ref={toggle} type="button" variant="ghost" size="icon" className="menu-toggle w-10 hover:bg-transparent hover:text-inherit"
+      <Button ref={toggle} type="button" variant="ghost" size="icon" className="w-10 hover:bg-transparent hover:text-inherit nav-wide:hidden"
         aria-label={t("menu")} aria-expanded={open}
         aria-controls="sections" onClick={() => setOpen(!open)}>
         <MenuIcon className="size-6" aria-hidden="true" />
       </Button>
-      <nav id="sections" className="font-semibold" aria-label={common("navigation")} onClick={() => setOpen(false)}>
+      <nav
+        id="sections"
+        className={`${open ? "flex" : "hidden"} items-center font-semibold
+          nav-compact:mt-3 nav-compact:basis-full nav-compact:flex-col nav-compact:border-y nav-compact:border-border nav-compact:[&>a]:p-[11px]
+          nav-wide:ml-auto nav-wide:flex nav-wide:gap-[clamp(14px,1.65vw,24px)]`}
+        aria-label={common("navigation")}
+        onClick={() => setOpen(false)}
+      >
         <Links />
-        <Button type="button" variant="link" className="h-auto p-0" disabled>
+        <Button type="button" variant="link" className="h-auto p-0 nav-compact:p-[11px]" disabled>
           {t("signup.login")}
         </Button>
       </nav>
@@ -76,14 +87,16 @@ export function Footer() {
   const contact = import.meta.env.VITE_CONTACT_EMAIL;
   const terms = import.meta.env.VITE_TERMS_URL;
   return (
-    <footer className="page-container">
-      <div className="footer-row">
-        <BrandLink href="#top" />
-        <nav className="font-semibold" aria-label={t("footer")}><Links /></nav>
+    <footer className="page-container pt-11 pb-6 md:pt-15 md:pb-8">
+      <div className="flex items-center justify-between gap-5 nav-compact:flex-col nav-compact:gap-3">
+        <BrandLink placement="footer" href="#top" />
+        <nav className="flex items-center font-semibold nav-compact:flex-col nav-compact:[&>a]:p-[11px] nav-wide:gap-[clamp(18px,2.5vw,36px)]" aria-label={t("footer")}>
+          <Links />
+        </nav>
       </div>
       <Separator className="mt-8 mb-6" />
-      <div className="footer-row legal flex-wrap text-[15px] text-muted-foreground">
-        <span>© {new Date().getFullYear()} Kapesko</span>
+      <div className="flex flex-wrap items-center justify-between gap-5 text-[15px] text-muted-foreground nav-compact:flex-col nav-compact:gap-3">
+        <span className="nav-wide:mr-auto">© {new Date().getFullYear()} Kapesko</span>
         {contact && <Link variant="navigation" href={`mailto:${contact}`}>{contact}</Link>}
         <Link variant="navigation" href={paths.privacy}>{t("privacy")}</Link>
         {terms && <Link variant="navigation" href={terms}>{t("terms")}</Link>}
