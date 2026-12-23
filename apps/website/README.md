@@ -1,23 +1,33 @@
 # Kapesko website
 
-From the repository root, follow the [server setup](../server/README.md) and
-run `pnpm exec jam` for development at http://localhost:3000.
+Run `pnpm exec jam` from the repository root to start Vite with HMR at
+http://localhost:3000 by default. Development runs without Fastify.
 
-Fastify serves prerendered pages at `/`, `/login` and `/register` to guests.
-Signed-in users are redirected from these pages to `/app`. The client handles
-all routes under `/app`, including `/app/bank/:id`. Guests follow a login
-redirect with `returnTo` for deep links. The `/privacy` page is always public.
+## Configuration
 
-Build and check the production HTML with Node 22.20 or newer.
+Set `PORT` in the root `.env` to change the development port. Two optional
+values control footer links. Leave either value empty to hide its link.
 
-```sh
-pnpm exec jam build
-node --test apps/website/pages.test.mjs
-pnpm exec jam preview
-```
+- `VITE_CONTACT_EMAIL` sets the email address for the contact link.
+- `VITE_TERMS_URL` sets the URL for the terms of service.
 
-Preview uses the built assets with local development settings. Use
-`pnpm exec jam start` for production. The website build includes Czech HTML
-for both USD and CZK. Fastify selects the regional price on the server.
-The internal /_czk directory is never a public route. No Worker is required.
-See the server guide for trusted proxy settings and cache rules.
+Both values are public. Restart Vite after editing them and rebuild before deployment.
+
+## Pages
+
+Define URLs in `packages/utils/src/paths.ts` and register each component and title
+in `apps/website/src/pages.ts`. Development and prerendering share this list.
+The build writes `index.html`, `privacy.html`, `404.html` and `500.html`.
+Fastify exposes pages without the HTML extension and reserves the error pages
+for the corresponding HTTP responses.
+
+## Build
+
+Use Node.js 22.20 or newer and run commands from the repository root.
+
+- `pnpm exec jam website/build` prerenders the site into `dist/website` using
+  the existing favicon.
+- `pnpm exec jam build` regenerates the SVG logo and favicon, then builds
+  the website and Fastify server.
+
+See the [server guide](../server/README.md) for deployment.

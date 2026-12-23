@@ -8,4 +8,3 @@ export * from "./schema/transactions.ts";
 export * from "./schema/invitations.ts";
 export * from "./schema/otps.ts";
 export * from "./schema/sessions.ts";
-export * from "./schema/billing.ts";

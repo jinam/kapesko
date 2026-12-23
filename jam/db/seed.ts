@@ -50,7 +50,7 @@ function seed(db: Database, url: URL, reset: boolean) {
     await tx.execute("SELECT pg_advisory_xact_lock(hashtext('kapesko.seed'))");
     if (reset) {
       await tx.execute(`
-        TRUNCATE bank_checkouts, bank_reminders, bank_trials, bank_payments, sessions, otps, invitations, transactions, rates, schedules, accounts, members, banks, users
+        TRUNCATE sessions, otps, invitations, transactions, rates, schedules, accounts, members, banks, users
       `);
     } else if (await tx.query.banks.findFirst({ where: { id: { in: [family.id, grandparents.id] } } })) {
       return "Seed already present. Existing data left unchanged.";
@@ -60,15 +60,8 @@ function seed(db: Database, url: URL, reset: boolean) {
     const data = history(now);
     const timestamps = { createdAt: data.start, updatedAt: data.start };
     await tx.insert(schema.users).values([jan, petra, josef, alex, sofie].map(u => ({ ...u, ...timestamps })));
-    await tx.insert(schema.banks).values([family, grandparents].map(b => ({ ...b, billingLanguage: "cs", billingCurrency: "CZK", ...timestamps })));
+    await tx.insert(schema.banks).values([family, grandparents].map(b => ({ ...b, ...timestamps })));
     await tx.insert(schema.members).values(members.map(m => ({ ...m, ...timestamps })));
-    const owners = members.filter(member => member.role === "owner");
-    await tx.insert(schema.bankTrials).values(owners.map(m => ({
-      founderId: m.userId, bankId: m.bankId, endsAt: new Date(data.start.getTime() + 90 * 86400000),
-    })));
-    await tx.insert(schema.bankPayments).values(owners.map(m => ({
-      bankId: m.bankId, reference: "seed-" + m.bankId, paidUntil: new Date(now.getTime() + 365 * 86400000),
-    })));
     await tx.insert(schema.accounts).values(data.accounts.map(a => ({ ...a, createdAt: data.start })));
     await tx.insert(schema.schedules).values(data.schedules.map(s => ({ ...s, createdAt: data.start })));
     await tx.insert(schema.rates).values(data.rates.map(r => ({ ...r, createdAt: data.start })));

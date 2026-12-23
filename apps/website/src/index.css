@@ -1,6 +1,5 @@
 @import "tailwindcss" source("./");
 @import "@kapesko/theme/theme.css";
-@import "@kapesko/ui/panel.css";
 
 html.dark { color-scheme: dark; }
 body {
@@ -42,7 +41,6 @@ h1 { font-size: clamp(42px, 5.65vw, 74px); }
 p { color: var(--muted-foreground); font-size: 18px; line-height: 1.55; }
 .hero p { max-width: 440px; margin-block: 24px 32px; font-size: 21px; }
 .action { padding: 16px 27px; font-size: 18px; font-weight: var(--font-weight-button); }
-.action:hover { background: var(--primary-hover); }
 #how, #faq { padding-block: 72px 88px; }
 #how { background: var(--primary-subtle); }
 h2 { text-align: center; font-size: clamp(34px, 4vw, 48px); margin-bottom: 48px; }
@@ -113,13 +111,10 @@ details p { padding-bottom: 24px; }
 .invite p { color: inherit; max-width: 40ch; margin-bottom: 28px; }
 .invite figure { position: relative; place-self: end center; width: min(100%, 400px); margin-block: 18px -3%; }
 .invite .action { color: var(--secondary-foreground); background: var(--secondary); }
-.invite .action:hover { background: var(--secondary-subtle); }
 .dark .invite {
   background: var(--primary-subtle); color: var(--foreground);
   border: 1px solid var(--border);
 }
-.dark .invite .action:hover { background: color-mix(in srgb, var(--secondary) 80%, white); }
-.invite .action:focus-visible { outline-color: currentColor; box-shadow: 0 0 0 8px var(--card); }
 footer { padding-block: 60px 32px; }
 footer .brand { font-size: 26px; }
 .legal { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted-foreground); flex-wrap: wrap; font-size: 15px; }
@@ -131,7 +126,7 @@ footer .brand { font-size: 26px; }
   .menu-toggle[aria-expanded=false] + nav { display: none; }
   header nav { gap: 0; flex-basis: 100%; margin-top: 12px; border-block: 1px solid var(--border); }
   nav { flex-direction: column; gap: 0; }
-  nav a { padding: 11px; }
+  nav a, nav button { padding: 11px; }
   .footer-row { flex-direction: column; gap: 12px; }
   .legal span { margin-right: 0; }
 }
@@ -146,8 +141,6 @@ footer .brand { font-size: 26px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .action { transition: background-color .18s, transform .18s; }
-  .action:hover { transform: translateY(-2px); }
   @supports (animation-timeline: view()) {
     .step-art, .learning img, .invite img {
       animation: rise linear both;
@@ -158,7 +151,7 @@ footer .brand { font-size: 26px; }
   }
 }
 
-.action { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .7; }
 .pricing { padding-block: 80px; text-align: center; }
 .trial-note { display: block; margin-top: 12px; color: var(--muted-foreground); font-size: 15px; text-wrap: balance; }
 .pricing h2 { text-wrap: balance; }

@@ -19,13 +19,13 @@ export async function main() {
     });
 
     const template = await readFile(join(dist, "index.html"), "utf8");
-    if (!template.includes("<!-- metadata -->") || !template.includes("<!-- homepage -->")) {
-      throw new Error("Missing homepage or metadata placeholder in the website template.");
+    if (!template.includes("<!-- metadata -->") || !template.includes("<!-- content -->")) {
+      throw new Error("Missing content or metadata placeholder in the website template.");
     }
     const { render } = await import(pathToFileURL(join(temp, "server.js")).href);
     const pages: { path: string; html: string }[] = render(template);
     for (const { path, html } of pages) {
-      const file = join(dist, path, "index.html");
+      const file = join(dist, path === "/" ? "index.html" : path.slice(1) + ".html");
       await mkdir(dirname(file), { recursive: true });
       await writeFile(file, html);
       console.log("Generated", file);

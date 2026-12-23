@@ -1,1 +1,0 @@
-ALTER TABLE "banks" ALTER COLUMN "billing_language" SET DEFAULT 'cs';

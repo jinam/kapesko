@@ -1,3 +1,0 @@
-ALTER TABLE "transactions" RENAME COLUMN "rate" TO "applied_rate";--> statement-breakpoint
-ALTER TABLE "transactions" DROP CONSTRAINT "transactions_rate_required", ADD CONSTRAINT "transactions_rate_required" CHECK (("rate_id" IS NULL) = ("applied_rate" IS NULL));--> statement-breakpoint
-ALTER TABLE "transactions" DROP CONSTRAINT "transactions_rate_positive", ADD CONSTRAINT "transactions_rate_positive" CHECK ("applied_rate" > 0);

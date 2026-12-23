@@ -2,8 +2,7 @@ import { useTranslation } from "@kapesko/i18n/react";
 import { Footer, Header } from "./Navigation";
 import { Signup } from "./Signup";
 import { Pricing } from "./Pricing";
-import { familyOffer, type Currency } from "@kapesko/i18n";
-import type { Home } from "./home";
+import { defaultLocale, familyOffer } from "@kapesko/i18n";
 
 const lessons = [
   { key: "value", icon: <><circle cx="12" cy="12" r="9" /><path d="M9 8v8m6-8-5 4 5 4" /></> },
@@ -38,14 +37,14 @@ function MascotHalo({ learning = false }: { learning?: boolean }) {
   );
 }
 
-export function Homepage({ home, currency }: { home: Home; currency: Currency }) {
+export function Homepage() {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
 
-  const offer = familyOffer(home.lang, currency);
+  const offer = familyOffer(defaultLocale);
 
   return (
     <>
-      <Header home={home} currency={currency} />
+      <Header />
       <main id="main">
         <section className="wrap hero grid items-center">
           <div>
@@ -60,7 +59,7 @@ export function Homepage({ home, currency }: { home: Home; currency: Currency })
               </span>
             </h1>
             <p>{t("intro")}</p>
-            <Signup currency={currency} />
+            <Signup />
             <small className="trial-note">{t("pricing.summary", offer)}</small>
           </div>
           <div className="hero-mascot">
@@ -127,7 +126,7 @@ export function Homepage({ home, currency }: { home: Home; currency: Currency })
           <div>
             <h2>{t("invite.title")}</h2>
             <p>{t("invite.detail", offer)}</p>
-            <Signup currency={currency} />
+            <Signup />
           </div>
           <figure aria-hidden="true">
             <svg className="absolute inset-0 size-full overflow-visible" viewBox="0 0 400 400">

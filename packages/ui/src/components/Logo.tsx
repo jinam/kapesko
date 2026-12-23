@@ -1,5 +1,4 @@
 import * as React from "react";
-import { colors, darkColors } from "@kapesko/theme";
 
 // One tapered contour, reflected around the centre of the 285 × 235 mark.
 const ear = `M91 233
@@ -61,9 +60,9 @@ export function LogoSymbol({ variant = "symbol", ...props }: SymbolProps) {
       {...props}
     >
       {variant === "favicon" && (
-        <style>{`svg:root { color: ${colors.primary}; }
+        <style>{`svg:root { color: #007580; }
           @media (prefers-color-scheme: dark) {
-            svg:root { color: ${darkColors.primary}; }
+            svg:root { color: #53dce2; }
           }`}</style>
       )}
       {icon ? <MonochromeCoin inverted={variant === "favicon"} /> : (

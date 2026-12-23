@@ -1,10 +1,8 @@
 import { paths } from "@kapesko/utils";
-import type { Currency } from "@kapesko/i18n";
 import { Signup } from "./Signup";
 import { useRef, useState } from "react";
 import { useTranslation } from "@kapesko/i18n/react";
 import { Logo } from "@kapesko/ui";
-import { type Home } from "./home";
 
 function ThemeToggle() {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
@@ -47,7 +45,7 @@ function Links() {
   );
 }
 
-export function Header({ home, currency }: { home: Home; currency: Currency }) {
+export function Header() {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
   const { t: common } = useTranslation("common");
   const [open, setOpen] = useState(false);
@@ -60,7 +58,7 @@ export function Header({ home, currency }: { home: Home; currency: Currency }) {
       }
     }}>
       <a className="skip" href="#main">{t("skip")}</a>
-      <a className="brand" href={home.path}><Logo variant="coin" /></a>
+      <a className="brand" href={paths.home}><Logo variant="coin" /></a>
       <ThemeToggle />
       <button ref={toggle} className="menu-toggle" aria-label={t("menu")} aria-expanded={open}
         aria-controls="sections" onClick={() => setOpen(!open)}>
@@ -71,7 +69,7 @@ export function Header({ home, currency }: { home: Home; currency: Currency }) {
       </button>
       <nav id="sections" aria-label={common("navigation")} onClick={() => setOpen(false)}>
         <Links />
-        <Signup currency={currency} login />
+        <Signup login />
       </nav>
     </header>
   );

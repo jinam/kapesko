@@ -2,27 +2,5 @@
   "name": "@kapesko/backend",
   "version": "0.1.0",
   "private": true,
-  "description": "Shared business logic for the API and scheduled jobs.",
-  "type": "module",
-  "exports": {
-    "./mail": "./src/mail/transport.ts",
-    "./checkout": "./src/checkout.ts",
-    "./banks": "./src/banks.ts",
-    "./registration": "./src/registration.ts",
-    "./code": "./src/mail/code.ts"
-  },
-  "dependencies": {
-    "@kapesko/db": "workspace:*",
-    "@kapesko/graphql": "workspace:*",
-    "@kapesko/i18n": "workspace:*",
-    "@kapesko/utils": "workspace:*",
-    "nodemailer": "^10.6.8",
-    "postgres": "^4.3.0",
-    "stripe": "^23.4.0",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@types/node": "^22.20.8",
-    "@types/nodemailer": "^8.0.2"
-  }
+  "description": "Backend for Kapesko."
 }

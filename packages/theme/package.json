@@ -5,7 +5,6 @@
   "description": "Shared design tokens for Kapesko.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
     "./theme.css": "./src/theme.css"
   },
   "dependencies": {

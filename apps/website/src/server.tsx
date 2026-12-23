@@ -1,80 +1,65 @@
-import { paths } from "@kapesko/utils";
-import type { ReactNode } from "react";
-import { AuthPage } from "./AuthPage";
-import { defaultLocale, locales, type Currency, type Locale } from "@kapesko/i18n";
+import { defaultLocale, locales } from "@kapesko/i18n";
 import { I18nextProvider } from "@kapesko/i18n/react";
 import { createWebsiteI18n } from "@kapesko/i18n/website";
+import { paths } from "@kapesko/utils";
+import type { ReactNode } from "react";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
-import { Privacy } from "./Privacy";
-import { Homepage } from "./Homepage";
-import { homes, homePaths } from "./home";
+import { ErrorPage } from "./ErrorPage";
+import { pages } from "./pages";
 
 const origin = "https://kapesko.com";
 
+function homeMetadata(title: string, description: string) {
+  const image = `${origin}/share-${defaultLocale}.jpg`;
+  const url = origin + paths.home;
+  return (
+    <>
+      <meta name="description" content={description} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Kapesko" />
+      <meta property="og:locale" content={locales[defaultLocale].intl.replace("-", "_")} />
+      <meta property="og:url" content={url} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={image} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={title} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content={image} />
+      <link rel="alternate" hrefLang={defaultLocale} href={url} />
+      <link rel="alternate" hrefLang="x-default" href={url} />
+    </>
+  );
+}
+
 export function render(template: string) {
-  function regional(path: string, lang: Locale, metadata: string, content: (currency: Currency) => ReactNode) {
-    return (["USD", "CZK"] as const).map(currency => {
-      const body = renderToString(content(currency));
-      return {
-        path: currency === "CZK" ? "/_czk" + path : path,
-        html: template
-          .replace('lang="cs"', `lang="${lang}"`)
-          .replace('id="root"', `id="root" data-currency="${currency}"`)
-          .replace("<!-- metadata -->", () => metadata)
-          .replace("<!-- homepage -->", () => body),
-      };
-    });
+  const i18n = createWebsiteI18n(defaultLocale);
+  function html(source: string, head: ReactNode, content: ReactNode) {
+    return source
+      .replace("<!-- metadata -->", () => renderToStaticMarkup(head))
+      .replace("<!-- content -->", () => renderToString(
+        <I18nextProvider i18n={i18n}>{content}</I18nextProvider>,
+      ));
   }
 
-  const pages = homes.flatMap((home) => {
-    const i18n = createWebsiteI18n(home.lang);
-    const title = i18n.t("website:homepage.title");
-    const description = i18n.t("website:homepage.description");
-    const image = `${origin}/share-${home.lang}.jpg`;
-    const metadata = renderToStaticMarkup(
+  const documents = pages.map(({ path, title, Component }) => {
+    const name = i18n.t(title);
+    const head = (
       <>
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Kapesko" />
-        <meta property="og:locale" content={locales[home.lang].intl.replace("-", "_")} />
-        <meta property="og:url" content={origin + home.path} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content={image} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={title} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={image} />
-        <link rel="canonical" href={origin + home.path} />
-        {homes.map(({ lang, path }) => (
-          <link key={lang} rel="alternate" hrefLang={lang} href={origin + path} />
-        ))}
-        <link rel="alternate" hrefLang="x-default" href={origin + homePaths[defaultLocale]} />
-      </>,
+        <title>{name}</title>
+        <link rel="canonical" href={origin + path} />
+        {path === paths.home && homeMetadata(name, i18n.t("website:homepage.description"))}
+      </>
     );
-    return regional(home.path, home.lang, metadata, currency =>
-      <I18nextProvider i18n={i18n}>
-        <Homepage home={home} currency={currency} />
-      </I18nextProvider>,
-    );
+    return { path, html: html(template, head, <Component />) };
   });
-  const i18n = createWebsiteI18n(defaultLocale);
-  const title = renderToStaticMarkup(<title>{i18n.t("website:privacy.title")}</title>);
-  const privacy = renderToString(<I18nextProvider i18n={i18n}><Privacy /></I18nextProvider>);
-  pages.push({
-    path: paths.privacy,
-    html: template.replace("<!-- metadata -->", () => title).replace("<!-- homepage -->", () => privacy),
+
+  // Error pages can be served at any URL and must not hydrate as the requested page.
+  const staticTemplate = template.replace(/<script type="module"[^>]*><\/script>/g, "");
+  const errors = ([404, 500] as const).map(status => {
+    const head = <><title>{i18n.t(`website:errors.${status}.title`)}</title><meta name="robots" content="noindex" /></>;
+    return { path: "/" + status, html: html(staticTemplate, head, <ErrorPage status={status} />) };
   });
-  for (const path of [paths.login, paths.register]) {
-    const registering = path === paths.register;
-    const metadata = renderToStaticMarkup(<title>{i18n.t(registering ? "client:registerTitle" : "client:loginTitle")}</title>);
-    pages.push(...regional(path, defaultLocale, metadata, currency =>
-      <I18nextProvider i18n={i18n}>
-        <AuthPage lang={defaultLocale} currency={currency} registering={registering} />
-      </I18nextProvider>,
-    ));
-  }
-  return pages;
+  return [...documents, ...errors];
 }

@@ -2,16 +2,7 @@ import { defineRelations } from "drizzle-orm";
 import * as schema from "./schema.ts";
 
 export const relations = defineRelations(schema, (r) => ({
-  bankPayments: {
-    bank: r.one.banks({ from: r.bankPayments.bankId, to: r.banks.id, optional: false }),
-  },
-  bankTrials: {
-    bank: r.one.banks({ from: r.bankTrials.bankId, to: r.banks.id }),
-    founder: r.one.users({ from: r.bankTrials.founderId, to: r.users.id, optional: false }),
-  },
   banks: {
-    payments: r.many.bankPayments(),
-    trial: r.one.bankTrials({ from: r.banks.id, to: r.bankTrials.bankId }),
     members: r.many.members(),
     users: r.many.users({
       from: r.banks.id.through(r.members.bankId),
@@ -21,7 +12,6 @@ export const relations = defineRelations(schema, (r) => ({
     invitations: r.many.invitations(),
   },
   users: {
-    trial: r.one.bankTrials({ from: r.users.id, to: r.bankTrials.founderId }),
     memberships: r.many.members(),
     banks: r.many.banks({
       from: r.users.id.through(r.members.userId),

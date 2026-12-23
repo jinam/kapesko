@@ -35,7 +35,7 @@
       },
       "start": {
         "question": "Jak si Kapesko vyzkoušíme?",
-        "answer": "Klikněte na „Začít zdarma“ a zadejte e-mail rodiče. Pošleme vám ověřovací kód. Po jeho zadání si pojmenujete rodinnou banku a můžete založit první dětský účet."
+        "answer": "Registrace zatím není dostupná."
       },
       "phone": {
         "question": "Potřebuje dítě vlastní telefon?",
@@ -132,14 +132,25 @@
       "trial": "První banka na {{days}} dní zdarma bez karty."
     }
   },
+  "errors": {
+    "404": {
+      "title": "Stránka nebyla nalezena",
+      "message": "Zkontrolujte adresu nebo se vraťte na úvodní stránku."
+    },
+    "500": {
+      "title": "Stránku se nepodařilo načíst",
+      "message": "Zkuste to prosím za chvíli znovu."
+    },
+    "back": "Zpět do Kapeska"
+  },
   "privacy": {
     "title": "Soukromí v Kapesku",
     "back": "Zpět do Kapeska",
     "account": "Přihlášení",
-    "accountText": "E-mail rodiče používáme k zasílání ověřovacích kódů a připomínek před koncem přístupu. Přihlášení v prohlížeči udržuje soubor cookie.",
+    "accountText": "Přihlášení a registrace jsou nyní vypnuté. Web neukládá přihlašovací cookies.",
     "bank": "Rodinná banka",
     "bankText": "Kapesko ukládá názvy účtů, částky a historii pohybů. Tyto údaje vidí dospělí s přístupem k dané bance. Dětský účet můžete pojmenovat přezdívkou.",
     "device": "Na tomto zařízení",
-    "deviceText": "Prohlížeč si pamatuje zvolený barevný režim. Na sdíleném zařízení se po použití aplikace odhlaste."
+    "deviceText": "Prohlížeč si pamatuje zvolený barevný režim."
   }
 }

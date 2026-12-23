@@ -18,7 +18,7 @@ export function Pricing({ offer }: PricingProps) {
           <p><strong>{offer.price}</strong> {t("period")}</p>
           <p>{t("bank")}</p>
           <p className="one-time">{t("oneTime")}</p>
-          <Signup currency={offer.currency} />
+          <Signup />
           <small>{t("trial", offer)}</small>
         </div>
         <div className="benefits">

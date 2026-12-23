@@ -1,10 +1,8 @@
-# Dependencies and local pnpm store
+# Dependencies
 node_modules/
-.pnpm-store/
 
-# Build output and test coverage
+# Build output
 dist/
-coverage/
 *.tsbuildinfo
 
 # Local environment variables
@@ -19,8 +17,5 @@ coverage/
 # macOS
 .DS_Store
 
-# Other
+# Local Examo reference
 examo
-
-# Local Cloudflare Worker state
-.wrangler/

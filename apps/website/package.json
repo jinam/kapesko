@@ -5,7 +5,6 @@
   "type": "module",
   "description": "Static marketing website for Kapesko.",
   "dependencies": {
-    "@kapesko/auth": "workspace:*",
     "@kapesko/i18n": "workspace:*",
     "@kapesko/theme": "workspace:*",
     "@kapesko/ui": "workspace:*",
