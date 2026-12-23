@@ -3,6 +3,9 @@
 Import `Button`, `buttonVariants`, `Logo` and `LogoSymbol` from `@kapesko/ui`.
 Use `<Button asChild>` with a single link to keep its native navigation behavior.
 
+Import `Badge` and `badgeVariants` from `@kapesko/ui`. Use `<Badge variant="secondary">`
+for an orange label or `<Badge asChild>` to style a link.
+
 Import `Accordion`, `AccordionItem`, `AccordionTrigger` and `AccordionContent`
 from `@kapesko/ui`. Use `type="multiple"` to let users expand several items
 at once. Give each item a unique `value`.
