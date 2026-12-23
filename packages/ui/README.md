@@ -1,5 +1,8 @@
 # @kapesko/ui
 
+Import `Button`, `buttonVariants`, `Logo` and `LogoSymbol` from `@kapesko/ui`.
+Use `<Button asChild>` with a single link to keep its native navigation behavior.
+
 Edit `src/theme.css` directly. Define the default palette in `:root`, dark
 overrides in `.dark` and Tailwind utilities through `@theme inline`.
 
@@ -16,7 +19,6 @@ Import the theme after Tailwind CSS v4 in the global stylesheet. Add the
 ```css
 @import "tailwindcss";
 @import "@kapesko/ui/theme.css";
-
 ```
 
 The theme loads Outfit locally through Fontsource. Use `var(--font-sans)` for
