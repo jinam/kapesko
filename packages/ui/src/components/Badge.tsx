@@ -6,7 +6,7 @@ import { Slot } from "radix-ui";
 export const badgeVariants = cva(
   [
     "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-full px-4 py-1.5 font-semibold",
-    "transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+    "transition-colors focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50",
     "[&>svg]:pointer-events-none [&>svg]:size-4",
   ],
   {

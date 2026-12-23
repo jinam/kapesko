@@ -17,7 +17,9 @@ body {
   margin-inline: auto;
 }
 
-:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+@layer base {
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
