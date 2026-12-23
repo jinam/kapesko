@@ -18,7 +18,7 @@ export function FAQ({ offer }: FAQProps) {
         {(["price", "start", "banks", "renewal", "early", "expiry", "refund", "money", "accounts", "phone", "interest", "rewards", "goals"] as const).map((item) => (
           <AccordionItem key={item} value={item}>
             <AccordionTrigger>{t(`answers.${item}.question`)}</AccordionTrigger>
-            <AccordionContent forceMount>
+            <AccordionContent forceMount role={undefined} aria-labelledby={undefined}>
               <p className="leading-body">{t(`answers.${item}.answer`, offer)}</p>
             </AccordionContent>
           </AccordionItem>
