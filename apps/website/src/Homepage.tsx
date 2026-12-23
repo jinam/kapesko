@@ -126,7 +126,7 @@ export function Homepage() {
           <div>
             <h2>{t("invite.title")}</h2>
             <p>{t("invite.detail", offer)}</p>
-            <Signup />
+            <Signup variant="secondary" />
           </div>
           <figure aria-hidden="true">
             <svg className="absolute inset-0 size-full overflow-visible" viewBox="0 0 400 400">
