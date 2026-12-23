@@ -11,7 +11,7 @@ export function Privacy() {
       {(["account", "bank", "device"] as const).map(key => (
         <section key={key} className="mb-8">
           <h2 className="mb-3 text-2xl font-heading leading-heading tracking-heading">{t(key)}</h2>
-          <p>{t(`${key}Text`)}</p>
+          <p className="text-lg leading-body text-muted-foreground">{t(`${key}Text`)}</p>
         </section>
       ))}
       <a className="text-primary underline" href={paths.home}>{t("back")}</a>

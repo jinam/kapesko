@@ -41,7 +41,7 @@ The theme loads Outfit locally through Fontsource. Use `text-display`,
 weight separately with `font-body` (400), `font-semibold` (600),
 `font-heading` (800) or `font-logo` (900).
 Use `leading-heading` and `tracking-heading` for the shared heading line
-height and letter spacing.
+height and letter spacing. Use `leading-body` for paragraph line height.
 
 Use `bg-primary text-primary-foreground` for primary buttons and
 `fill-secondary` for SVG accents.

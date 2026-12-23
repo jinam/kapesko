@@ -81,7 +81,7 @@ export function Footer() {
         <nav aria-label={t("footer")}><Links /></nav>
       </div>
       <Separator className="mt-8 mb-6" />
-      <div className="footer-row legal">
+      <div className="footer-row legal flex-wrap text-[15px] text-muted-foreground">
         <span>© {new Date().getFullYear()} Kapesko</span>
         {contact && <a href={`mailto:${contact}`}>{contact}</a>}
         <a href={paths.privacy}>{t("privacy")}</a>

@@ -19,19 +19,22 @@ export function Pricing({ offer }: PricingProps) {
       <Card className="mx-auto grid max-w-[450px] grid-cols-1 gap-0 overflow-hidden py-0 md:max-w-[860px] md:grid-cols-2">
         <CardContent className="offer bg-primary-subtle">
           <Badge variant="secondary">{t("introductory")}</Badge>
-          <p><strong>{offer.price}</strong> {t("period")}</p>
-          <p>{t("bank")}</p>
-          <p className="one-time">{t("oneTime")}</p>
+          <p className="text-lg leading-body">
+            <strong className="me-1.5 text-[clamp(44px,5vw,60px)] tracking-[-0.04em]">{offer.price}</strong>{" "}
+            {t("period")}
+          </p>
+          <p className="text-lg leading-body">{t("bank")}</p>
+          <p className="mx-auto mt-3.5 max-w-[29ch] text-base leading-body font-semibold">{t("oneTime")}</p>
           <Signup />
-          <small>{t("trial", offer)}</small>
+          <small className="block text-[15px]">{t("trial", offer)}</small>
         </CardContent>
         <CardContent className="benefits text-left">
           <h3 className="mb-3 text-subheading font-heading leading-heading tracking-heading text-balance">
             {t("included")}
           </h3>
-          <ul>
+          <ul className="mt-6 grid gap-3.5 text-[17px]">
             {(["accounts", "allowance", "interest", "goals", "history", "reports"] as const).map(key => (
-              <li key={key}>
+              <li key={key} className="flex gap-3">
                 <Check className="mt-1 size-4.5 shrink-0 text-primary" aria-hidden="true" />
                 {t(`features.${key}`)}
               </li>

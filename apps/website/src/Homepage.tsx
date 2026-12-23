@@ -60,9 +60,11 @@ export function Homepage() {
                 </svg>
               </span>
             </h1>
-            <p>{t("intro")}</p>
+            <p className="mt-5 mb-6 max-w-[440px] text-lg leading-body text-muted-foreground max-md:mx-auto md:mt-6 md:mb-8 md:text-[21px]">
+              {t("intro")}
+            </p>
             <Signup />
-            <small className="trial-note">{t("pricing.summary", offer)}</small>
+            <small className="mt-3 block text-[15px] text-balance text-muted-foreground">{t("pricing.summary", offer)}</small>
           </div>
           <div className="hero-mascot">
             <MascotHalo />
@@ -79,13 +81,15 @@ export function Homepage() {
                 <li key={step} className="step">
                   <div className="step-art">
                     <img src={`/steps/${step}.webp`} width="448" height="448" alt="" loading="lazy" />
-                    <span className="number" aria-hidden="true">{index + 1}</span>
+                    <span className="number text-sm/normal font-heading md:text-xl/normal" aria-hidden="true">{index + 1}</span>
                   </div>
                   <div>
                     <h3 className="mb-2 text-subheading font-heading leading-heading tracking-heading text-balance md:mb-3">
                       {t(`steps.${step}.title`)}
                     </h3>
-                    <p>{t(`steps.${step}.detail`)}</p>
+                    <p className="mx-auto text-base leading-body text-pretty text-muted-foreground md:max-w-[32ch] md:text-lg">
+                      {t(`steps.${step}.detail`)}
+                    </p>
                   </div>
                 </li>
               ))}
@@ -99,7 +103,7 @@ export function Homepage() {
               <h2 id="learning-title" className="mb-4.5 text-heading font-heading leading-heading tracking-heading text-balance">
                 {t("learning.title")}
               </h2>
-              <p>{t("learning.intro")}</p>
+              <p className="text-lg leading-body text-muted-foreground">{t("learning.intro")}</p>
             </div>
             <div className="reading-mascot">
               <MascotHalo learning />
@@ -113,7 +117,9 @@ export function Homepage() {
                     <h3 className="mb-[5px] text-[21px] font-heading leading-heading tracking-heading text-balance">
                       {t(`learning.${key}.title`)}
                     </h3>
-                    <p>{t(`learning.${key}.detail`)}</p>
+                    <p className="text-base leading-body text-pretty text-muted-foreground md:text-[17px]">
+                      {t(`learning.${key}.detail`)}
+                    </p>
                   </div>
                 </li>
               ))}
@@ -129,7 +135,7 @@ export function Homepage() {
               <AccordionItem key={item} value={item}>
                 <AccordionTrigger>{t(`answers.${item}.question`)}</AccordionTrigger>
                 <AccordionContent forceMount>
-                  <p>{t(`answers.${item}.answer`, offer)}</p>
+                  <p className="leading-body">{t(`answers.${item}.answer`, offer)}</p>
                 </AccordionContent>
               </AccordionItem>
             ))}
@@ -140,7 +146,7 @@ export function Homepage() {
             <h2 className="mb-4.5 text-[clamp(26px,7vw,34px)] font-heading leading-heading tracking-heading text-balance md:text-heading">
               {t("invite.title")}
             </h2>
-            <p>{t("invite.detail", offer)}</p>
+            <p className="mb-7 max-w-[40ch] text-lg leading-body max-md:mx-auto">{t("invite.detail", offer)}</p>
             <Signup variant="secondary" />
           </div>
           <figure aria-hidden="true">
