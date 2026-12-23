@@ -1,5 +1,5 @@
 import { useTranslation } from "@kapesko/i18n/react";
-import { Card, CardContent } from "@kapesko/ui";
+import { Badge, Card, CardContent } from "@kapesko/ui";
 import { Signup } from "./Signup";
 import type { familyOffer } from "@kapesko/i18n";
 
@@ -15,7 +15,7 @@ export function Pricing({ offer }: PricingProps) {
       <h2 id="pricing-title">{t("title")}</h2>
       <Card className="mx-auto grid max-w-[450px] grid-cols-1 gap-0 overflow-hidden py-0 md:max-w-[860px] md:grid-cols-2">
         <CardContent className="offer bg-primary-subtle">
-          <span className="introductory">{t("introductory")}</span>
+          <Badge variant="secondary">{t("introductory")}</Badge>
           <p><strong>{offer.price}</strong> {t("period")}</p>
           <p>{t("bank")}</p>
           <p className="one-time">{t("oneTime")}</p>

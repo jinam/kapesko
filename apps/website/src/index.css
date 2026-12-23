@@ -136,7 +136,6 @@ footer .brand { font-size: 26px; }
 .trial-note { display: block; margin-top: 12px; color: var(--muted-foreground); font-size: 15px; text-wrap: balance; }
 .pricing h2 { text-wrap: balance; }
 .offer, .benefits { padding: clamp(28px, 4vw, 48px); align-content: center; }
-.introductory { display: inline-block; padding: 6px 16px; border-radius: 32px; background: var(--secondary); color: var(--secondary-foreground); font-weight: 600; }
 .offer p { color: var(--foreground); }
 .offer strong { margin-inline-end: 6px; font-size: clamp(44px, 5vw, 60px); letter-spacing: -.04em; }
 .offer .one-time { margin: 14px auto 0; max-width: 29ch; font-size: 16px; font-weight: 600; }
