@@ -9,8 +9,16 @@
     "./theme.css": "./src/theme.css",
     "./*.svg": "./assets/*.svg"
   },
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  },
   "dependencies": {
-    "@fontsource-variable/outfit": "^5.3.1"
+    "@fontsource-variable/outfit": "^5.3.1",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.95.0"
   },
   "peerDependencies": {
     "react": "^19.0.0"
