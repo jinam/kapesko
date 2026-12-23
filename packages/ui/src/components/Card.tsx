@@ -29,7 +29,7 @@ export function CardTitle({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("font-(weight:--font-weight-heading) leading-tight", className)}
+      className={cn("font-heading leading-tight", className)}
       {...props}
     />
   );

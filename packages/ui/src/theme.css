@@ -20,7 +20,6 @@
 
 :root {
   --font-sans: "Outfit Variable", "Outfit", sans-serif;
-  --font-weight-button: var(--font-weight-semibold);
   --radius: 20px;
 
   --background: #f6faf8;

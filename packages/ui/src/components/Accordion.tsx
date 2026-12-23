@@ -24,7 +24,7 @@ export function AccordionTrigger({ className, children, ...props }: ComponentPro
         data-slot="accordion-trigger"
         className={cn(
           "group/trigger flex flex-1 cursor-pointer items-center justify-between gap-4.5 py-4.5 text-left md:py-5.5",
-          "text-lg/normal font-(weight:--font-weight-button) tracking-normal md:text-xl/normal",
+          "text-lg/normal font-semibold tracking-normal md:text-xl/normal",
           "outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-primary",
           "disabled:cursor-not-allowed disabled:opacity-70",
           className,

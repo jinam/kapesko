@@ -25,7 +25,7 @@ header { padding-block: 28px; }
 
 .brand { display: flex; font-size: 32px; color: #000; }
 .dark .brand { color: #fff; }
-nav { gap: clamp(18px, 2.5vw, 36px); font-weight: var(--font-weight-button); }
+nav { gap: clamp(18px, 2.5vw, 36px); }
 header nav { gap: clamp(14px, 1.65vw, 24px); }
 nav a:hover, .legal a:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
 .hero { grid-template-columns: 1fr 1fr; padding-block: clamp(36px, 5vw, 88px) 84px; }
@@ -94,7 +94,8 @@ footer .brand { font-size: 26px; }
   .invite { grid-template-columns: 1fr; gap: 0; padding-inline: 6%; text-align: center; border-radius: 26px; }
   .invite div { padding-block: 36px 20px; }
   .invite figure { width: min(94%, 270px); margin-top: 0; }
-  .invite .action { font-size: 16px; padding: 14px 18px; }
+  .invite .action, .offer .action { font-size: var(--text-base); }
+  .invite .action { padding: 14px 18px; }
   footer { padding-block: 44px 24px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -115,7 +116,7 @@ footer .brand { font-size: 26px; }
 @media (max-width: 767px) {
   .pricing { padding-block: 52px; }
   .offer, .benefits { padding: 28px 20px; }
-  .offer .action { padding-inline: 16px; font-size: 16px; }
+  .offer .action { padding-inline: 16px; }
 }
 
 .privacy.wrap {

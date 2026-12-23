@@ -60,7 +60,7 @@ export function Header() {
         aria-controls="sections" onClick={() => setOpen(!open)}>
         <MenuIcon className="size-6" aria-hidden="true" />
       </Button>
-      <nav id="sections" aria-label={common("navigation")} onClick={() => setOpen(false)}>
+      <nav id="sections" className="font-semibold" aria-label={common("navigation")} onClick={() => setOpen(false)}>
         <Links />
         <Button type="button" variant="link" className="h-auto p-0" disabled>
           {t("signup.login")}
@@ -78,7 +78,7 @@ export function Footer() {
     <footer className="wrap">
       <div className="footer-row">
         <a className="brand" href="#top"><Logo variant="coin" /></a>
-        <nav aria-label={t("footer")}><Links /></nav>
+        <nav className="font-semibold" aria-label={t("footer")}><Links /></nav>
       </div>
       <Separator className="mt-8 mb-6" />
       <div className="footer-row legal flex-wrap text-[15px] text-muted-foreground">
