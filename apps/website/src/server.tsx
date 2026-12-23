@@ -4,8 +4,8 @@ import { createWebsiteI18n } from "@kapesko/i18n/website";
 import { paths } from "@kapesko/utils";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
-import { ErrorPage } from "./ErrorPage";
-import { pages } from "./pages";
+import { ErrorPage } from "./pages/ErrorPage";
+import { pages } from "./routes";
 
 const origin = "https://kapesko.com";
 

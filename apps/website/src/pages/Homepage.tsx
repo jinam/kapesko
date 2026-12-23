@@ -1,9 +1,9 @@
 import { useTranslation } from "@kapesko/i18n/react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@kapesko/ui";
 import { Coins, ShieldCheck, Target, TrendingUp } from "lucide-react";
-import { Footer, Header } from "./Navigation";
-import { Signup } from "./Signup";
-import { Pricing } from "./Pricing";
+import { Footer, Header } from "../components/Navigation";
+import { Signup } from "../components/Signup";
+import { Pricing } from "../components/Pricing";
 import { defaultLocale, familyOffer } from "@kapesko/i18n";
 
 const lessons = [

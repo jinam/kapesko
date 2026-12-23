@@ -1,7 +1,7 @@
 import { paths } from "@kapesko/utils";
 import { useTranslation } from "@kapesko/i18n/react";
 import { Link } from "@kapesko/ui";
-import { BrandLink } from "./BrandLink";
+import { BrandLink } from "../components/BrandLink";
 
 export function Privacy() {
   const { t } = useTranslation("website", { keyPrefix: "privacy" });

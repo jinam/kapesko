@@ -15,8 +15,9 @@ Both values are public. Restart Vite after editing them and rebuild before deplo
 
 ## Pages
 
-Define URLs in `packages/utils/src/paths.ts` and register each component and title
-in `apps/website/src/pages.ts`. Development and prerendering share this list.
+Keep pages in `src/pages/` and website components in `src/components/`.
+Define URLs in `packages/utils/src/paths.ts` and register each page and title
+in `apps/website/src/routes.ts`. Development and prerendering share this list.
 The build writes `index.html`, `privacy.html`, `404.html` and `500.html`.
 Fastify exposes pages without the HTML extension and reserves the error pages
 for the corresponding HTTP responses.

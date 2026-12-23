@@ -26,7 +26,7 @@ Rodinná aplikace pro správu kapesného a virtuálních účtů dětí. Monorep
 
 - `apps/server/src/server.ts` exportuje funkci `startServer()`, která spustí Fastify a zpřístupní soubory z `dist/website`.
 - `apps/server/src/routes/pages.ts` registruje cesty podle hotových HTML souborů bez přípony.
-- `apps/website/src/` obsahuje veřejný web v Reactu. `server.tsx` slouží k předrenderování HTML, `client.tsx` k hydrataci. Stránky registruj v `pages.ts`, jejich cesty v `packages/utils/src/paths.ts`.
+- `apps/website/src/` obsahuje veřejný web v Reactu. `server.tsx` slouží k předrenderování HTML, `client.tsx` k hydrataci. Stránky patří do `pages/`, komponenty webu do `components/`. Stránky registruj v `routes.ts`, jejich cesty v `packages/utils/src/paths.ts`.
 - `apps/client`, `apps/cron` a `packages/backend` jsou zatím prázdné balíčky.
 - `packages/ui` sdílí komponenty loga a téma. Barvy a další tokeny upravuj přímo v `packages/ui/src/theme.css`.
 

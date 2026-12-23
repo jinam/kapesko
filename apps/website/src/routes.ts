@@ -1,6 +1,6 @@
 import { paths } from "@kapesko/utils";
-import { Homepage } from "./Homepage";
-import { Privacy } from "./Privacy";
+import { Homepage } from "./pages/Homepage";
+import { Privacy } from "./pages/Privacy";
 
 export const pages = [
   { path: paths.home, title: "website:homepage.title", Component: Homepage },

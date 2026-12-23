@@ -21,7 +21,7 @@ Adding translation files alone does not publish localized pages.
    Preserve interpolation names and use the target language's i18next plural suffixes.
    Register both namespaces in `src/website.ts`.
 3. Define localized paths in `packages/utils/src/paths.ts` and associate each
-   page with its locale in `apps/website/src/pages.ts`.
+   page with its locale in `apps/website/src/routes.ts`.
 4. Update `apps/website/src/server.tsx` and `client.tsx` to select the same
    locale for each URL. Use it for price formatting in `Homepage.tsx` and
    for page metadata, alternate links and share images. Set the document

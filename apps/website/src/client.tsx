@@ -2,7 +2,7 @@ import { defaultLocale } from "@kapesko/i18n";
 import { I18nextProvider } from "@kapesko/i18n/react";
 import { createWebsiteI18n } from "@kapesko/i18n/website";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import { pages } from "./pages";
+import { pages } from "./routes";
 import "./index.css";
 
 const root = document.getElementById("root")!;

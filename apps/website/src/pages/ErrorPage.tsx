@@ -1,7 +1,7 @@
 import { useTranslation } from "@kapesko/i18n/react";
 import { paths } from "@kapesko/utils";
 import { Link } from "@kapesko/ui";
-import { BrandLink } from "./BrandLink";
+import { BrandLink } from "../components/BrandLink";
 
 export function ErrorPage({ status }: { status: 404 | 500 }) {
   const { t } = useTranslation("website", { keyPrefix: "errors" });
