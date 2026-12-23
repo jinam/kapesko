@@ -6,8 +6,8 @@ import { Slot } from "radix-ui";
 export const buttonVariants = cva(
   [
     "inline-flex shrink-0 items-center justify-center gap-2 rounded-full whitespace-nowrap font-semibold transition-colors",
-    "cursor-pointer focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-70",
-    "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+    "cursor-pointer focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-70",
+    "aria-invalid:border-destructive aria-invalid:ring-destructive",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   ],
   {
@@ -18,7 +18,7 @@ export const buttonVariants = cva(
         outline: "border border-border bg-background text-foreground not-disabled:hover:bg-accent not-disabled:hover:text-accent-foreground",
         ghost: "not-disabled:hover:bg-accent not-disabled:hover:text-accent-foreground",
         link: "text-primary underline-offset-4 not-disabled:hover:underline",
-        destructive: "bg-destructive text-background not-disabled:hover:bg-destructive/90 focus-visible:ring-destructive/50",
+        destructive: "bg-destructive text-background not-disabled:hover:bg-destructive/90 focus-visible:ring-destructive",
       },
       size: {
         default: "h-11 px-5 text-base",
