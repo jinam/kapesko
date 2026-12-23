@@ -7,6 +7,10 @@ Import `Accordion`, `AccordionItem`, `AccordionTrigger` and `AccordionContent`
 from `@kapesko/ui`. Use `type="multiple"` to let users expand several items
 at once. Give each item a unique `value`.
 
+Compose `Card` with `CardHeader`, `CardContent` and `CardFooter` from
+`@kapesko/ui`. Inside the header, place `CardAction` alongside `CardTitle`
+and `CardDescription` to align an action on the right.
+
 Edit `src/theme.css` directly. Define the default palette in `:root`, dark
 overrides in `.dark` and Tailwind utilities through `@theme inline`.
 
