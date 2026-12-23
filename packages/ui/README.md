@@ -1,4 +1,4 @@
-# @kapesko/theme
+# @kapesko/ui
 
 Edit `src/theme.css` directly. Define the default palette in `:root`, dark
 overrides in `.dark` and Tailwind utilities through `@theme inline`.
@@ -15,7 +15,7 @@ Import the theme after Tailwind CSS v4 in the global stylesheet. Add the
 
 ```css
 @import "tailwindcss";
-@import "@kapesko/theme/theme.css";
+@import "@kapesko/ui/theme.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 ```

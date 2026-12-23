@@ -3,10 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Shared UI components for the Kapesko website and web application.",
+  "description": "Shared UI components and theme for the Kapesko website and web application.",
   "exports": {
     ".": "./src/index.ts",
+    "./theme.css": "./src/theme.css",
     "./*.svg": "./assets/*.svg"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.1"
   },
   "peerDependencies": {
     "react": "^19.0.0"

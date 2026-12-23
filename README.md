@@ -49,8 +49,8 @@ and run `pnpm exec jam db/check`. Both commands work offline.
 
 - `apps/website` and `apps/server` contain the React site and its HTTP server.
 - `packages/db` contains the database connection, schema and migrations.
-- [i18n](packages/i18n/README.md) and [theme](packages/theme/README.md) provide
-  translations, localized formatting and shared styles.
-- `packages/ui` contains logo components. `packages/utils` defines website paths.
+- [i18n](packages/i18n/README.md) provides translations and localized formatting.
+- [ui](packages/ui/README.md) contains logo components and shared styles.
+- `packages/utils` defines website paths.
 - `jam/` contains the tasks above. The default task is `jam/main.ts`.
 - `apps/client`, `apps/cron` and `packages/backend` are empty workspaces.

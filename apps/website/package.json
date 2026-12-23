@@ -6,7 +6,6 @@
   "description": "Static marketing website for Kapesko.",
   "dependencies": {
     "@kapesko/i18n": "workspace:*",
-    "@kapesko/theme": "workspace:*",
     "@kapesko/ui": "workspace:*",
     "@kapesko/utils": "workspace:*",
     "react": "^19.3.1",
