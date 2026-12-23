@@ -1,5 +1,6 @@
 import { paths } from "@kapesko/utils";
 import { useTranslation } from "@kapesko/i18n/react";
+import { Link } from "@kapesko/ui";
 import { BrandLink } from "./BrandLink";
 
 export function Privacy() {
@@ -14,7 +15,7 @@ export function Privacy() {
           <p className="text-lg leading-body text-muted-foreground">{t(`${key}Text`)}</p>
         </section>
       ))}
-      <a className="text-primary underline" href={paths.home}>{t("back")}</a>
+      <Link href={paths.home}>{t("back")}</Link>
     </main>
   );
 }

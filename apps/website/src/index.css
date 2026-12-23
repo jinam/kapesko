@@ -30,7 +30,6 @@ header { padding-block: 28px; }
 .brand { font-size: 32px; }
 nav { gap: clamp(18px, 2.5vw, 36px); }
 header nav { gap: clamp(14px, 1.65vw, 24px); }
-nav a:hover, .legal a:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
 .hero { grid-template-columns: 1fr 1fr; padding-block: clamp(36px, 5vw, 88px) 84px; }
 .hero-mascot { position: relative; width: min(100%, 480px); justify-self: center; }
 #how, #faq { padding-block: 72px 88px; }

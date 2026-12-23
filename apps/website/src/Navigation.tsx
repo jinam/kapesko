@@ -1,7 +1,7 @@
 import { paths } from "@kapesko/utils";
 import { useRef, useState } from "react";
 import { useTranslation } from "@kapesko/i18n/react";
-import { Button, Separator } from "@kapesko/ui";
+import { Button, Link, Separator } from "@kapesko/ui";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { BrandLink } from "./BrandLink";
 
@@ -32,10 +32,10 @@ function Links() {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
   return (
     <>
-      <a href="#how">{t("how")}</a>
-      <a href="#pricing">{t("pricing.nav")}</a>
-      <a href="#learning">{t("learn")}</a>
-      <a href="#faq">{t("faq")}</a>
+      <Link variant="navigation" href="#how">{t("how")}</Link>
+      <Link variant="navigation" href="#pricing">{t("pricing.nav")}</Link>
+      <Link variant="navigation" href="#learning">{t("learn")}</Link>
+      <Link variant="navigation" href="#faq">{t("faq")}</Link>
     </>
   );
 }
@@ -84,9 +84,9 @@ export function Footer() {
       <Separator className="mt-8 mb-6" />
       <div className="footer-row legal flex-wrap text-[15px] text-muted-foreground">
         <span>© {new Date().getFullYear()} Kapesko</span>
-        {contact && <a href={`mailto:${contact}`}>{contact}</a>}
-        <a href={paths.privacy}>{t("privacy")}</a>
-        {terms && <a href={terms}>{t("terms")}</a>}
+        {contact && <Link variant="navigation" href={`mailto:${contact}`}>{contact}</Link>}
+        <Link variant="navigation" href={paths.privacy}>{t("privacy")}</Link>
+        {terms && <Link variant="navigation" href={terms}>{t("terms")}</Link>}
       </div>
     </footer>
   );
