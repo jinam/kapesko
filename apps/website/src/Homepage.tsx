@@ -1,4 +1,5 @@
 import { useTranslation } from "@kapesko/i18n/react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@kapesko/ui";
 import { Footer, Header } from "./Navigation";
 import { Signup } from "./Signup";
 import { Pricing } from "./Pricing";
@@ -115,12 +116,16 @@ export function Homepage() {
         </section>
         <section className="wrap" id="faq">
           <h2>{t("questions")}</h2>
-          {(["price", "start", "banks", "renewal", "early", "expiry", "refund", "money", "accounts", "phone", "interest", "rewards", "goals"] as const).map((item) => (
-            <details key={item}>
-              <summary>{t(`answers.${item}.question`)}</summary>
-              <p>{t(`answers.${item}.answer`, offer)}</p>
-            </details>
-          ))}
+          <Accordion type="multiple">
+            {(["price", "start", "banks", "renewal", "early", "expiry", "refund", "money", "accounts", "phone", "interest", "rewards", "goals"] as const).map((item) => (
+              <AccordionItem key={item} value={item}>
+                <AccordionTrigger>{t(`answers.${item}.question`)}</AccordionTrigger>
+                <AccordionContent forceMount>
+                  <p>{t(`answers.${item}.answer`, offer)}</p>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </section>
         <section className="wrap invite">
           <div>
