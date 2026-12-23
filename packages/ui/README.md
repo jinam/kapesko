@@ -36,9 +36,10 @@ Import the theme after Tailwind CSS v4 in the global stylesheet. Add the
 @import "@kapesko/ui/theme.css";
 ```
 
-The theme loads Outfit locally through Fontsource. Use `var(--font-sans)` for
-the family and `var(--font-weight-heading)` or `var(--font-weight-button)` for
-headings and buttons.
+The theme loads Outfit locally through Fontsource. Use `text-display`,
+`text-heading` and `text-subheading` for responsive font sizes. Choose the
+weight separately with `font-body` (400), `font-semibold` (600),
+`font-heading` (800) or `font-logo` (900).
 
 Use `bg-primary text-primary-foreground` for primary buttons and
 `fill-secondary` for SVG accents.

@@ -3,12 +3,21 @@
 @source "./components";
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --font-sans: "Outfit Variable", "Outfit", sans-serif;
+@theme static {
   --font-weight-body: 400;
-  --font-weight-button: 600;
   --font-weight-heading: 800;
   --font-weight-logo: 900;
+}
+
+@theme {
+  --text-display: clamp(42px, 5.65vw, 74px);
+  --text-heading: clamp(34px, 4vw, 48px);
+  --text-subheading: clamp(21px, 2vw, 25px);
+}
+
+:root {
+  --font-sans: "Outfit Variable", "Outfit", sans-serif;
+  --font-weight-button: var(--font-weight-semibold);
   --radius: 20px;
 
   --background: #f6faf8;
