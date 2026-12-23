@@ -15,7 +15,7 @@ function ThemeToggle() {
   }
   return (
     <Button type="button" variant="ghost" size="icon" onClick={toggle}
-      className="bg-muted text-foreground hover:text-primary dark:text-secondary dark:hover:text-secondary nav-wide:order-1">
+      className="bg-muted text-foreground not-disabled:hover:text-primary dark:text-secondary dark:not-disabled:hover:text-secondary nav-wide:order-1">
       <span className="dark:hidden" title={t("darkMode")}>
         <span className="sr-only">{t("darkMode")}</span>
         <Moon className="size-[22px]" strokeWidth={1.8} aria-hidden="true" />
@@ -60,7 +60,7 @@ export function Header() {
       <a className="absolute -top-25 bg-card p-3 focus:top-2 focus:z-1" href="#main">{t("skip")}</a>
       <BrandLink placement="header" className="nav-compact:mr-auto" />
       <ThemeToggle />
-      <Button ref={toggle} type="button" variant="ghost" size="icon" className="w-10 hover:bg-transparent hover:text-inherit nav-wide:hidden"
+      <Button ref={toggle} type="button" variant="ghost" size="icon" className="w-10 not-disabled:hover:bg-transparent not-disabled:hover:text-inherit nav-wide:hidden"
         aria-label={t("menu")} aria-expanded={open}
         aria-controls="sections" onClick={() => setOpen(!open)}>
         <MenuIcon className="size-6" aria-hidden="true" />

@@ -15,10 +15,10 @@ export const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground not-disabled:hover:bg-primary/90",
         secondary: "bg-secondary text-secondary-foreground not-disabled:hover:bg-secondary/90",
-        outline: "border border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        outline: "border border-border bg-background text-foreground not-disabled:hover:bg-accent not-disabled:hover:text-accent-foreground",
+        ghost: "not-disabled:hover:bg-accent not-disabled:hover:text-accent-foreground",
         link: "text-primary underline-offset-4 not-disabled:hover:underline",
-        destructive: "bg-destructive text-background hover:bg-destructive/90 focus-visible:ring-destructive/50",
+        destructive: "bg-destructive text-background not-disabled:hover:bg-destructive/90 focus-visible:ring-destructive/50",
       },
       size: {
         default: "h-11 px-5 text-base",

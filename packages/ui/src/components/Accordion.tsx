@@ -25,7 +25,8 @@ export function AccordionTrigger({ className, children, ...props }: ComponentPro
         className={cn(
           "group/trigger flex flex-1 cursor-pointer items-center justify-between gap-4.5 py-4.5 text-left md:py-5.5",
           "text-lg/normal font-semibold tracking-normal md:text-xl/normal",
-          "hover:text-primary focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-primary",
+          "transition-colors not-disabled:hover:text-primary aria-expanded:text-primary",
+          "focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50",
           "disabled:cursor-not-allowed disabled:opacity-70",
           className,
         )}

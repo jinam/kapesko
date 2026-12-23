@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-export const linkVariants = cva("", {
+export const linkVariants = cva("transition-colors", {
   variants: {
     variant: {
       default: "text-primary underline",
