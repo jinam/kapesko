@@ -12,7 +12,7 @@ export function Pricing({ offer }: PricingProps) {
   const { t } = useTranslation("website", { keyPrefix: "homepage.pricing" });
 
   return (
-    <section className="wrap pricing" id="pricing" aria-labelledby="pricing-title">
+    <section className="page-container pricing" id="pricing" aria-labelledby="pricing-title">
       <h2 id="pricing-title" className="mb-8 text-heading font-heading leading-heading tracking-heading text-balance md:mb-12">
         {t("title")}
       </h2>

@@ -9,7 +9,11 @@ body {
   background: var(--background);
 }
 
-.wrap { width: min(1120px, 88%); margin-inline: auto; }
+@utility page-container {
+  width: min(1120px, 88%);
+  margin-inline: auto;
+}
+
 header, .footer-row, nav { display: flex; align-items: center; }
 header, .footer-row { justify-content: space-between; gap: 20px; }
 header { padding-block: 28px; }
@@ -53,14 +57,14 @@ nav a:hover, .legal a:hover { color: var(--primary); text-decoration: underline;
 }
 
 .learning { background: var(--secondary-subtle); padding-block: 76px; }
-.learning .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px 5%; }
+.learning .page-container { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px 5%; }
 .reading-mascot { position: relative; width: min(100%, 480px); grid-area: 1 / 2 / 3; place-self: center; }
 .learning ul { display: grid; gap: 22px; }
 .learning li { display: flex; gap: 16px; }
 @media (max-width: 767px) {
   .learning { padding-block: 52px; }
-  .learning .wrap { grid-template-columns: 1fr; gap: 24px; }
-  .learning .wrap > div { text-align: center; }
+  .learning .page-container { grid-template-columns: 1fr; gap: 24px; }
+  .learning .page-container > div { text-align: center; }
   .reading-mascot { grid-area: auto; width: min(68%, 260px); }
   .learning li { gap: 12px; }
 }
@@ -119,7 +123,7 @@ footer .brand { font-size: 26px; }
   .offer .action { padding-inline: 16px; }
 }
 
-.privacy.wrap {
+.privacy {
   max-width: 680px;
   padding-block: 48px;
 }

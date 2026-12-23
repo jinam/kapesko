@@ -5,7 +5,7 @@ import { Logo } from "@kapesko/ui";
 export function Privacy() {
   const { t } = useTranslation("website", { keyPrefix: "privacy" });
   return (
-    <main className="wrap privacy">
+    <main className="page-container privacy">
       <a className="brand" href={paths.home}><Logo variant="coin" /></a>
       <h1 className="my-12 text-[clamp(2rem,6vw,3rem)] font-heading leading-heading tracking-heading">{t("title")}</h1>
       {(["account", "bank", "device"] as const).map(key => (

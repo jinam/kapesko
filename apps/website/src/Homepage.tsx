@@ -48,7 +48,7 @@ export function Homepage() {
     <>
       <Header />
       <main id="main">
-        <section className="wrap hero grid items-center">
+        <section className="page-container hero grid items-center">
           <div>
             <h1 className="text-display font-heading leading-heading tracking-heading">
               {t("heading")}{" "}
@@ -72,7 +72,7 @@ export function Homepage() {
           </div>
         </section>
         <section id="how">
-          <div className="wrap">
+          <div className="page-container">
             <h2 className="mb-8 text-center text-heading font-heading leading-heading tracking-heading md:mb-12">
               {t("how")}
             </h2>
@@ -98,7 +98,7 @@ export function Homepage() {
         </section>
         <Pricing offer={offer} />
         <section id="learning" className="learning" aria-labelledby="learning-title">
-          <div className="wrap">
+          <div className="page-container">
             <div>
               <h2 id="learning-title" className="mb-4.5 text-heading font-heading leading-heading tracking-heading text-balance">
                 {t("learning.title")}
@@ -126,7 +126,7 @@ export function Homepage() {
             </ul>
           </div>
         </section>
-        <section className="wrap" id="faq">
+        <section className="page-container" id="faq">
           <h2 className="mb-8 text-center text-heading font-heading leading-heading tracking-heading md:mb-12">
             {t("questions")}
           </h2>
@@ -141,7 +141,7 @@ export function Homepage() {
             ))}
           </Accordion>
         </section>
-        <section className="wrap invite">
+        <section className="page-container invite">
           <div>
             <h2 className="mb-4.5 text-[clamp(26px,7vw,34px)] font-heading leading-heading tracking-heading text-balance md:text-heading">
               {t("invite.title")}

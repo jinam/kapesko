@@ -46,7 +46,7 @@ export function Header() {
   const MenuIcon = open ? X : Menu;
   const toggle = useRef<HTMLButtonElement>(null);
   return (
-    <header id="top" className="wrap" onKeyDown={event => {
+    <header id="top" className="page-container" onKeyDown={event => {
       if (event.key === "Escape" && open) {
         setOpen(false);
         toggle.current?.focus();
@@ -75,7 +75,7 @@ export function Footer() {
   const contact = import.meta.env.VITE_CONTACT_EMAIL;
   const terms = import.meta.env.VITE_TERMS_URL;
   return (
-    <footer className="wrap">
+    <footer className="page-container">
       <div className="footer-row">
         <a className="brand" href="#top"><Logo variant="coin" /></a>
         <nav className="font-semibold" aria-label={t("footer")}><Links /></nav>
