@@ -12,12 +12,12 @@ export function Pricing({ offer }: PricingProps) {
   const { t } = useTranslation("website", { keyPrefix: "homepage.pricing" });
 
   return (
-    <section className="page-container pricing" id="pricing" aria-labelledby="pricing-title">
+    <section className="page-container py-13 text-center md:py-20" id="pricing" aria-labelledby="pricing-title">
       <h2 id="pricing-title" className="mb-8 text-heading font-heading leading-heading tracking-heading text-balance md:mb-12">
         {t("title")}
       </h2>
       <Card className="mx-auto grid max-w-[450px] grid-cols-1 gap-0 overflow-hidden py-0 md:max-w-[860px] md:grid-cols-2">
-        <CardContent className="offer bg-primary-subtle">
+        <CardContent className="content-center bg-primary-subtle px-5 py-7 md:p-[clamp(28px,4vw,48px)]">
           <Badge variant="secondary">{t("introductory")}</Badge>
           <p className="text-lg leading-body">
             <strong className="me-1.5 text-[clamp(44px,5vw,60px)] tracking-[-0.04em]">{offer.price}</strong>{" "}
@@ -25,10 +25,10 @@ export function Pricing({ offer }: PricingProps) {
           </p>
           <p className="text-lg leading-body">{t("bank")}</p>
           <p className="mx-auto mt-3.5 max-w-[29ch] text-base leading-body font-semibold">{t("oneTime")}</p>
-          <Signup />
+          <Signup className="mx-auto mt-6 mb-2.5 max-md:px-4 max-md:text-base/normal" />
           <small className="block text-[15px]">{t("trial", offer)}</small>
         </CardContent>
-        <CardContent className="benefits text-left">
+        <CardContent className="content-center px-5 py-7 text-left md:p-[clamp(28px,4vw,48px)]">
           <h3 className="mb-3 text-subheading font-heading leading-heading tracking-heading text-balance">
             {t("included")}
           </h3>

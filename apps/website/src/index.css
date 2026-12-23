@@ -19,77 +19,18 @@ body {
 
 :focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
 
-#how, #faq { padding-block: 72px 88px; }
-#how { background: var(--primary-subtle); }
-.step { text-align: center; }
-.step-art { position: relative; width: min(65%, 176px); margin: 0 auto 24px; }
-.number {
-  position: absolute; top: 0; left: -5%; display: grid; place-items: center;
-  background: var(--primary); color: var(--primary-foreground);
-  width: 2em; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 3px var(--primary-subtle);
-}
-#faq { max-width: 760px; }
-#faq [data-slot="accordion-content"][data-state="closed"] { display: none; }
-@media (max-width: 767px) {
-  #how, #faq { padding-block: 52px; }
-  .step { display: grid; grid-template-columns: min(26vw, 128px) 1fr; gap: 20px; align-items: center; text-align: left; }
-  .step-art { width: 100%; margin: 0; }
-  .number { top: -6%; }
-}
-
-.learning { background: var(--secondary-subtle); padding-block: 76px; }
-.learning .page-container { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px 5%; }
-.reading-mascot { position: relative; width: min(100%, 480px); grid-area: 1 / 2 / 3; place-self: center; }
-.learning ul { display: grid; gap: 22px; }
-.learning li { display: flex; gap: 16px; }
-@media (max-width: 767px) {
-  .learning { padding-block: 52px; }
-  .learning .page-container { grid-template-columns: 1fr; gap: 24px; }
-  .learning .page-container > div { text-align: center; }
-  .reading-mascot { grid-area: auto; width: min(68%, 260px); }
-  .learning li { gap: 12px; }
-}
-
-.invite {
-  display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 4%;
-  padding-inline: 6%; border-radius: var(--radius-2xl); overflow: hidden;
-  color: var(--primary-foreground); background: var(--primary);
-}
-.invite div { padding-block: 52px; }
-.invite figure { position: relative; place-self: end center; width: min(100%, 400px); margin-block: 18px -3%; }
-.dark .invite {
-  background: var(--primary-subtle); color: var(--foreground);
-  border: 1px solid var(--border);
-}
-@media (max-width: 767px) {
-  .invite { grid-template-columns: 1fr; gap: 0; padding-inline: 6%; text-align: center; border-radius: 26px; }
-  .invite div { padding-block: 36px 20px; }
-  .invite figure { width: min(94%, 270px); margin-top: 0; }
-  .invite .action, .offer .action { font-size: var(--text-base); }
-  .invite .action { padding: 14px 18px; }
-}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  @supports (animation-timeline: view()) {
-    .step-art, .learning img, .invite img {
+}
+
+@utility rise-on-scroll {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 45%;
     }
-    @keyframes rise { from { transform: translateY(14px); opacity: .6; } }
   }
 }
 
-.pricing { padding-block: 80px; text-align: center; }
-.offer, .benefits { padding: clamp(28px, 4vw, 48px); align-content: center; }
-.offer .action { margin: 24px auto 10px; }
-@media (max-width: 767px) {
-  .pricing { padding-block: 52px; }
-  .offer, .benefits { padding: 28px 20px; }
-  .offer .action { padding-inline: 16px; }
-}
-
-.privacy {
-  max-width: 680px;
-  padding-block: 48px;
-}
+@keyframes rise { from { transform: translateY(14px); opacity: .6; } }

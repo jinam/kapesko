@@ -41,7 +41,7 @@ export function AccordionTrigger({ className, children, ...props }: ComponentPro
 
 export function AccordionContent({ className, children, ...props }: ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
-    <AccordionPrimitive.Content data-slot="accordion-content" {...props}>
+    <AccordionPrimitive.Content data-slot="accordion-content" className="data-[state=closed]:hidden" {...props}>
       <div className={cn("pb-6 text-lg text-muted-foreground", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );

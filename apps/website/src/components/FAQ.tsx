@@ -10,7 +10,7 @@ export function FAQ({ offer }: FAQProps) {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
 
   return (
-    <section className="page-container" id="faq">
+    <section className="page-container max-w-[760px] py-13 md:pt-18 md:pb-22" id="faq">
       <h2 className="mb-8 text-center text-heading font-heading leading-heading tracking-heading md:mb-12">
         {t("questions")}
       </h2>

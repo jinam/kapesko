@@ -6,7 +6,7 @@ import { BrandLink } from "../components/BrandLink";
 export function Privacy() {
   const { t } = useTranslation("website", { keyPrefix: "privacy" });
   return (
-    <main className="page-container privacy">
+    <main className="page-container max-w-[680px] py-12">
       <BrandLink />
       <h1 className="my-12 text-[clamp(2rem,6vw,3rem)] font-heading leading-heading tracking-heading">{t("title")}</h1>
       {(["account", "bank", "device"] as const).map(key => (
