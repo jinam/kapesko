@@ -2,6 +2,26 @@
 
 Rodinná aplikace pro správu kapesného a virtuálních účtů dětí. Monorepo používá TypeScript, pnpm a Jam.
 
+## Pravidla vývoje
+
+- Řeš pouze výslovně zadaný úkol. Nepouštěj se do dalších částí aplikace ani nepřidávej funkce pro hypotetické budoucí potřeby.
+- Větší úkol rozděl na jednotlivé kroky. Před každým krokem si vyžádej souhlas uživatele a počkej na něj.
+- Dodržuj zavedené postupy a konvence projektu. Když narazíš na novou situaci, chybí zavedený postup nebo je na výběr více způsobů řešení, zastav se a konzultuj další postup.
+- Výběr nových technologií, knihoven, frameworků, služeb a závislostí vždy předem dohodni s uživatelem.
+- Bez předchozí dohody nezaváděj nové architektonické vzory, abstrakce, balíčky ani strukturu adresářů.
+- Bez předchozí dohody nepiš vlastní vanilla skripty ani pomocné nástroje.
+- Pro práci s databází používej Drizzle. Raw SQL dotazy piš pouze po předchozím schválení uživatelem.
+- Problémy mimo zadání a příležitosti k optimalizaci nebo refaktoringu pouze oznam. Bez souhlasu je neřeš.
+- Commit i push prováděj pouze na výslovný pokyn uživatele.
+
+## Postup při konzultaci
+
+1. Zastav práci na části, která vyžaduje rozhodnutí.
+2. Stručně popiš problém.
+3. Představ dostupné možnosti a jejich důsledky.
+4. Doporuč konkrétní řešení a vysvětli proč.
+5. Počkej na rozhodnutí uživatele a pokračuj podle něj.
+
 ## Kde začít
 
 - `apps/server/src/server.ts` exportuje funkci `startServer()`, která spustí Fastify a zpřístupní soubory z `dist/website`.
