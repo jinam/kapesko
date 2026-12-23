@@ -40,6 +40,8 @@ The theme loads Outfit locally through Fontsource. Use `text-display`,
 `text-heading` and `text-subheading` for responsive font sizes. Choose the
 weight separately with `font-body` (400), `font-semibold` (600),
 `font-heading` (800) or `font-logo` (900).
+Use `leading-heading` and `tracking-heading` for the shared heading line
+height and letter spacing.
 
 Use `bg-primary text-primary-foreground` for primary buttons and
 `fill-secondary` for SVG accents.

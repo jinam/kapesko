@@ -50,7 +50,7 @@ export function Homepage() {
       <main id="main">
         <section className="wrap hero grid items-center">
           <div>
-            <h1>
+            <h1 className="text-display font-heading leading-heading tracking-heading">
               {t("heading")}{" "}
               <span className="relative block w-fit text-primary max-md:mx-auto">
                 {t("highlight")}
@@ -71,7 +71,9 @@ export function Homepage() {
         </section>
         <section id="how">
           <div className="wrap">
-            <h2>{t("how")}</h2>
+            <h2 className="mb-8 text-center text-heading font-heading leading-heading tracking-heading md:mb-12">
+              {t("how")}
+            </h2>
             <ol className="grid gap-8 md:grid-cols-3">
               {(["bank", "allowance", "savings"] as const).map((step, index) => (
                 <li key={step} className="step">
@@ -80,7 +82,9 @@ export function Homepage() {
                     <span className="number" aria-hidden="true">{index + 1}</span>
                   </div>
                   <div>
-                    <h3>{t(`steps.${step}.title`)}</h3>
+                    <h3 className="mb-2 text-subheading font-heading leading-heading tracking-heading text-balance md:mb-3">
+                      {t(`steps.${step}.title`)}
+                    </h3>
                     <p>{t(`steps.${step}.detail`)}</p>
                   </div>
                 </li>
@@ -92,7 +96,9 @@ export function Homepage() {
         <section id="learning" className="learning" aria-labelledby="learning-title">
           <div className="wrap">
             <div>
-              <h2 id="learning-title">{t("learning.title")}</h2>
+              <h2 id="learning-title" className="mb-4.5 text-heading font-heading leading-heading tracking-heading text-balance">
+                {t("learning.title")}
+              </h2>
               <p>{t("learning.intro")}</p>
             </div>
             <div className="reading-mascot">
@@ -104,7 +110,9 @@ export function Homepage() {
                 <li key={key}>
                   <Icon className="size-6 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <h3>{t(`learning.${key}.title`)}</h3>
+                    <h3 className="mb-[5px] text-[21px] font-heading leading-heading tracking-heading text-balance">
+                      {t(`learning.${key}.title`)}
+                    </h3>
                     <p>{t(`learning.${key}.detail`)}</p>
                   </div>
                 </li>
@@ -113,7 +121,9 @@ export function Homepage() {
           </div>
         </section>
         <section className="wrap" id="faq">
-          <h2>{t("questions")}</h2>
+          <h2 className="mb-8 text-center text-heading font-heading leading-heading tracking-heading md:mb-12">
+            {t("questions")}
+          </h2>
           <Accordion type="multiple">
             {(["price", "start", "banks", "renewal", "early", "expiry", "refund", "money", "accounts", "phone", "interest", "rewards", "goals"] as const).map((item) => (
               <AccordionItem key={item} value={item}>
@@ -127,7 +137,9 @@ export function Homepage() {
         </section>
         <section className="wrap invite">
           <div>
-            <h2>{t("invite.title")}</h2>
+            <h2 className="mb-4.5 text-[clamp(26px,7vw,34px)] font-heading leading-heading tracking-heading text-balance md:text-heading">
+              {t("invite.title")}
+            </h2>
             <p>{t("invite.detail", offer)}</p>
             <Signup variant="secondary" />
           </div>

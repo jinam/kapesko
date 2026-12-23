@@ -7,10 +7,10 @@ export function Privacy() {
   return (
     <main className="wrap privacy">
       <a className="brand" href={paths.home}><Logo variant="coin" /></a>
-      <h1>{t("title")}</h1>
+      <h1 className="my-12 text-[clamp(2rem,6vw,3rem)] font-heading leading-heading tracking-heading">{t("title")}</h1>
       {(["account", "bank", "device"] as const).map(key => (
         <section key={key} className="mb-8">
-          <h2>{t(key)}</h2>
+          <h2 className="mb-3 text-2xl font-heading leading-heading tracking-heading">{t(key)}</h2>
           <p>{t(`${key}Text`)}</p>
         </section>
       ))}

@@ -13,7 +13,9 @@ export function Pricing({ offer }: PricingProps) {
 
   return (
     <section className="wrap pricing" id="pricing" aria-labelledby="pricing-title">
-      <h2 id="pricing-title">{t("title")}</h2>
+      <h2 id="pricing-title" className="mb-8 text-heading font-heading leading-heading tracking-heading text-balance md:mb-12">
+        {t("title")}
+      </h2>
       <Card className="mx-auto grid max-w-[450px] grid-cols-1 gap-0 overflow-hidden py-0 md:max-w-[860px] md:grid-cols-2">
         <CardContent className="offer bg-primary-subtle">
           <Badge variant="secondary">{t("introductory")}</Badge>
@@ -24,7 +26,9 @@ export function Pricing({ offer }: PricingProps) {
           <small>{t("trial", offer)}</small>
         </CardContent>
         <CardContent className="benefits text-left">
-          <h3>{t("included")}</h3>
+          <h3 className="mb-3 text-subheading font-heading leading-heading tracking-heading text-balance">
+            {t("included")}
+          </h3>
           <ul>
             {(["accounts", "allowance", "interest", "goals", "history", "reports"] as const).map(key => (
               <li key={key}>
