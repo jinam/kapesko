@@ -17,7 +17,6 @@ Import the theme after Tailwind CSS v4 in the global stylesheet. Add the
 @import "tailwindcss";
 @import "@kapesko/ui/theme.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
 ```
 
 The theme loads Outfit locally through Fontsource. Use `var(--font-sans)` for
