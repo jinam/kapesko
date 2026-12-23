@@ -8,6 +8,7 @@
     "@kapesko/i18n": "workspace:*",
     "@kapesko/ui": "workspace:*",
     "@kapesko/utils": "workspace:*",
+    "lucide-react": "^1.95.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"

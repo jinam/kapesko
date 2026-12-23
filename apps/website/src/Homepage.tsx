@@ -1,15 +1,16 @@
 import { useTranslation } from "@kapesko/i18n/react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@kapesko/ui";
+import { Coins, ShieldCheck, Target, TrendingUp } from "lucide-react";
 import { Footer, Header } from "./Navigation";
 import { Signup } from "./Signup";
 import { Pricing } from "./Pricing";
 import { defaultLocale, familyOffer } from "@kapesko/i18n";
 
 const lessons = [
-  { key: "value", icon: <><circle cx="12" cy="12" r="9" /><path d="M9 8v8m6-8-5 4 5 4" /></> },
-  { key: "interest", icon: <path d="M3 18l7-7 4 4 7-9m-6 0h6v6" /> },
-  { key: "goal", icon: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></> },
-  { key: "mistakes", icon: <path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8.5 12l2.5 2.5 5-5" /> },
+  { key: "value", icon: Coins },
+  { key: "interest", icon: TrendingUp },
+  { key: "goal", icon: Target },
+  { key: "mistakes", icon: ShieldCheck },
 ] as const;
 
 function MascotHalo({ learning = false }: { learning?: boolean }) {
@@ -99,12 +100,9 @@ export function Homepage() {
               <img className="relative" src="/kangaroo-reading.webp" width="480" height="480" loading="lazy" alt="" />
             </div>
             <ul>
-              {lessons.map(({ key, icon }) => (
+              {lessons.map(({ key, icon: Icon }) => (
                 <li key={key}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-                    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    {icon}
-                  </svg>
+                  <Icon className="size-6 shrink-0 text-primary" aria-hidden="true" />
                   <div>
                     <h3>{t(`learning.${key}.title`)}</h3>
                     <p>{t(`learning.${key}.detail`)}</p>

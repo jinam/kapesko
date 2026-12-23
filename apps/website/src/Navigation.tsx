@@ -2,6 +2,7 @@ import { paths } from "@kapesko/utils";
 import { useRef, useState } from "react";
 import { useTranslation } from "@kapesko/i18n/react";
 import { Button, Logo, Separator } from "@kapesko/ui";
+import { Menu, Moon, Sun, X } from "lucide-react";
 
 function ThemeToggle() {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
@@ -16,18 +17,11 @@ function ThemeToggle() {
       className="theme-toggle bg-muted text-foreground hover:text-primary dark:text-secondary dark:hover:text-secondary">
       <span className="to-dark" title={t("darkMode")}>
         <span className="sr-only">{t("darkMode")}</span>
-        <svg className="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-          <path d="M20.8 13.6A9 9 0 0 1 10.4 3.2a7.5 7.5 0 0 0 10.4 10.4Z" />
-        </svg>
+        <Moon className="size-[22px]" strokeWidth={1.8} aria-hidden="true" />
       </span>
       <span className="to-light" title={t("lightMode")}>
         <span className="sr-only">{t("lightMode")}</span>
-        <svg className="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-        </svg>
+        <Sun className="size-[22px]" strokeWidth={1.8} aria-hidden="true" />
       </span>
     </Button>
   );
@@ -49,6 +43,7 @@ export function Header() {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
   const { t: common } = useTranslation("common");
   const [open, setOpen] = useState(false);
+  const MenuIcon = open ? X : Menu;
   const toggle = useRef<HTMLButtonElement>(null);
   return (
     <header id="top" className="wrap" onKeyDown={event => {
@@ -63,10 +58,7 @@ export function Header() {
       <Button ref={toggle} type="button" variant="ghost" size="icon" className="menu-toggle w-10 hover:bg-transparent hover:text-inherit"
         aria-label={t("menu")} aria-expanded={open}
         aria-controls="sections" onClick={() => setOpen(!open)}>
-        <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <path d={open ? "M5 5l14 14M5 19L19 5" : "M3 6h18M3 12h18M3 18h18"} />
-        </svg>
+        <MenuIcon className="size-6" aria-hidden="true" />
       </Button>
       <nav id="sections" aria-label={common("navigation")} onClick={() => setOpen(false)}>
         <Links />

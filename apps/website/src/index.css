@@ -71,7 +71,6 @@ h3 { font-size: clamp(21px, 2vw, 25px); margin-bottom: 12px; text-wrap: balance;
 .reading-mascot { position: relative; width: min(100%, 480px); grid-area: 1 / 2 / 3; place-self: center; }
 .learning ul { display: grid; gap: 22px; }
 .learning li { display: flex; gap: 16px; }
-.learning li svg { color: var(--primary); width: 24px; height: 24px; flex: none; }
 .learning h3 { font-size: 21px; margin-bottom: 5px; }
 .learning li p { font-size: 17px; text-wrap: pretty; }
 @media (max-width: 767px) {
@@ -143,7 +142,6 @@ footer .brand { font-size: 26px; }
 .offer small { display: block; font-size: 15px; }
 .benefits ul { margin-top: 24px; display: grid; gap: 14px; }
 .benefits li { display: flex; gap: 12px; font-size: 17px; }
-.benefits li span { color: var(--primary); font-weight: bold; }
 @media (max-width: 767px) {
   .pricing { padding-block: 52px; }
   .offer, .benefits { padding: 28px 20px; }

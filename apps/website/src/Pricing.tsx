@@ -1,5 +1,6 @@
 import { useTranslation } from "@kapesko/i18n/react";
 import { Badge, Card, CardContent } from "@kapesko/ui";
+import { Check } from "lucide-react";
 import { Signup } from "./Signup";
 import type { familyOffer } from "@kapesko/i18n";
 
@@ -26,7 +27,10 @@ export function Pricing({ offer }: PricingProps) {
           <h3>{t("included")}</h3>
           <ul>
             {(["accounts", "allowance", "interest", "goals", "history", "reports"] as const).map(key => (
-              <li key={key}><span aria-hidden="true">✓</span>{t(`features.${key}`)}</li>
+              <li key={key}>
+                <Check className="mt-1 size-4.5 shrink-0 text-primary" aria-hidden="true" />
+                {t(`features.${key}`)}
+              </li>
             ))}
           </ul>
         </CardContent>
