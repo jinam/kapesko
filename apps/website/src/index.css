@@ -135,25 +135,18 @@ footer .brand { font-size: 26px; }
 .pricing { padding-block: 80px; text-align: center; }
 .trial-note { display: block; margin-top: 12px; color: var(--muted-foreground); font-size: 15px; text-wrap: balance; }
 .pricing h2 { text-wrap: balance; }
-.family-plan {
-  display: grid; grid-template-columns: 1fr 1fr; max-width: 860px; margin: auto;
-  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden;
-}
 .offer, .benefits { padding: clamp(28px, 4vw, 48px); align-content: center; }
-.offer { background: var(--primary-subtle); }
 .introductory { display: inline-block; padding: 6px 16px; border-radius: 32px; background: var(--secondary); color: var(--secondary-foreground); font-weight: 600; }
 .offer p { color: var(--foreground); }
 .offer strong { margin-inline-end: 6px; font-size: clamp(44px, 5vw, 60px); letter-spacing: -.04em; }
 .offer .one-time { margin: 14px auto 0; max-width: 29ch; font-size: 16px; font-weight: 600; }
 .offer .action { margin: 24px auto 10px; }
 .offer small { display: block; font-size: 15px; }
-.benefits { text-align: left; }
 .benefits ul { margin-top: 24px; display: grid; gap: 14px; }
 .benefits li { display: flex; gap: 12px; font-size: 17px; }
 .benefits li span { color: var(--primary); font-weight: bold; }
 @media (max-width: 767px) {
   .pricing { padding-block: 52px; }
-  .family-plan { grid-template-columns: 1fr; max-width: 450px; }
   .offer, .benefits { padding: 28px 20px; }
   .offer .action { padding-inline: 16px; font-size: 16px; }
 }
