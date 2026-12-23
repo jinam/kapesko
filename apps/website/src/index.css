@@ -98,7 +98,7 @@ h3 { font-size: clamp(21px, 2vw, 25px); margin-bottom: 12px; text-wrap: balance;
 }
 footer { padding-block: 60px 32px; }
 footer .brand { font-size: 26px; }
-.legal { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted-foreground); flex-wrap: wrap; font-size: 15px; }
+.legal { color: var(--muted-foreground); flex-wrap: wrap; font-size: 15px; }
 .legal span { margin-right: auto; }
 @media (max-width: 1079px) {
   header { gap: 8px; flex-wrap: wrap; }

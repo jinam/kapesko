@@ -1,7 +1,7 @@
 import { paths } from "@kapesko/utils";
 import { useRef, useState } from "react";
 import { useTranslation } from "@kapesko/i18n/react";
-import { Button, Logo } from "@kapesko/ui";
+import { Button, Logo, Separator } from "@kapesko/ui";
 
 function ThemeToggle() {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
@@ -88,6 +88,7 @@ export function Footer() {
         <a className="brand" href="#top"><Logo variant="coin" /></a>
         <nav aria-label={t("footer")}><Links /></nav>
       </div>
+      <Separator className="mt-8 mb-6" />
       <div className="footer-row legal">
         <span>© {new Date().getFullYear()} Kapesko</span>
         {contact && <a href={`mailto:${contact}`}>{contact}</a>}
