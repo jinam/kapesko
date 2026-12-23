@@ -56,5 +56,9 @@ Používej Node.js 22.20+ a verzi pnpm z `package.json`. Příkaz `pnpm exec jam
 
 - Začni u souboru nebo symbolu, kterého se úkol týká. Pomocí `rg` najdi související místa a čti jen potřebné úseky.
 - Při běžném průzkumu vynech `node_modules/`, `dist/`, cache a lockfile. U dlouhých výstupů zobraz jen relevantní řádky.
+- Nečti znovu nezměněné soubory, pokud už máš potřebný obsah v kontextu.
 - Zachovej rozpracované změny uživatele. Drž úpravy v rozsahu zadání a kontroly vybírej podle dotčených částí.
+- U běžných změn kódu ověř TypeScript a build bez pořizování snímků.
+- Při refaktoringu vzhledu automaticky porovnej snímky pouze dotčených stránek před změnou a po ní. Snímky vizuálně prohlížej jen při zjištěných rozdílech nebo při cílené změně designu.
+- Před commitem a pushem neopakuj úspěšné kontroly, pokud se od jejich provedení kód nezměnil.
 - Odpovídej stručně. Uveď výsledek, co se podařilo ověřit a případné zbývající problémy.
