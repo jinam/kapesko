@@ -14,6 +14,10 @@ Compose `Card` with `CardHeader`, `CardContent` and `CardFooter` from
 `@kapesko/ui`. Inside the header, place `CardAction` alongside `CardTitle`
 and `CardDescription` to align an action on the right.
 
+Import `Separator` from `@kapesko/ui`. It draws a horizontal decorative line by
+default. Set `orientation="vertical"` for a vertical line and `decorative={false}`
+when the separator marks a meaningful break in the content.
+
 Edit `src/theme.css` directly. Define the default palette in `:root`, dark
 overrides in `.dark` and Tailwind utilities through `@theme inline`.
 
