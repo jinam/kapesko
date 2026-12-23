@@ -11,7 +11,7 @@ export function Hero({ offer }: HeroProps) {
   const { t } = useTranslation("website", { keyPrefix: "homepage" });
 
   return (
-    <section className="page-container hero grid items-center">
+    <section className="page-container grid grid-cols-1 items-center pt-[clamp(36px,5vw,88px)] pb-10.5 max-md:text-center md:grid-cols-2 md:pb-21">
       <div>
         <h1 className="text-display font-heading leading-heading tracking-heading">
           {t("heading")}{" "}
@@ -29,7 +29,7 @@ export function Hero({ offer }: HeroProps) {
         <Signup />
         <small className="mt-3 block text-[15px] text-balance text-muted-foreground">{t("pricing.summary", offer)}</small>
       </div>
-      <div className="hero-mascot">
+      <div className="relative w-full max-w-[400px] justify-self-center max-md:mt-7 md:max-w-[480px]">
         <MascotHalo />
         <img className="relative" width="480" height="480" src="/kangaroo.webp" alt="" />
       </div>

@@ -19,8 +19,6 @@ body {
 
 :focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
 
-.hero { grid-template-columns: 1fr 1fr; padding-block: clamp(36px, 5vw, 88px) 84px; }
-.hero-mascot { position: relative; width: min(100%, 480px); justify-self: center; }
 #how, #faq { padding-block: 72px 88px; }
 #how { background: var(--primary-subtle); }
 .step { text-align: center; }
@@ -33,8 +31,6 @@ body {
 #faq { max-width: 760px; }
 #faq [data-slot="accordion-content"][data-state="closed"] { display: none; }
 @media (max-width: 767px) {
-  .hero { grid-template-columns: 1fr; text-align: center; padding-bottom: 42px; }
-  .hero-mascot { max-width: 400px; margin-top: 28px; }
   #how, #faq { padding-block: 52px; }
   .step { display: grid; grid-template-columns: min(26vw, 128px) 1fr; gap: 20px; align-items: center; text-align: left; }
   .step-art { width: 100%; margin: 0; }
